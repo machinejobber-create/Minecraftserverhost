@@ -1,0 +1,45 @@
+==================== TITLE (pick one) ====================
+We Built a Minecraft Server Host. It Runs on Our PC. Help.
+Our Minecraft Hosting Site Is Done (The Server Is Our Computer)
+I Made a Minecraft Server Host and Forgot to Buy a Server
+Tree Host: Minecraft Hosting for About 1.5 Fancy Coffees a Month
+
+==================== DESCRIPTION ====================
+So... we built a whole Minecraft server host from scratch. Website, dashboard, payments, the works. The only problem? It's all running on our computer 😅
+
+💚 Help us get a real server ($50 goal): https://buy.stripe.com/00wcN7cfK3Jh9lEgEf0oM00
+
+What's already built:
+✅ Every server type and version (Paper, Purpur, Fabric, Vanilla, Velocity and more)
+✅ Server ready in about a minute
+✅ Live console (hacker mode included)
+✅ One-click plugins: no more dragging jar files at 2 AM
+✅ Backups, a.k.a. TNT insurance
+✅ Every server in its own locked box
+✅ Plans from $5/month
+
+A dollar, five, whatever you've got, or just send this to a friend. Thanks for hanging out 🌳
+
+0:00 So... we built a Minecraft host
+0:10 Our (very empty) domain
+0:22 The website
+0:28 Every server type & version
+0:43 Pricing (≈ 1.5 fancy coffees)
+0:50 Making a server
+0:55 Hacker mode
+1:01 One-click plugins
+1:08 Backups (TNT insurance)
+1:21 The catch
+1:35 How to help
+
+#Minecraft #MinecraftServer #TreeHost #MinecraftHosting #ServerHosting #IndieDev #Devlog #GameDev #PaperMC #MinecraftPlugins #Startup
+
+==================== TAGS (YouTube Studio, comma separated) ====================
+tree host, treehost, minecraft server hosting, minecraft hosting, minecraft server, cheap minecraft server, minecraft host, minecraft plugins, paper server, devlog, indie dev, building a hosting company, funny devlog
+
+==================== THUMBNAIL ====================
+Use thumbnail.jpg, or grab the "From $5/month (about 1.5 fancy coffees)" or
+"stunning. breathtaking. empty." frame. The joke frames make good thumbnails.
+
+==================== MUSIC CREDIT ====================
+None needed: the lo-fi track was made from scratch for this video.

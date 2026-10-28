@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tree Host overlay: webcam frame</title>
+  <link rel="stylesheet" href="/overlay/overlay.css">
+</head>
+<body>
+  <!-- OBS browser source: 520 x 360, placed over your webcam (the webcam goes underneath, cropped to 480 x 270 at 20, 20).
+       ?w=642&h=361 makes the window the webcam's size on screen; the source is then 40 pixels wider and 80 taller.
+       ?name=Daniel and ?role=Building%20Tree%20Host set the name tag. Add ?theme=devlog to match the dev-log scenes. -->
+  <div class="cam">
+    <div class="cam-window"></div>
+    <div class="cam-tag"><span data-logo></span><div><b id="name">Tree Host</b><small id="role">Minecraft server hosting</small></div></div>
+  </div>
+  <script src="/overlay/overlay.js"></script>
+  <script>
+    document.getElementById('name').textContent = (Overlay.params.get('name') || 'Tree Host').slice(0, 30);
+    document.getElementById('role').textContent = (Overlay.params.get('role') || 'Minecraft server hosting').slice(0, 40);
+    const size = (k, d) => Math.max(160, Math.min(1920, Number(Overlay.params.get(k)) || d));
+    const w = size('w', 480);
+    const h = size('h', 270);
+    document.querySelector('.cam').style.width = `${w}px`;
+    Object.assign(document.querySelector('.cam-window').style, { width: `${w}px`, height: `${h}px` });
+    document.querySelector('.cam-tag').style.top = `${h - 34}px`;
+  </script>
+</body>
+</html>

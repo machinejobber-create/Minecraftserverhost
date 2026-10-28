@@ -1,0 +1,47 @@
+name: Discord
+
+# Posts commits (with their notes and changed files), pull requests, reviews, comments, issues, releases and the Check
+# workflow's result to the team's Discord channel as Tree Host-themed embeds (.github/scripts/discord-notify.js).
+# The webhook URL is the DISCORD_WEBHOOK repository secret. commit_comment, create and delete are left out: with them
+# GitHub refused the whole file ("workflow file issue").
+
+on:
+  push:
+  pull_request:
+    types: [opened, reopened, closed, ready_for_review, converted_to_draft, review_requested]
+  pull_request_review:
+    types: [submitted]
+  pull_request_review_comment:
+    types: [created]
+  issues:
+    types: [opened, closed, reopened]
+  issue_comment:
+    types: [created]
+  release:
+    types: [published]
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+  actions: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: .github/scripts
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Post to Discord
+        run: node .github/scripts/discord-notify.js
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,82 @@
+{
+  "slug": "how-to-make-yourself-op-on-a-minecraft-server",
+  "title": "How to Make Yourself Op on a Minecraft Server",
+  "description": "Run /op in the server console, check ops.json, set the op level from 1 to 4, and fix the common reasons the command does not work. Java Edition 1.21 and newer.",
+  "keywords": ["how to make yourself op on a minecraft server", "minecraft op command", "minecraft op levels", "ops.json", "op-permission-level", "deop"],
+  "published": "2026-11-06",
+  "updated": "2026-11-06",
+  "faq": [
+    { "q": "What is the command to make yourself op on a Minecraft server?", "a": "Type `op YourName` in the server console, with no slash. If you are already an operator, you can also type `/op PlayerName` in the game chat. The first operator always has to be added from the console, because nobody can run commands in-game before they have permission." },
+    { "q": "Why can't I use /op on my server?", "a": "You are probably not an operator yet. Only the console and existing operators with level 3 or 4 can run `/op`. Open the server console and run `op YourName`. Also check that you typed your name exactly as it appears in the game." },
+    { "q": "What are the op levels in Minecraft?", "a": "There are five: 0 (no rights), 1 (can bypass spawn protection), 2 (can use cheat commands such as `/gamemode`, `/give` and `/tp`), 3 (can manage players with `/kick`, `/ban` and `/op`) and 4 (can also use `/stop` and the save commands). New operators get the level in `op-permission-level`, which is 4 by default." },
+    { "q": "How do I remove op from someone?", "a": "Run `deop PlayerName` in the console, or `/deop PlayerName` in-game as a level 3 or 4 operator. The change applies straight away and removes the player from `ops.json`." },
+    { "q": "Where does Minecraft store the list of operators?", "a": "In `ops.json` in your server folder. Each entry holds the player's UUID, name, op level and whether they can join a full server. You can edit it by hand while the server is stopped." },
+    { "q": "Is it safe to op all my friends?", "a": "Only op people you trust completely. A level 4 operator can stop the server, ban players and run commands that change or delete parts of the world. Give friends level 2 or use a permissions plugin for finer control." }
+  ],
+  "body": [
+    { "p": "To make yourself op on a Minecraft Java server, open the server console and type `op YourName`. Press Enter and the server confirms you are now an operator. You can then run commands like `/gamemode` and `/give` in-game. Use `deop YourName` to take the rights away again." },
+    { "p": "This guide covers Minecraft Java Edition 1.21 and newer on Vanilla, Paper, Purpur and Fabric, with a short note on Bedrock. If you are still setting up, read [how to make a Minecraft server for friends](/blog/how-to-make-a-minecraft-server-for-friends) first." },
+    { "h2": "What op actually does" },
+    { "p": "An operator, or op, is a player who is allowed to run admin commands. Without op, you can only play. With op, you can change the game mode, teleport, give items, change the weather and manage other players." },
+    { "p": "Op is not one switch. It has five levels, from 0 to 4, and each level unlocks more commands. We list them below. Most people only need level 2 or level 4." },
+    { "h2": "1. Make yourself op from the console" },
+    { "p": "The console is where you must start. Nobody can run commands in-game until someone has been given permission, so the very first op always comes from the console." },
+    { "list": [
+      "Open your server console. On a home server this is the window the server runs in. On a host it is usually a Console tab in the dashboard.",
+      "Type `op YourName`. Use your exact Java username. You do not need a slash in the console.",
+      "Press Enter. You should see a line saying the player was made a server operator.",
+      "Join the game. In chat, try `/gamemode creative`. If it works, you are an op."
+    ] },
+    { "p": "If you host with Tree Host, there is a shortcut. Set your Minecraft name under **Account**, then click **OP me** on the server's Console tab. The [getting started guide](/help/getting-started) shows the steps." },
+    { "h2": "2. Make another player op" },
+    { "p": "Once you are an op with level 3 or 4, you can do it from the game chat." },
+    { "list": [
+      "Type `/op FriendName` in chat.",
+      "The player gets the level set by `op-permission-level` in `server.properties`.",
+      "Check who has rights with the file `ops.json` in the server folder."
+    ] },
+    { "p": "A player does not need to be online to be made an op on an online-mode server. The server looks the name up and saves the real UUID." },
+    { "h2": "3. Remove op" },
+    { "p": "Run `deop PlayerName` in the console or `/deop PlayerName` in-game. It takes effect straight away. If the player is online, they lose command access without needing to rejoin." },
+    { "h2": "Op levels explained" },
+    { "table": { "head": ["Level", "What it allows", "Example commands"], "rows": [
+      ["0", "Nothing special. This is a normal player.", "None"],
+      ["1", "Bypass spawn protection, so you can build near spawn.", "None"],
+      ["2", "Gameplay and cheat commands.", "`/gamemode`, `/give`, `/tp`, `/time`, `/weather`, `/fill`"],
+      ["3", "Everything in level 2, plus managing players.", "`/kick`, `/ban`, `/op`, `/deop`, `/whitelist`"],
+      ["4", "Everything in level 3, plus server control.", "`/stop`, `/save-all`"]
+    ] } },
+    { "p": "Command blocks use a separate setting, `function-permission-level`, which is 2 by default." },
+    { "h2": "4. Change the level a new op gets" },
+    { "p": "By default `/op` gives level 4. If you want new ops to be safer, change the default." },
+    { "list": [
+      "Stop the server.",
+      "Open `server.properties` and find `op-permission-level`.",
+      "Set it to `2` (or `3`) and save the file.",
+      "Start the server. New ops now get that level."
+    ] },
+    { "p": "This setting only applies to players you op after the change. To change someone who is already an op, edit their `level` in `ops.json` while the server is stopped, or `deop` and `op` them again." },
+    { "h2": "What ops.json looks like" },
+    { "p": "Each operator is one entry with four fields: `uuid`, `name`, `level` and `bypassesPlayerLimit`. The last one lets that player join even when the server is full. Edit the file only when the server is stopped, or the server may overwrite your change." },
+    { "h2": "Why /op is not working" },
+    { "list": [
+      "**\"Unknown or incomplete command\"**: you are not an operator yet. Use the console, not the game chat.",
+      "**You typed the wrong name**: use the exact spelling. On an offline-mode server, capital letters matter because the UUID comes from the name.",
+      "**You are level 2 or lower**: only levels 3 and 4 can run `/op`. Use the console to raise your level.",
+      "**Edits to `ops.json` did nothing**: the server was running. Stop it, edit, then start.",
+      "**A plugin overrides op**: permissions plugins can take over. See [how to add plugins to a Minecraft server](/blog/how-to-add-plugins-to-a-minecraft-server) and check your permissions plugin for the same player."
+    ] },
+    { "h2": "Op on a Bedrock server" },
+    { "p": "A Bedrock Dedicated Server does not use `ops.json`. You give rights with the `op PlayerName` command in the console, or by setting a player's permission level to `operator` in `permissions.json` using their XUID. Bedrock players on a Java server through Geyser follow the Java server's op list." },
+    { "h2": "Safety tips for ops" },
+    { "list": [
+      "Give the lowest level that does the job. Level 2 is enough for most helpers.",
+      "Never op someone you do not know. One bad command can wipe a build.",
+      "Keep your own op for admin work and use a normal account to play when you can.",
+      "Pair op with a [whitelist](/blog/how-to-whitelist-a-minecraft-server) so only people you chose can join at all.",
+      "For larger communities, use a permissions plugin so each helper gets only the commands they need."
+    ] },
+    { "p": "Tree Host is Minecraft server hosting that has not launched yet. Anyone signed in can try the shared demo server now, and you can read about [what Tree Host offers](/features) or [why we built it](/why)." },
+    { "cta": { "text": "Want a server where op is one click away? See the plans, or try the demo server first.", "primary": "See plans", "demo": "Try the demo server" } }
+  ]
+}

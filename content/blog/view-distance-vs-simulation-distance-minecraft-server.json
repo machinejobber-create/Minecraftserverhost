@@ -1,0 +1,176 @@
+{
+  "slug": "view-distance-vs-simulation-distance-minecraft-server",
+  "title": "View Distance vs Simulation Distance: What to Set",
+  "description": "View distance is how far players see chunks. Simulation distance is how far the world runs. Learn the difference and the best values for your server.",
+  "keywords": [
+    "view distance vs simulation distance",
+    "minecraft simulation distance",
+    "minecraft server view distance",
+    "best view distance for minecraft server",
+    "simulation-distance server.properties"
+  ],
+  "published": "2026-11-18",
+  "updated": "2026-11-18",
+  "faq": [
+    {
+      "q": "What is the difference between view distance and simulation distance?",
+      "a": "View distance is how many chunks around a player the server sends so they can see the terrain. Simulation distance is how many chunks around a player the server actually updates, so mobs move, crops grow and redstone runs. Simulation distance is the more expensive of the two for the CPU."
+    },
+    {
+      "q": "What is the default view distance and simulation distance?",
+      "a": "Both default to 10 chunks in `server.properties`. The allowed range is 3 to 32. Simulation distance was added in Java Edition 1.18."
+    },
+    {
+      "q": "What are good values for a small survival server?",
+      "a": "Start with `view-distance=8` and `simulation-distance=6`. If the server runs at 20 TPS with free memory, raise view distance first. Keep simulation distance low unless players need farms to run far from them."
+    },
+    {
+      "q": "Which setting causes more lag?",
+      "a": "Simulation distance usually costs more CPU time, because every loaded and ticking chunk runs mobs, blocks and redstone. View distance costs more memory and network bandwidth, and chunk generation when players explore."
+    },
+    {
+      "q": "Can a player see further than the server view distance?",
+      "a": "No. The client uses the lower of its own render distance and the server's view distance. A player who sets 32 chunks on a server set to 8 still sees 8."
+    },
+    {
+      "q": "Does this work on Bedrock servers?",
+      "a": "Bedrock Dedicated Server uses `view-distance` (default 32) and `tick-distance` (default 4, range 4 to 12) in `server.properties`. Tick distance is the Bedrock version of simulation distance."
+    },
+    {
+      "q": "Do I need to restart after changing these?",
+      "a": "Yes. Edit `server.properties`, save it and restart the server. Players should rejoin to get the new value."
+    }
+  ],
+  "body": [
+    {
+      "p": "View distance is how many chunks around each player the server sends, so they can see the land. Simulation distance is how many chunks around each player keep running: mobs move, crops grow and redstone works. Both default to 10 in `server.properties`. For a small survival server, start with `view-distance=8` and `simulation-distance=6`."
+    },
+    {
+      "h2": "What each setting does"
+    },
+    {
+      "p": "A chunk is a column of the world that is 16 blocks wide and 16 blocks long. The server loads chunks near players. It does not treat all of them the same way, and that is why there are two settings."
+    },
+    {
+      "p": "**View distance** is about sight. The server sends chunks inside this radius to each player, so the terrain, trees and buildings show up on their screen. Chunks that are only in view distance are loaded, but they are mostly frozen. Mobs there do not walk and crops there do not grow."
+    },
+    {
+      "p": "**Simulation distance** is about activity. Chunks inside this radius are ticked. In every tick, the server updates the mobs, the random block ticks that grow crops and leaves, hoppers, redstone and block entities in those chunks. If you want a refresher on ticks, read [what TPS is in Minecraft](/blog/what-is-tps-in-minecraft)."
+    },
+    {
+      "p": "Simulation distance was added in Java Edition 1.18. Before that, the one setting, view distance, did both jobs. Now they are separate, so you can let players see far while the server does less work."
+    },
+    {
+      "table": {
+        "head": ["Setting", "Controls", "Mostly costs", "Default", "Range"],
+        "rows": [
+          ["`view-distance`", "How far players see terrain", "Memory, network, chunk generation", "10", "3 to 32"],
+          ["`simulation-distance`", "How far mobs, crops and redstone run", "CPU time per tick", "10", "3 to 32"]
+        ]
+      }
+    },
+    {
+      "h2": "Why simulation distance is the one that lags"
+    },
+    {
+      "p": "Every ticking chunk adds work to each 50 millisecond tick. With a simulation distance of 10, one player keeps about 441 chunks active (a square 21 chunks wide). With 6, it is 169 chunks. That is less than half the work for that player. Add several players in different places and the difference adds up quickly."
+    },
+    {
+      "p": "View distance grows the same way, but a frozen chunk costs much less than a ticking one. It costs memory to hold the chunk and bandwidth to send it. It also costs generation time the first time someone explores there, which is why [pre-generating the world](/blog/how-to-fix-minecraft-server-lag) helps."
+    },
+    {
+      "p": "This is also why lowering simulation distance is the best first move when the server falls under 20 TPS. Players keep a long view, and the server does less work."
+    },
+    {
+      "h2": "What to set for your server"
+    },
+    {
+      "p": "These starting points work for Java Edition 1.21 and newer on Paper, Purpur, Fabric and vanilla. Change one setting at a time and check TPS after."
+    },
+    {
+      "table": {
+        "head": ["Server type", "view-distance", "simulation-distance"],
+        "rows": [
+          ["Small friends server (2 to 5 players)", "10", "8"],
+          ["Survival SMP (5 to 20 players)", "8", "6"],
+          ["Busy server (20+ players) or low memory", "6 to 8", "4 to 5"],
+          ["Redstone or farm focused server", "10", "8 to 10"]
+        ]
+      }
+    },
+    {
+      "p": "A rule that works well: keep view distance at least as high as simulation distance, and lower simulation distance before you lower view distance. Players notice a closer horizon quickly. They notice slower crops much later."
+    },
+    {
+      "h2": "How to change them"
+    },
+    {
+      "list": [
+        "Stop the server, or be ready to restart it after the edit.",
+        "Open `server.properties` in the server folder. On Tree Host, use the **Settings** tab, which has fields for both values.",
+        "Set `view-distance=8` and `simulation-distance=6`, or the numbers from the table above.",
+        "Save the file and restart the server.",
+        "Run `/tps` on Paper or Purpur, or `/tick query` on vanilla, and watch the result for a few minutes with players online."
+      ]
+    },
+    {
+      "p": "The full list of settings is in [server.properties explained](/blog/minecraft-server-properties-explained). The Tree Host [troubleshooting guide](/help/troubleshooting) also points to these two settings when a world loads slowly."
+    },
+    {
+      "h2": "Per-world values on Spigot, Paper and Purpur"
+    },
+    {
+      "p": "Spigot based servers can override both numbers for each world in `spigot.yml`, under `world-settings`. The value `default` means the server uses the number from `server.properties`. This is useful if the Nether or the End should run with a lower distance than the Overworld."
+    },
+    {
+      "list": [
+        "Open `spigot.yml` and find `world-settings` and then `default`.",
+        "Set `view-distance` and `simulation-distance` for the world you want to change. Leave `default` to follow `server.properties`.",
+        "Restart the server so the change applies."
+      ]
+    },
+    {
+      "h2": "What players see on their side"
+    },
+    {
+      "p": "Each player also has a render distance in their video settings. The game uses the smaller of the player's render distance and the server's view distance. If a player has 12 and the server is set to 8, they see 8. If a player has 6 and the server is set to 10, they see 6 and save their own frame rate."
+    },
+    {
+      "p": "Simulation distance in the client settings only matters in singleplayer. On a server, the server's own `simulation-distance` decides."
+    },
+    {
+      "h2": "Bedrock Edition"
+    },
+    {
+      "p": "The Bedrock Dedicated Server has the same idea with different names. `view-distance` is how far players see and defaults to 32. `tick-distance` is how far the world runs, defaults to 4 and accepts 4 to 12. Raising `tick-distance` has the same cost as raising simulation distance on Java: more CPU per tick."
+    },
+    {
+      "h2": "Common mistakes"
+    },
+    {
+      "list": [
+        "Setting both to 32 because it sounds better. A single player then keeps thousands of chunks loaded.",
+        "Raising simulation distance to make a distant farm work, then wondering why TPS drops. Build farms close to where players stand, or use a chunk loader plugin only where needed.",
+        "Changing the value and not restarting. The file is only read at startup.",
+        "Judging by an empty server. Test with real players online, because the load grows with every player in a different area.",
+        "Lowering view distance when the problem is a plugin or a mob farm. Check with a profiler such as Spark first."
+      ]
+    },
+    {
+      "h2": "How it ties to memory and hosting"
+    },
+    {
+      "p": "More loaded chunks also use more RAM. If you raise view distance and the server starts running out of memory, give it more RAM or lower the number again. The [RAM guide](/blog/how-much-ram-does-a-minecraft-server-need) shows how much memory a given player count needs."
+    },
+    {
+      "p": "Sensible numbers let a smaller plan carry more players. That is one reason to tune these two settings before you pay for a bigger plan. You can compare plans on the [pricing page](/pricing)."
+    },
+    {
+      "cta": {
+        "text": "Tree Host has view distance and simulation distance in the Settings tab and a TPS button in the console, so you can tune and check in the same place.",
+        "primary": "See plans",
+        "demo": "Try the demo server"
+      }
+    }
+  ]
+}

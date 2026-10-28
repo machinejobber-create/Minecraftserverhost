@@ -1,0 +1,180 @@
+TREE HOST FOUNDER TALK — LIVE ON YOUTUBE + TWITCH
+Everything for the stream: the story of Tree Host, told by the person making it.
+Run sheet and prompts: talking-points.txt   ·   Overlay agenda to paste in: agenda.txt
+
+This stream is DIFFERENT from live-dev-stream (that one is "how the host works / what broke").
+This one is the STORY: why it exists, what it cost, what it's like doing it, where it's going.
+
+THE NUMBERS (checked 11 November 2026 — re-check with the commands at the bottom if you stream later)
+  First commit     29 September 2026, "Honey Host: Minecraft test servers for Honey Pixel Studios"
+  Age              44 days
+  Commits          404  (about 9 a day, every day)
+  Pull requests    72 merged
+  Modules          61 in src/
+  Test files       54
+  npm dependencies 0  in the main app  <- the best single flex in the whole stream
+  Launched?        No. The demo works, plans open at launch.
+
+==================== BEFORE YOU GO LIVE (5 MINUTES) ====================
+
+1. OVERLAYS — switch off the Kick look
+   Open  demo.treehost.online/overlay/control.html
+   a) "Look on every overlay"  ->  press  Tree Host        (NOT Kick: you're on YouTube + Twitch now.
+      In the Kick look the scenes say "LIVE ON KICK" and "Follow on Kick". In the Tree Host look the
+      pill just says LIVE and the talking scene's chat header says "YouTube + Twitch" by itself.)
+   b) "Starting soon counts down"  ->  5 min
+   c) Agenda  ->  paste the 10 lines from agenda.txt (one per line, press Add after each)
+   d) Scenes -> set the words:
+        Starting soon   kicker: FOUNDER TALK   title: The story so far   tag: 44 days, 404 commits, not launched yet
+        Be right back   kicker: BACK IN A SEC  title: Be right back      tag: Keep chat warm
+        Stream over     kicker: THANKS         title: Thanks for watching tag: demo.treehost.online
+   e) During the stream press the matching segment in "Stream segments" as you move through the agenda —
+      that's the "Now: ..." line on the bottom bar.
+
+2. OBS — use the "Just Talking" scene
+   It already has: Talk Background, your camera, Talk Overlay, Chat|Restream, Chat Control, Now Playing,
+   Alerts, AUDIO.
+   - HIDE (eye icon) the two Kick-only sources in it: "Kick Alerts" and "Kick Chat (talk)".
+     They only fire from Kick and will sit there dead.
+   - SHOW "Chat| Restream" — that's your YouTube + Twitch chat in one panel.
+   - Scenes to use: Starting Soon -> Just Talking -> (Be Right Back) -> Stream End.
+   - The Kick Hangout / Kick Coding scenes are not for this stream.
+
+3. RECORDING (you're cutting this up afterwards — see "CLIPS" below)
+   Settings -> Output -> Recording:
+     Path D:/Recording   ·   Format fragmented MP4 (already set)   ·   Encoder: same as stream
+   Press "Start Recording" AND "Start Streaming". Record even if nobody turns up — that's the point.
+   Afterwards: remux (OBS -> File -> Remux Recordings) before editing.
+
+4. RESTREAM — one OBS output to both platforms
+   restream.io -> connect YouTube + Twitch -> copy the Restream RTMP key into
+   OBS Settings -> Stream (Service: Restream.io).
+   Set the titles below in the Restream dashboard so both go out at once.
+
+==================== THE TITLE ====================
+
+YOURS (use on TWITCH exactly as written — 106 characters, fits Twitch's 140):
+I'm Building a Minecraft Hosting Company From Scratch 🌳 | The Story of Tree Host (Live Founder Talk + Q&A)
+
+YOUTUBE caps titles at 100 characters and yours is 106, so it would get cut off. Use this one — it keeps
+"I'm", the 🌳 and "The Story of Tree Host", and only loses the words "Founder Talk" (91 characters):
+
+  I'm Building a Minecraft Hosting Company From Scratch 🌳 | The Story of Tree Host (Live Q&A)
+
+Other versions that fit, if you'd rather keep "Founder Talk":
+  86  I'm Building a Minecraft Hosting Company From Scratch 🌳 | Tree Host Founder Talk + Q&A
+  97  Building a Minecraft Hosting Company From Scratch 🌳 | The Story of Tree Host (Founder Talk + Q&A)
+
+Count it yourself after any edit:  node -e "console.log([...'PASTE HERE'].length)"
+(The 🌳 counts as one character here but as two in some tools — stay a couple under 100 to be safe.)
+
+==================== TWITCH ====================
+
+Title (max 140 — your full one fits):
+I'm Building a Minecraft Hosting Company From Scratch 🌳 | The Story of Tree Host (Live Founder Talk + Q&A)
+
+Category: Software and Game Development
+Tags (up to 10): English, Minecraft, MinecraftServer, GameDev, Programming, Startup, SoloDev, BehindTheScenes, QandA, Chill
+
+Go-live notification (Twitch, max 140):
+I'm live! The whole story of Tree Host: why I started it, what broke, what it costs and where it's going. Ask me anything.
+
+==================== DESCRIPTION (YouTube) ====================
+
+I'm building Tree Host, a Minecraft server host where servers sleep when nobody's playing — so they cost less.
+I started it on 29 September 2026. It is not launched yet. This is the whole story: why I started, what it's
+actually like building it on my own, what broke, what it costs, and what happens next.
+
+Try the demo server (no sign-up needed): https://demo.treehost.online
+Chapters are below. Ask anything in chat — the Q&A is the best part.
+
+(Chapters: fill these in from the recording. The agenda segments are the chapter names.)
+
+==================== ALERTS + SOUNDS (YOUTUBE + TWITCH) ====================
+
+Tree Host's own alert overlay only listens to Kick, so it will sit silent on YouTube/Twitch. Use Streamlabs
+for the events and Tree Host's own sounds on top, so the alerts still sound like your channel.
+
+THE SOUNDS — alert-sounds/ in this folder. Rendered from Tree Host's own alert sound code
+(overlay/kick-sounds.js), synthesised, nothing licensed, 1.9 s each, peak -11.6 dB so they sit under your voice:
+
+  follow.wav                Twitch follow        /  YouTube new subscriber
+  sub.wav                   Twitch sub           /  YouTube new member
+  resub.wav                 Twitch resub         /  YouTube member milestone
+  gift-subs.wav             gifted subs (a pluck per sub)
+  bits-superchat.wav        Twitch bits (cheer)  /  YouTube Super Chat
+  raid-channel-points.wav   Twitch raid          /  channel points redeem
+
+SET IT UP (about 3 minutes)
+  1. streamlabs.com -> log in with YouTube, then also connect Twitch (Settings -> Account -> connect both,
+     so one alert box covers the two platforms).
+  2. Alert Box -> copy the widget URL -> OBS: add a Browser Source, 1920 x 1080, in the "Just Talking" scene.
+     Put it ABOVE the Talk Overlay so alerts draw on top.
+  3. For each alert type: Sound -> Upload -> pick the matching .wav above. Volume about 60%.
+  4. Make it match the stream: Font "Segoe UI Black", text colour #FFFFFF, highlight colour #46c37b
+     (Tree Host green), no spin/bounce animation (the streaming PC has no graphics card — keep it simple).
+  5. Test every one with Streamlabs' "Test" buttons BEFORE you go live, with OBS audio monitoring on, and
+     check the alert sound actually reaches the stream (tick "Control audio via OBS" on the browser source).
+
+IF YOU'D RATHER NOT USE STREAMLABS
+  StreamElements works the same way and also does YouTube + Twitch in one overlay. Restream's own alerts
+  work too but have fewer sound options. Whichever you pick, upload the same .wav files.
+
+==================== VERTICAL / SHORT FORMAT AT THE SAME TIME ====================
+
+You want a vertical recording out of the same stream. Two ways — pick by how much risk you want today.
+
+OPTION A — SAFE, NOTHING TO INSTALL (do this if you're going live in the next few minutes)
+  Record 16:9 as normal and frame yourself for a centre crop:
+   • Sit so your head and shoulders are inside the MIDDLE THIRD of the frame (x 656-1264 of 1920).
+   • Keep anything that matters (your face, the thing you're pointing at) out of the far left/right.
+   • Nothing important in the bottom 120 px — that's where the Short's captions go.
+  Afterwards the Short comes out of the finished edit exactly like every other video:
+     the video editor cuts a 1080 x 1920 Short from the recording automatically.
+  This is the proven path and costs you nothing.
+
+OPTION B — A REAL SECOND VERTICAL RECORDING (needs a plugin, do it on a non-live day first)
+  1. Install the "Aitum Vertical" OBS plugin (free). It adds a second 1080 x 1920 canvas with its own
+     recording output, so you get 16:9 and 9:16 from one stream.
+  2. In the vertical canvas add, bottom to top:
+       - your camera, cropped SQUARE, placed at x=30 y=430, 1020 x 1020
+       - Browser Source 1080 x 1920 ->  https://demo.treehost.online/overlay/vertical.html
+         (add &key=... the same key your other overlay sources use)
+     The vertical overlay is new in this change: Tree Host header, a LIVE pill, the big headline, a camera
+     window, the current segment from the control page, the demo link and the live numbers.
+     Options:  ?headline=Your%20big%20line   ?sub=smaller%20line   ?nobg=1 (transparent, to sit over gameplay)
+  3. Set its recording path to D:/Recording as well, then press "Start Recording" on BOTH canvases.
+
+Either way: the vertical frame follows the segment you pick on the control page, so the Shorts line up
+with the agenda.
+
+==================== CLIPS — CUTTING THIS UP AFTERWARDS ====================
+
+Assume nobody turns up. The recording is still 10 pieces of content. To make that work WHILE you stream:
+
+• START EVERY SEGMENT WITH A CLEAN SENTENCE. Say the topic as if it's the first line of a video:
+  "Tree Host started as something else entirely." — not "so, um, yeah, where were we".
+  That one sentence is what makes the clip postable with no editing.
+• PAUSE 2 SECONDS before and after each segment. Clean silence = a clean cut point.
+• When you say a number, say it in a full sentence: "404 commits in 44 days" — not "yeah it's 404 now".
+• If you fumble, say the sentence again properly. The second take is the one that gets clipped.
+• Watch the clock in the corner. Each segment should land in its slot so the clips come out even.
+
+What each segment becomes:
+  1  Introduction                -> channel trailer, "about me" short
+  2  The story behind Tree Host  -> the best Short + TikTok: "my host started as Honey Host"
+  3  Site tour                   -> product clips for the site and /features
+  4  The demo server             -> "make a Minecraft server in 60 seconds" - the most reusable clip
+  5  Behind the scenes           -> dev-audience clip, LinkedIn / X
+  6  404 commits in 44 days      -> "things that broke" Short, very clippable
+  7  What's new                  -> a changelog Short you can repeat every week
+  8  Coming next                 -> roadmap clip, pin on the channel
+  9  Launch fund                 -> the clip to pin when someone asks how to help
+  10 Q&A                         -> one clip per good question (best value per minute)
+
+==================== RE-CHECK THE NUMBERS ====================
+  git log --reverse --format='%ad %s' --date=short | head -1     (first commit)
+  git rev-list --count HEAD                                       (commits)
+  git log --oneline | grep -c '(#[0-9]'                           (merged PRs)
+  ls src/*.js | wc -l   ·   ls test/*.test.js test/*.e2e.js | wc -l
+  node -e "console.log(Object.keys(require('./package.json').dependencies||{}).length)"   (npm deps: 0)

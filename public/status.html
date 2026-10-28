@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>System status - Tree Host</title>
+  <meta name="description" content="Live status of Tree Host: uptime history, service health and incident updates.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/brand/tree-host-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+  <style>
+    .st-grid { display: grid; gap: 12px; }
+    .st-row { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
+    .st-head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .st-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(70,195,123,.2); flex: 0 0 10px; }
+    .st-dot.down { background: #e5534b; box-shadow: 0 0 0 3px rgba(229,83,75,.2); }
+    .st-dot.unknown { background: #6b7a70; box-shadow: none; }
+    .st-name { font-weight: 700; }
+    .st-note { color: var(--muted); font-size: 13px; }
+    .st-pct { margin-left: auto; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .st-days { display: flex; gap: 2px; margin-top: 10px; min-width: 0; }
+    @media (max-width: 600px) { .st-days { gap: 1px; } }
+    .st-day { flex: 1 1 0; height: 22px; border-radius: 3px; background: var(--accent); opacity: .85; min-width: 0; }
+    .st-day.warn { background: #e8c27a; }
+    .st-day.down { background: #e5534b; }
+    .st-day.none { background: var(--panel2); box-shadow: inset 0 0 0 1px var(--border); opacity: .6; } /* inset: a border would widen 90 bars past a phone screen */
+    .st-banner { border-radius: var(--radius); padding: 14px 18px; margin-bottom: 18px; font-weight: 700; display: flex; gap: 10px; align-items: center; }
+    .st-banner.all-ok { background: rgba(70,195,123,.12); border: 1px solid rgba(70,195,123,.4); color: #8fe6b6; }
+    .st-banner.trouble { background: rgba(229,83,75,.12); border: 1px solid rgba(229,83,75,.4); color: #ffb3ad; }
+    .st-inc { background: var(--panel); border: 1px solid var(--border); border-left: 3px solid #e8c27a; border-radius: var(--radius); padding: 14px 18px; margin-bottom: 10px; }
+    .st-inc.resolved { border-left-color: var(--accent); }
+    .st-inc h3 { margin: 0 0 4px; font-size: 15px; }
+    .st-state { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+    .st-meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .st-legend { display: flex; gap: 14px; color: var(--muted); font-size: 12px; margin-top: 14px; flex-wrap: wrap; }
+    .st-legend span::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; background: var(--accent); }
+    .st-legend .l-warn::before { background: #e8c27a; }
+    .st-legend .l-down::before { background: #e5534b; }
+    .st-legend .l-none::before { background: var(--panel2); border: 1px solid var(--border); }
+  </style>
+</head>
+<body data-page="status">
+  <header id="site-header"></header>
+
+  <div class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Status</span>
+      <h1 class="reveal d1">System status</h1>
+      <p class="reveal d2">Live health of Tree Host, checked every minute. No marketing, just what the checks say.</p>
+    </div>
+  </div>
+
+  <section style="padding-top:20px;padding-bottom:56px">
+    <div class="wrap" style="max-width:900px">
+      <div id="st-banner" class="st-banner">Loading status…</div>
+      <div id="st-grid" class="st-grid"></div>
+      <div class="st-legend">
+        <span>100% up</span><span class="l-warn">partial</span><span class="l-down">problems</span><span class="l-none">no data yet</span>
+      </div>
+      <div id="st-incidents" style="margin-top:36px"></div>
+      <p class="st-note" id="st-since" style="margin-top:24px"></p>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+  <script src="/site.js"></script>
+  <script>
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    fetch('/api/public/status').then((r) => r.json()).then((d) => {
+      const down = d.services.filter((s) => s.ok === false);
+      const banner = document.getElementById('st-banner');
+      if (down.length) {
+        banner.className = 'st-banner trouble';
+        banner.textContent = `Some services are having trouble (${down.map((s) => s.label).join(', ')}). We're on it. Updates below.`;
+      } else {
+        banner.className = 'st-banner all-ok';
+        banner.textContent = 'All systems operational.';
+      }
+      document.getElementById('st-grid').innerHTML = d.services.map((s) => {
+        const days = (s.days || []).map((v) => {
+          if (v === null) return '<div class="st-day none" title="No data yet"></div>';
+          if (v >= 1) return '<div class="st-day" title="100% up"></div>';
+          if (v > 0.9) return '<div class="st-day warn" title="' + Math.round(v * 100) + '% up"></div>';
+          return '<div class="st-day down" title="' + Math.round(v * 100) + '% up"></div>';
+        }).join('');
+        const state = s.ok === false ? 'down' : s.todayOk === false ? 'warn' : 'ok';
+        return `<div class="st-row">
+          <div class="st-head">
+            <span class="st-dot ${s.ok === false ? 'down' : ''}" title="${esc(state)}"></span>
+            <span class="st-name">${esc(s.label)}</span>
+            ${s.note ? `<span class="st-note">${esc(s.note)}</span>` : ''}
+            ${s.message ? `<span class="st-note" style="color:#ffb3ad">${esc(s.message)}</span>` : ''}
+            <span class="st-pct">${s.uptimePct !== null ? s.uptimePct + '% uptime' : 'no history yet'}</span>
+          </div>
+          <div class="st-days">${days}</div>
+        </div>`;
+      }).join('');
+      const inc = d.incidents || [];
+      document.getElementById('st-incidents').innerHTML = inc.length
+        ? `<h2 style="font-size:18px;margin:0 0 12px">Incidents</h2>` + inc.map((i) => `
+            <div class="st-inc ${i.state === 'resolved' ? 'resolved' : ''}">
+              <h3>${esc(i.title)}</h3>
+              <span class="st-state">${esc(i.state)}</span>
+              ${i.body ? `<p style="margin:8px 0 0">${esc(i.body)}</p>` : ''}
+              <div class="st-meta">${new Date(i.at).toLocaleString()}</div>
+            </div>`).join('')
+        : '';
+      document.getElementById('st-since').textContent = `Uptime tracked since ${new Date(d.since).toLocaleDateString()}. The bar fills in as days pass. Checks run every minute.`;
+    }).catch(() => {
+      const banner = document.getElementById('st-banner');
+      banner.className = 'st-banner trouble';
+      banner.textContent = "Couldn't load the status page right now. If this site is down, we're already on it.";
+    });
+  </script>
+</body>
+</html>

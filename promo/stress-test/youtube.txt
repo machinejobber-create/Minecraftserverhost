@@ -1,0 +1,25 @@
+Title options (A/B test):
+1. I Tried to Fit 10,000 Players on My Minecraft Server. It Crashed.
+2. How Many Players Can My Home PC Minecraft Server Handle? (Real Test)
+3. I Stress-Tested My Minecraft Hosting Startup Until It Broke
+
+Description:
+I'm building Tree Host, a Minecraft server host, and before it launches I wanted to know where it breaks. So I wrote simulated players and flooded a Paper 1.21.4 server on my home PC (Intel i7-6700, 4 cores, 32 GB), in stages: 100, 250, 400, 500. 250 players held a perfect 20 TPS. At 400 it lagged badly. And when 750 players left at once, the server froze for a full minute and Paper's watchdog shut it down.
+
+How it was tested: the simulated players join like real 1.21.4 clients and stay connected (they answer keep-alives and receive chunks), but they don't move, chat, break blocks or render. They ran on the same PC as the server. So this measures connected players on a 10-year-old desktop, not a busy survival server on server hardware. Every number in the video comes from the recorded test runs.
+
+Try the demo: https://demo.treehost.online
+Help Tree Host launch: https://demo.treehost.online/donate
+Discord: https://discord.gg/a37pbwajKd
+Twitch: [your Twitch link]
+
+Chapters
+0:00 Cold open: the crash
+0:28 What Tree Host is
+1:45 Timed demo: create, join, restart
+
+Narration: AI voice (said in the video).
+
+#minecraft #minecraftserver #stresstest #serverhosting #buildinpublic
+
+Tags: minecraft server stress test, minecraft server hosting, how many players can a minecraft server handle, paper minecraft, minecraft tps, minecraft lag, minecraft bots, minecraft 1.21.4, tree host, treehost, devlog, indie dev

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tree Host overlay: chat control</title>
+  <link rel="stylesheet" href="/overlay/overlay.css">
+</head>
+<body class="cc">
+  <!-- Chat control on the talking scene (one OBS browser source, 1920 x 1080, above "Talk Overlay"). Shows the vote for
+       the next topic over the QR card, the question Claude picked and the commands in the top of the webcam, and
+       Claude's line at the bottom of the webcam. Run by tools/stream-overlays/chat-control.js; nothing shows while
+       chat control is off. Still on purpose: the streaming PC has no graphics card, so nothing here animates for long. -->
+  <div class="cc-top">
+    <div class="cc-hint hidden" id="hint"></div>
+    <div class="cc-question glass hidden" id="question"><div class="cc-q-h">❓ <span id="q-user"></span> asks</div><div class="cc-q-t" id="q-text"></div></div>
+    <div class="cc-skip hidden" id="skip"></div>
+  </div>
+  <div class="cc-line hidden" id="line"><div class="cc-line-h">🤖 Claude <small>co-host</small></div><div id="line-text"></div></div>
+  <div class="cc-poll hidden" id="poll">
+    <div class="cc-poll-h"><span id="poll-title">Next topic</span><span class="cc-timer" id="timer"></span></div>
+    <div id="options"></div>
+    <div class="cc-poll-f" id="poll-foot">Type !1, !2 or !3 in chat</div>
+  </div>
+  <script src="/overlay/overlay.js"></script>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const show = (el, on) => el.classList.toggle('hidden', !on);
+      let s = null;
+      let last = '';
+      function tick() {
+        if (!s || !s.poll || s.poll.done) return;
+        const left = Math.max(0, Math.ceil((s.poll.endsAt - Date.now()) / 1000));
+        $('timer').textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+      }
+      function render() {
+        const p = s.poll;
+        show($('poll'), !!p);
+        if (p) {
+          const total = p.options.reduce((a, o) => a + o.votes, 0);
+          $('poll-title').textContent = p.done ? 'Up next' : p.by === 'claude' ? "Next topic · Claude's picks" : 'Next topic';
+          $('options').innerHTML = '';
+          p.options.forEach((o, i) => {
+            const row = document.createElement('div');
+            row.className = `cc-opt${p.done && i === p.winner ? ' win' : ''}${p.done && i !== p.winner ? ' lose' : ''}`;
+            const pct = total ? Math.round((o.votes / total) * 100) : 0;
+            row.innerHTML = '<span class="cc-n"></span><span class="cc-t"></span><span class="cc-v"></span><i class="cc-bar"></i>';
+            row.querySelector('.cc-n').textContent = `!${i + 1}`;
+            row.querySelector('.cc-t').textContent = o.title;
+            row.querySelector('.cc-v').textContent = o.votes;
+            row.querySelector('.cc-bar').style.width = `${pct}%`;
+            $('options').appendChild(row);
+          });
+          $('poll-foot').textContent = p.done ? (total ? `${total} vote${total === 1 ? '' : 's'} · thanks, chat` : 'No votes: Claude picked') : `Type !1, !2 or !3 in chat · ${total} vote${total === 1 ? '' : 's'}`;
+          $('timer').textContent = p.done ? '' : $('timer').textContent;
+          tick();
+        }
+        show($('question'), !!s.question);
+        if (s.question) {
+          $('q-user').textContent = s.question.user;
+          $('q-text').textContent = s.question.text;
+        }
+        show($('hint'), !!s.hint && !s.question);
+        $('hint').textContent = s.hint;
+        show($('line'), !!s.line);
+        if (s.line) $('line-text').textContent = s.line.text;
+        show($('skip'), !!s.skip);
+        if (s.skip) $('skip').textContent = `⏭ Skip this song? ${s.skip.votes}/${s.skip.need}`;
+      }
+      async function load() {
+        try {
+          const r = await fetch('/api/overlay/chat', { cache: 'no-store' });
+          if (r.ok) {
+            const text = await r.text();
+            if (text !== last) {
+              last = text;
+              s = JSON.parse(text);
+              render();
+            }
+          }
+        } catch {}
+      }
+      load();
+      setInterval(load, 1000);
+      setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+[
+ {
+  "id": "a01",
+  "ch": "intro",
+  "text": "Ten thousand players. That was the goal. I built a tool that floods a Minecraft server with simulated players, to find out how many my test machine can really handle."
+ },
+ {
+  "id": "a02",
+  "ch": "intro",
+  "text": "It did not get anywhere near ten thousand. And at one point, the server crashed. Here's what actually happened."
+ },
+ {
+  "id": "a03",
+  "ch": "intro",
+  "text": "Quick note first. The narration is an AI voice, so I can spend my time building. Every number in this video comes from the real test runs."
+ },
+ {
+  "id": "b01",
+  "ch": "setup",
+  "text": "Tree Host is the Minecraft server host I'm building. It hasn't launched yet, and before it does, I want to know where things break. So you don't find out the hard way."
+ },
+ {
+  "id": "b02",
+  "ch": "setup",
+  "text": "Here's the machine. It's my home PC, the same one that runs the Tree Host tester site right now. An Intel i7 sixty seven hundred from twenty fifteen, with four cores and thirty two gigabytes of memory."
+ },
+ {
+  "id": "b03",
+  "ch": "setup",
+  "text": "The server is Paper, version one point twenty one point four, with eight gigabytes of memory and the default view distance of ten chunks. No special tuning."
+ },
+ {
+  "id": "b04",
+  "ch": "bots",
+  "text": "You can't get hundreds of real people online at the same moment. So I wrote simulated players. Each one joins exactly like a real Minecraft client. It connects, logs in, and stays online."
+ },
+ {
+  "id": "b05",
+  "ch": "bots",
+  "text": "The server treats it like a real player. It sends it the world around spawn, keeps track of it, and checks that it's still connected. The bot answers every one of those checks."
+ },
+ {
+  "id": "b06",
+  "ch": "bots",
+  "text": "What the bots don't do is move, chat, break blocks, or render anything. So this measures how many connected players a server can hold. Real players, running around and exploring, are much heavier."
+ },
+ {
+  "id": "b07",
+  "ch": "bots",
+  "text": "One more thing to keep in mind. The bots run on the same PC as the server, so they share the same four cores."
+ },
+ {
+  "id": "b08",
+  "ch": "rules",
+  "text": "The test climbs in stages. Each stage adds players, twenty five every second, then holds for a full minute. If the server can't keep up, the test stops by itself."
+ },
+ {
+  "id": "b09",
+  "ch": "rules",
+  "text": "The number to watch is TPS, ticks per second. A Minecraft server runs at twenty ticks a second, so each tick gets fifty milliseconds. If a tick takes longer than that, everything slows down."
+ },
+ {
+  "id": "c01",
+  "ch": "run",
+  "text": "Let's go. First, the baseline, with nobody online. TPS is a perfect twenty, and each tick takes less than half a millisecond."
+ },
+ {
+  "id": "c02",
+  "ch": "run",
+  "text": "One hundred players. They all joined in about six seconds. TPS stays at twenty. Each tick now takes about ten milliseconds, out of the fifty it's allowed."
+ },
+ {
+  "id": "c03",
+  "ch": "run",
+  "text": "Two hundred and fifty players. Still a perfect twenty. Ticks take about thirty milliseconds. But look at the whole PC. It peaked at ninety six percent."
+ },
+ {
+  "id": "c04",
+  "ch": "run",
+  "text": "Four hundred. This is where it cracks. Ticks take about eighty milliseconds, longer than the fifty they're allowed. TPS drops to between eight and fourteen. Everyone is still connected, but everyone would feel the lag."
+ },
+ {
+  "id": "c05",
+  "ch": "run",
+  "text": "Five hundred. Each tick takes over a hundred milliseconds, and TPS falls as low as five. The test stops itself here, because nobody could play like this."
+ },
+ {
+  "id": "d01",
+  "ch": "crash",
+  "text": "Now, the crash. In the first run, the test went one stage further, aiming for a thousand players. The server was already badly overloaded, and about seven hundred and fifty bots were connected."
+ },
+ {
+  "id": "d02",
+  "ch": "crash",
+  "text": "When that stage ended, the tool disconnected all of them at the same moment. And the server saves every player's data when they leave, on the same thread that runs the game."
+ },
+ {
+  "id": "d03",
+  "ch": "crash",
+  "text": "It froze. Every five seconds, Paper's watchdog warned that the server hadn't responded. Ten seconds. Twenty. Thirty. After a full minute, it gave up, and shut the server down."
+ },
+ {
+  "id": "d04",
+  "ch": "crash",
+  "text": "So the tool now lets players leave gradually, a few at a time. The second run ended cleanly. That's exactly the kind of problem I want to find now, before launch, and not on a busy Friday night."
+ },
+ {
+  "id": "e01",
+  "ch": "results",
+  "text": "So here's the honest answer. On this PC, one server held two hundred and fifty connected players, with perfect TPS. At four hundred, it lagged badly. And ten thousand was never close."
+ },
+ {
+  "id": "e02",
+  "ch": "results",
+  "text": "Does that mean a Tree Host server tops out at two hundred and fifty players? Not exactly. The bots were using the same CPU as the server, and this is a ten year old desktop, not server hardware."
+ },
+ {
+  "id": "e03",
+  "ch": "results",
+  "text": "But it's a real number, measured, not guessed. And now I have a tool to run the exact same test again on proper hardware, and compare."
+ },
+ {
+  "id": "e04",
+  "ch": "results",
+  "text": "For a real survival server, with everyone moving and exploring, expect fewer players per server. That's normal for Minecraft. It's why big networks spread players across several servers behind a proxy, which Tree Host already supports."
+ },
+ {
+  "id": "f01",
+  "ch": "outro",
+  "text": "Tree Host hasn't launched yet, but you can try the demo at demo dot treehost dot online. If you want to watch the next test live, and tell me what to break next, I stream on Twitch."
+ },
+ {
+  "id": "f02",
+  "ch": "outro",
+  "text": "And tell me in the comments, how many players do you think it'll hold on real server hardware? Thanks for watching."
+ }
+]

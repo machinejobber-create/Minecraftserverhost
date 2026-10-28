@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tree Host overlay: Kick alerts</title>
+  <link rel="stylesheet" href="/overlay/overlay.css">
+</head>
+<body data-theme="kick">
+  <!-- OBS browser source: 1920 x 1080 (transparent). Kick follows, subs, resubs, gifted subs, Kicks and channel point
+       rewards (with the viewer's question or idea), one at a time,
+       top centre. ?names=0 hides usernames · ?sound=0 no sound · ?volume=0.5 quieter (each alert type has its own sound) · ?demo=1 sample alerts while placing it.
+       Tick "Control audio via OBS" to hear the sound on stream. -->
+  <div class="ka-stage" id="stage"></div>
+  <script src="/overlay/overlay.js"></script>
+  <script src="/overlay/kick.js"></script>
+  <script src="/overlay/kick-sounds.js"></script>
+  <script>
+    (() => {
+      const stage = document.getElementById('stage');
+      const sound = Overlay.params.get('sound') !== '0';
+      const queue = [];
+      let busy = false;
+      // Each kind of alert has its own sound (kick-sounds.js). ?volume=0.5 makes them quieter (0 to 2, default 1).
+      const volume = Number.isFinite(Number(Overlay.params.get('volume'))) && Overlay.params.get('volume') !== null ? Number(Overlay.params.get('volume')) : 1;
+      const chime = (e) => { if (sound) KickSounds.play(e.type, { count: e.count || 1, volume }); };
+      const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+      function card(e) {
+        const who = KickFeed.name(e.user, e.type === 'gift' ? 'Someone' : 'A new viewer');
+        switch (e.type) {
+          case 'follow': return ['💚', 'New follower', who, 'Welcome to the Tree Host crew!', false];
+          case 'sub': return ['⭐', 'New subscriber', who, 'Thank you for subscribing!', true];
+          case 'resub': return ['⭐', 'Resubscribed', who, `${plural(e.months, 'month')} with Tree Host!`, true];
+          case 'gift': return ['🎁', `Gifted ${plural(e.count, 'sub')}`, e.user ? who : 'Anonymous', `${plural(e.count, 'viewer')} just got a sub!`, true];
+          case 'reward': return ['🎟️', `Reward · ${e.cost.toLocaleString('en-US')} points`, who, e.input && KickFeed.clean(e.input) ? `${e.title}: "${e.input}"` : e.title, !!e.input];
+          case 'kicks': return ['⚡', `${e.amount} Kicks`, who, e.message && KickFeed.clean(e.message) ? `"${e.message}"` : e.name || 'Thank you!', true];
+          default: return null;
+        }
+      }
+      function next() {
+        const e = queue.shift();
+        if (!e) { busy = false; return; }
+        busy = true;
+        const c = card(e);
+        if (!c) return next();
+        const [icon, label, who, sub, big] = c;
+        const el = document.createElement('div');
+        el.className = `ka ${big ? 'ka-big' : ''}`;
+        el.innerHTML = '<div class="ka-icon"></div><div class="ka-body"><div class="ka-label"></div><div class="ka-who"></div><div class="ka-sub"></div></div>';
+        el.querySelector('.ka-icon').textContent = icon;
+        el.querySelector('.ka-label').textContent = label;
+        el.querySelector('.ka-who').textContent = who;
+        el.querySelector('.ka-sub').textContent = sub;
+        stage.replaceChildren(el);
+        chime(e);
+        setTimeout(() => el.classList.add('out'), big ? 6500 : 4500);
+        setTimeout(() => { el.remove(); next(); }, big ? 7000 : 5000);
+      }
+      KickFeed.onEvent((e) => {
+        if (!['follow', 'sub', 'resub', 'gift', 'kicks', 'reward'].includes(e.type)) return;
+        if (queue.length < 20) queue.push(e);
+        if (!busy) next();
+      });
+    })();
+  </script>
+</body>
+</html>

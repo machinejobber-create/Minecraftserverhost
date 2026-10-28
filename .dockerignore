@@ -1,0 +1,26 @@
+.git
+node_modules
+**/node_modules
+promo
+staging
+test-site-data
+test-site.env
+*.env
+**/.env
+tree-host-firebase.json
+docs
+test
+tools
+
+# The Discord bot runs in this same container, next to the website, so one Render service covers
+# both (deploy/render-start.js starts the two). Only what it needs at runtime is copied in: its
+# source and its package manifests. Everything used to build or run it from a PC stays out.
+deploy
+!deploy/render-start.js
+discord-bot/test
+discord-bot/*.bat
+discord-bot/*.service
+discord-bot/README.md
+# Local state and secrets never go in the image: on Render the state comes from the mounted disk
+# (or BOT_STATE_JSON on the very first boot) and the token from the environment.
+discord-bot/state.json

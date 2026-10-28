@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- The background of the creator link card (1200 x 630): what's the same on every card. Rendered by
+       tools/build-creator-card.js to src/card-assets/creator-card-base.png; src/creator-card.js draws the creator's
+       name, role, picture, link and discount on top at the positions in its LAYOUT (keep the two in step). -->
+  <style>
+    html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; color: #f2f7f3; position: relative;
+      background: radial-gradient(760px 520px at 8% -6%, #1d5234 0%, transparent 62%), radial-gradient(620px 420px at 100% 108%, #123522 0%, transparent 62%), #07100b; }
+    /* A faint block grid on the right, fading out toward the text. */
+    .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(123, 234, 166, 0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(123, 234, 166, 0.07) 1px, transparent 1px);
+      background-size: 42px 42px; background-position: -1px -1px; -webkit-mask-image: linear-gradient(90deg, transparent 38%, #000 78%); mask-image: linear-gradient(90deg, transparent 38%, #000 78%); }
+    .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: linear-gradient(180deg, #7beaa6, #2f9e62); }
+    .official { position: absolute; left: 70px; top: 52px; display: flex; align-items: center; gap: 10px; padding: 8px 20px 8px 10px; border-radius: 999px;
+      border: 2px solid rgba(123, 234, 166, 0.55); background: rgba(70, 195, 123, 0.14); color: #8ff0b5; font-size: 20px; font-weight: 800; letter-spacing: 2.6px; }
+    .official .tick { width: 30px; height: 30px; border-radius: 50%; background: #46c37b; color: #07100b; display: grid; place-items: center; font-size: 18px; letter-spacing: 0; }
+    .x { position: absolute; left: 70px; top: 240px; display: flex; align-items: center; gap: 14px; font-size: 50px; font-weight: 800; letter-spacing: -1px; }
+    .x .times { color: #7beaa6; font-weight: 600; margin-right: 4px; font-size: 46px; }
+    .x img { width: 56px; height: 56px; }
+    .foot { position: absolute; left: 70px; right: 70px; bottom: 0; height: 60px; border-top: 1px solid rgba(123, 234, 166, 0.16); display: flex; align-items: center; justify-content: space-between; font-size: 20px; color: #86a090; }
+    .foot b { color: #c9d8cf; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="stripe"></div>
+  <div class="official"><span class="tick">✔</span>OFFICIAL TREE HOST CREATOR</div>
+  <div class="x"><span class="times">×</span><img src="../public/brand/tree-host-icon.svg" alt="">Tree Host</div>
+  <div class="foot"><span><b>Minecraft server hosting</b> · servers that sleep when nobody's playing</span><span>Paper · Purpur · Fabric · Vanilla</span></div>
+</body>
+</html>

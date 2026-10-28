@@ -1,0 +1,8 @@
+{
+  "id": "treehoststaff",
+  "name": "TreeHostStaff",
+  "version": "${project_version}",
+  "description": "Tree Host staff protection, MOTD, maintenance, and proxy staff chat for Velocity",
+  "authors": ["plex4r"],
+  "main": "online.treehost.staff.velocity.TreeHostVelocityPlugin"
+}

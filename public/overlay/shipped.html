@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tree Host overlay: shipped this week</title>
+  <link rel="stylesheet" href="/overlay/overlay.css">
+</head>
+<body>
+  <!-- OBS browser source: 640 x 360. What the team shipped in the latest week on /updates, one item at a time, with who
+       did it. ?every=8 changes the seconds per item. Add ?theme=devlog to match the dev-log scenes. -->
+  <div class="shipped glass hidden" id="shipped" aria-live="polite">
+    <div class="shipped-top"><span data-logo></span> Shipped <span id="range"></span></div>
+    <div class="shipped-item" id="item">
+      <span class="shipped-kind" id="kind"></span>
+      <div class="shipped-text" id="text"></div>
+      <div class="shipped-by">by <b id="by"></b></div>
+    </div>
+    <div class="shipped-foot"><span id="count"></span><span>demo.treehost.online/updates</span></div>
+  </div>
+  <script src="/overlay/overlay.js"></script>
+  <script src="/overlay/shipped.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tree Host Roadmap</title>
+  <meta name="description" content="See what Tree Host has built, what we're working on next, and how to suggest improvements.">
+  <link rel="canonical" href="https://treehost.online/roadmap">
+  <link rel="icon" href="/brand/tree-host-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body data-page="roadmap">
+  <header id="site-header"></header>
+  <main class="wrap" style="max-width:960px;padding-top:clamp(38px,7vw,76px);padding-bottom:76px">
+    <span class="eyebrow">Built in the open</span>
+    <h1>Where Tree Host is going</h1>
+    <p class="lead" style="max-width:720px">A look at what's already available, what we're improving next, and how you can help shape Tree Host. Plans can change as we learn from testers and customers.</p>
+    <div class="card" style="margin:28px 0;padding:20px">
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="badge green">Available now</span><strong>Useful tools already in Tree Host</strong></div>
+      <ul>
+        <li>Guided dashboard tour for new accounts, with a replay option.</li>
+        <li>Account-synced first-server checklist and console log diagnostics.</li>
+        <li>SHA-256 backup integrity manifests, customer verification and daily checks of the newest backup.</li>
+        <li>Manual and automatic backups, plus restore-to-new-server support.</li>
+        <li>Public system status and incident updates.</li>
+        <li>Help center guides for setup, mods, modpacks, SFTP, billing and troubleshooting.</li>
+        <li>Creator referral links, customer referral rewards and a community server showcase.</li>
+      </ul>
+      <p><a href="/tour">Take the dashboard tour</a> · <a href="/status">View system status</a> · <a href="/help">Browse the help center</a></p>
+    </div>
+    <h2>What we're focusing on next</h2>
+    <p class="muted">These are priorities, not promised release dates.</p>
+    <div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px">
+      <article class="card" style="padding:18px"><span class="badge">Next priority</span><h3>Restore drills</h3><p>Test representative backups by restoring them into isolated temporary servers and confirming the worlds boot.</p></article>
+      <article class="card" style="padding:18px"><span class="badge">Ongoing</span><h3>Deeper diagnostics</h3><p>Expand actual console-log analysis and improve the handoff to support for errors the helper cannot identify. Try the <a href="/diagnostics">diagnostics guide</a>.</p></article>
+      <article class="card" style="padding:18px"><span class="badge">Planned</span><h3>Production restore drills</h3><p>Restore representative backups into isolated test servers and verify that vanilla and modded worlds boot correctly.</p></article>
+      <article class="card" style="padding:18px"><span class="badge">Planned</span><h3>Community showcase</h3><p>Make it easier to discover and share the servers people build with Tree Host.</p></article>
+      <article class="card" style="padding:18px"><span class="badge">Available</span><h3>Customer referrals</h3><p>Share your personal referral link. Earn a free 30-day Sapling plan after a referred customer completes their first paid monthly plan.</p></article>
+      <article class="card" style="padding:18px"><span class="badge">Ongoing</span><h3>Production readiness</h3><p>Capacity, isolation, billing, monitoring, real restore drills and disaster recovery checks.</p></article>
+    </div>
+    <section style="margin-top:34px" class="card">
+      <h2>Have an idea?</h2>
+      <p>Tell us what you're trying to do and why it would help. We review requests alongside reliability and launch work. We don't publish made-up vote counts or promise dates we can't guarantee.</p>
+      <a class="btn-cta" href="mailto:support@treehost.online?subject=Tree%20Host%20feature%20request">Suggest a feature</a>
+      <p class="small muted" style="margin-top:14px">Production hosting is still pre-launch. We'll update this page as priorities and availability change.</p>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="/site.js"></script>
+  <script src="/prelaunch.js" defer></script>
+  <script src="/staging.js" defer></script>
+</body>
+</html>

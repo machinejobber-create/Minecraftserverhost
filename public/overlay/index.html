@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stream overlays</title>
+  <link rel="stylesheet" href="/overlay/overlay.css">
+</head>
+<body class="setup">
+  <!-- The owner's list of stream overlays: every OBS link (with the private key), its size, a Copy and a Preview
+       button, and the Kick connection and channel point rewards. The cards are drawn from OVERLAYS below. -->
+  <header class="su-top">
+    <div class="su-top-in">
+      <div class="su-brand"><span data-logo></span> Stream overlays</div>
+      <nav class="su-nav" id="nav"></nav>
+    </div>
+  </header>
+
+  <main class="su-main">
+    <section class="su-hero">
+      <h1>Your stream overlays</h1>
+      <p class="muted">In OBS: Sources → <b>+</b> → <b>Browser</b>, paste a link, set the width and height. Every link below already has your private key.
+        Change what's on screen live from the <a href="/overlay/control.html" target="_blank" rel="noopener">control page</a>.</p>
+      <div class="su-key su-panel" id="key-box" hidden>
+        <div><b>🔒 Private overlays</b><div class="muted small">Only you can open this page, and the overlays only answer links with your key.
+          "New key" makes every old link stop working (in OBS too).</div></div>
+        <div class="su-key-row"><code id="key"></code><button type="button" class="su-btn" id="key-copy">Copy key</button><button type="button" class="su-btn ghost" id="key-new">New key</button></div>
+        <div class="muted small">Put the new links into all of OBS at once: <code>node tools/stream-overlays/use-hosted.js</code> (uses your API token in <code>promo\stream-music\site-token.txt</code>).</div>
+      </div>
+    </section>
+
+    <!-- ===== Kick ===== -->
+    <section class="su-sec" id="kick">
+      <div class="su-sec-h"><h2><span class="k-chip">KICK</span> Kick</h2><span class="su-pill" id="kick-pill">Checking…</span></div>
+      <p class="muted">Made for streaming on Kick, in the Kick look (black, Kick green, italic). Chat, follows, subs, gifts, Kicks and channel point rewards
+        come from Kick itself, through Kick's official API. Add <code>?demo=1</code> to see sample chat and alerts while placing them.</p>
+      <div class="su-panel su-status" id="kick-status">Checking the Kick connection…</div>
+      <div class="su-panel"><b>Test the Kick alerts</b> <span class="muted small">(pops up on the Kick alerts in OBS right now; do it before going live)</span>
+        <div class="su-row" style="margin-top:8px" id="kick-tests">
+          <button type="button" class="su-btn sm" data-test="follow">Follow</button><button type="button" class="su-btn sm" data-test="sub">Sub</button>
+          <button type="button" class="su-btn sm" data-test="gift">Gifted subs</button><button type="button" class="su-btn sm" data-test="kicks">Kicks</button>
+          <button type="button" class="su-btn sm" data-test="reward">Reward</button></div>
+        <div class="muted small" id="kick-received" style="margin-top:8px"></div></div>
+      <div class="su-panel"><b>Streaming on Kick, talking and showing the demo site?</b> Open the
+        <a href="/overlay/control.html?set=kick" target="_blank" rel="noopener">control page for a Kick stream</a>: it switches every overlay to the Kick look,
+        fills the scenes and "On today's stream", and gives you a button for each segment. On <b>Just talking</b>, put <b>Kick chat</b>
+        (with <code>?bg=0</code>) at 1326, 231 sized 512 × 357.</div>
+      <div class="su-grid" data-cards="kick"></div>
+
+      <details class="su-panel su-fold" id="kick-setup">
+        <summary>⚙️ Connect Kick (once)</summary>
+        <ol class="su-steps">
+          <li>On Kick turn on 2FA, then <a href="https://kick.com/settings/developer" target="_blank" rel="noopener">kick.com/settings/developer</a> → <b>Create App</b>.</li>
+          <li>Redirect URL: <span class="su-copy"><code id="kick-redirect"></code><button type="button" class="su-btn sm" data-copy="kick-redirect">Copy</button></span></li>
+          <li>Turn on <b>Enable webhooks</b>, URL: <span class="su-copy"><code id="kick-hook"></code><button type="button" class="su-btn sm" data-copy="kick-hook">Copy</button></span></li>
+          <li>Scopes, tick only: <i>Read user information</i> · <i>Read channel information</i> · <i>Read Channel points rewards</i> ·
+            <i>Read, add, edit and delete Channel points rewards</i> · <i>Subscribe to events</i>.</li>
+          <li>Add these to the server's environment (on Render: the service → <b>Environment</b>), then deploy/restart:
+            <div class="su-env"><pre id="kick-env">TREEHOST_KICK_CLIENT_ID=paste the Client ID
+TREEHOST_KICK_CLIENT_SECRET=paste the Client Secret
+TREEHOST_KICK_CHANNEL=tree-host
+TREEHOST_KICK_MC_SERVER=id of the stream's Minecraft server (optional)
+TREEHOST_KICK_MC_PLAYER=your Minecraft name (optional)</pre><button type="button" class="su-btn sm" data-copy="kick-env">Copy</button></div>
+            <span class="muted small">The Client Secret is a password: only paste it into the server's environment. The site then listens to the
+              channel by itself (and checks again every 6 hours).</span></li>
+        </ol>
+        <button type="button" class="su-btn" id="kick-connect">Connect now</button>
+      </details>
+
+      <details class="su-panel su-fold" id="kick-rewards-box">
+        <summary>🎟️ Channel point rewards</summary>
+        <p class="muted">Tree Host's rewards, made on the channel for you. Redemptions pop up on the Kick alerts (with the viewer's question or idea);
+          the Minecraft ones happen on your stream's server. Change costs or pause them any time in Kick's Creator Dashboard → Rewards.</p>
+        <div class="su-row">
+          <a class="su-btn" href="/api/kick/connect" id="kick-signin">1. Connect Kick account</a>
+          <button type="button" class="su-btn" id="kick-make">2. Create the rewards</button>
+          <button type="button" class="su-btn ghost" id="kick-out">Disconnect</button>
+          <span class="muted small" id="kick-account"></span>
+        </div>
+        <div class="su-msg" id="kick-rewards-msg" hidden></div>
+        <div class="su-table-wrap"><table class="su-table" id="kick-rewards"></table></div>
+      </details>
+    </section>
+
+    <!-- ===== the rest ===== -->
+    <section class="su-sec" id="every">
+      <div class="su-sec-h"><h2>📺 Every stream</h2></div>
+      <p class="muted">The bar, pop-ups and corners that sit on top of your game or screen.</p>
+      <div class="su-grid" data-cards="every"></div>
+    </section>
+
+    <section class="su-sec" id="scenes">
+      <div class="su-sec-h"><h2>🎬 Full-screen scenes</h2></div>
+      <p class="muted">Set their words, a "starting in 4:59" countdown and an "On today's stream" list on the control page (Scenes).
+        Your own words for one stream: add <code>&amp;title=Break my server&amp;tag=Join and try to crash it</code> to the link (the last word of the title is the accent colour).</p>
+      <div class="su-grid" data-cards="scenes"></div>
+    </section>
+
+    <section class="su-sec" id="game">
+      <div class="su-sec-h"><h2>🎮 Game &amp; chat</h2></div>
+      <div class="su-grid" data-cards="game"></div>
+    </section>
+
+    <section class="su-sec" id="looks">
+      <div class="su-sec-h"><h2>🎨 Looks</h2></div>
+      <div class="su-grid su-grid-3">
+        <div class="su-card"><h3><span class="k-chip">KICK</span> Kick <small class="muted">(every overlay, unless you pick another)</small></h3><p class="muted">Black, Kick green and italic. The scenes say "LIVE ON KICK" and "Follow on Kick".</p><code>?theme=kick</code></div>
+        <div class="su-card"><h3>Tree Host</h3><p class="muted">The original: green and red, rounded glass.</p><code>?theme=default</code></div>
+        <div class="su-card"><h3>Dev log</h3><p class="muted">For streams about building Tree Host: an editor grid, a terminal prompt, <i>$ git stash</i> on BRB.</p><code>?theme=devlog</code></div>
+      </div>
+      <p class="muted small">Pick one under "Look on every overlay" on the <a href="/overlay/control.html" target="_blank" rel="noopener">control page</a> and every overlay switches
+        within a few seconds. A <code>?theme=</code> on one overlay's link keeps that overlay on that look. The Kick overlays are always in the Kick look.</p>
+    </section>
+
+    <section class="su-sec" id="golive">
+      <div class="su-sec-h"><h2>✅ Before you go live</h2></div>
+      <ul class="su-check">
+        <li>Turn on <b>Streamer mode</b> in the dashboard (account menu, or Ctrl+Shift+S): emails and IP addresses are hidden.</li>
+        <li>Every overlay shows <b>demo.treehost.online</b> and its QR code. A shorter link for one stream: add <code>?link=your.short.link</code> to the bar or scene link.</li>
+        <li>Streaming the site and the demo with no test site? Run <code>Start-Overlays.bat</code>: the same links keep working and the numbers come from demo.treehost.online.</li>
+        <li>Tick <b>Control audio via OBS</b> on the alerts sources to hear their sounds on stream.</li>
+        <li>Kick: check the status at the top of the Kick section says it's connected, and that the last event was recent.</li>
+      </ul>
+    </section>
+  </main>
+
+  <div class="su-toast" id="toast" hidden></div>
+
+  <script src="/overlay/overlay.js"></script>
+  <script>
+    (() => {
+      // [section, name, file + query, size, what it does, options [[param, meaning]], has ?demo=1]
+      const OVERLAYS = [
+        ['kick', 'Kick chat', 'kick-chat.html', '520 × 900', 'Live Kick chat with Kick emotes, badges and name colours. A ban or timeout takes that viewer\'s messages off the screen.', [['?fade=60', 'hide after 60 s'], ['?commands=1', 'show !commands'], ['?bg=0', 'no panel']], true],
+        ['kick', 'Kick alerts', 'kick-alerts.html', '1920 × 1080 · transparent', 'Follows, subs, resubs, gifted subs, Kicks and channel point rewards pop up one at a time, top centre, with a sound.', [['?names=0', 'hide names'], ['?sound=0', 'no sound']], true],
+        ['kick', 'Kick bar', 'kick-bar.html', '1920 × 1080', '"Follow kick.com/tree-host", live viewers, followers, the newest follower, and the demo link with its QR code.', [['?goal=500', 'follower goal bar']], true],
+        ['kick', 'Hangout scene', 'kick-hangout.html?name=Daniel', '1920 × 1080', 'A whole scene for hanging out with chat: your webcam big (put it on top at 60, 130 sized 1040 × 585), a question for chat every 90 s that chat answers with 1, 2 or 3 (live bars), a welcome pop-up for each new chatter, Kick chat, and a card that rotates through say hi, try the demo, follow and channel points.', [['?every=60', 'seconds per question'], ['?role=…', 'the line under your name']], true],
+        ['kick', 'Live coding scene', 'kick-code.html', '1920 × 1080', 'Your editor big (window capture on top at 30, 104 sized 1440 × 810) and your webcam (1500, 104, 390 × 219), Kick chat with questions highlighted, a live-for timer, Now building, Shipped this week and the demo QR.', [['?file=server.js', 'the editor tab name']], true],
+        ['every', 'Bottom bar', 'bar.html', '1920 × 320', 'The demo link, a QR code, live numbers and the "Now: …" segment box above it.', [['?link=…', 'shorter link']], false],
+        ['every', 'Alerts', 'alerts.html', '1920 × 1080 · transparent', 'Pops up when a viewer makes or starts a server.', [['?names=0', 'hide names'], ['?sound=0', 'no chime']], true],
+        ['every', 'Launch fund', 'fund.html', '760 × 300', 'The goal bar, and a pop-up when someone becomes a Supporter, Founder or Legend.', [], true],
+        ['every', 'Now playing', 'music.html', '700 × 190', 'Follows the stream music player, with each track\'s own colours. Hides when paused.', [], true],
+        ['every', 'Reset countdown', 'corner.html', '560 × 160', 'When test servers are reset, and that they may be slow.', [], false],
+        ['every', 'Webcam frame', 'cam.html?name=Daniel&role=Building%20Tree%20Host', '520 × 360', 'A border and name tag over your webcam (webcam underneath, cropped to 480 × 270 at 20, 20).', [], false],
+        ['every', 'Shipped this week', 'shipped.html', '640 × 360', 'What the team shipped this week on /updates, one item at a time.', [['?every=8', 'seconds per item']], false],
+        ['scenes', 'Starting soon', 'screen.html?mode=starting', '1920 × 1080', 'Countdown, today\'s segments and the demo QR code.', [], false],
+        ['scenes', 'Be right back', 'screen.html?mode=brb', '1920 × 1080', 'For short breaks.', [], false],
+        ['scenes', 'Thanks for watching', 'screen.html?mode=ending', '1920 × 1080', 'The end screen.', [], false],
+        ['scenes', 'Away', 'away.html?name=Daniel', '1920 × 1080', 'A Tree Host terminal typing jokes and live numbers: use it as the Automatic Scene Switcher\'s "When no window matches" scene.', [], false],
+        ['scenes', 'Just talking (back)', 'talk.html?layer=back', '1920 × 1080', 'Bottom layer of the talking scene. Then your webcam at 80, 170 sized 1200 × 675.', [], false],
+        ['scenes', 'Just talking (front)', 'talk.html?name=Daniel', '1920 × 1080', 'Top layer: chat panel, segment, QR code and the strip with Shipped this week. Your chat goes at 1326, 231 sized 512 × 357.', [], false],
+        ['game', 'Challenge', 'challenge.html', '460 × 620 · transparent', 'A clock and goals you tick off live ("Beat Minecraft in 2 hours"). control.html?set=minecraft sets up the whole stream.', [['?compact=1', 'clock + next goal only (460 × 170)']], false],
+        ['game', 'Chat control', 'chat.html', '1920 × 1080', 'Chat votes the next topic (!1 !2 !3), skips songs (!skip) and asks questions (!ask), with Claude as co-host. Turn it on on the control page.', [], false],
+      ];
+      const SECTIONS = [['kick', 'Kick'], ['every', 'Every stream'], ['scenes', 'Scenes'], ['game', 'Game & chat'], ['looks', 'Looks'], ['golive', 'Go live']];
+      const local = location.host === 'localhost:8770';
+      const base = local ? 'http://localhost:8770' : location.origin;
+      let key = '';
+      const $ = (id) => document.getElementById(id);
+      const toast = (t) => { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (el.hidden = true), 1800); };
+      const copy = (text) => navigator.clipboard.writeText(text).then(() => toast('Copied'), () => toast('Select it and press Ctrl+C'));
+      const link = (file, extra = {}) => {
+        const u = new URL(`${base}/overlay/${file}`);
+        if (key && !local) u.searchParams.set('key', key);
+        for (const [k, v] of Object.entries(extra)) u.searchParams.set(k, v);
+        return u.toString();
+      };
+
+      // the menu
+      $('nav').innerHTML = SECTIONS.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('');
+      const navLinks = [...$('nav').querySelectorAll('a')];
+      const spy = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) navLinks.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === `#${e.target.id}`));
+      }), { rootMargin: '-35% 0px -60% 0px' });
+      SECTIONS.forEach(([id]) => $(id) && spy.observe($(id)));
+
+      // the cards
+      function draw() {
+        document.querySelectorAll('[data-cards]').forEach((grid) => {
+          grid.replaceChildren(...OVERLAYS.filter((o) => o[0] === grid.dataset.cards).map(([, name, file, size, what, opts, demo]) => {
+            const card = document.createElement('div');
+            card.className = 'su-card';
+            card.innerHTML = `<div class="su-card-h"><h3></h3><span class="su-size"></span></div><p class="muted"></p>
+              <div class="su-url"><code></code></div><div class="su-opts"></div>
+              <div class="su-row"><button type="button" class="su-btn sm">Copy link</button><a class="su-btn sm ghost" target="_blank" rel="noopener">Preview</a></div>`;
+            card.querySelector('h3').textContent = name;
+            card.querySelector('.su-size').textContent = size;
+            card.querySelector('p').textContent = what;
+            const url = link(file);
+            card.querySelector('code').textContent = url;
+            card.querySelector('button').addEventListener('click', () => copy(url));
+            card.querySelector('a').href = demo ? link(file, { demo: '1' }) : url;
+            card.querySelector('a').textContent = demo ? 'Preview (demo)' : 'Preview';
+            const o = card.querySelector('.su-opts');
+            for (const [param, meaning] of opts) {
+              const s = document.createElement('span');
+              s.className = 'su-opt';
+              s.innerHTML = '<code></code> ';
+              s.querySelector('code').textContent = param;
+              s.append(meaning);
+              o.append(s);
+            }
+            return card;
+          }));
+        });
+      }
+      draw();
+
+      // the private key (hosted)
+      if (!local) {
+        fetch('/api/overlay/key').then((r) => (r.ok ? r.json() : {})).then((d) => {
+          if (!d.key) return;
+          key = d.key;
+          $('key').textContent = key;
+          $('key-box').hidden = false;
+          draw();
+        }).catch(() => {});
+        $('key-copy').addEventListener('click', () => copy(key));
+        $('key-new').addEventListener('click', async () => {
+          if (!confirm('Make a new key? Every overlay link with the old key (in OBS too) stops working until you update it.')) return;
+          const r = await fetch('/api/overlay/key/rotate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+          if (r.ok) location.reload();
+        });
+      }
+
+      // Kick: connection, setup and rewards
+      $('kick-hook').textContent = `${location.origin}/api/kick/webhook`;
+      $('kick-redirect').textContent = `${location.origin}/api/kick/oauth/callback`;
+      document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => copy($(b.dataset.copy).textContent)));
+      const msg = $('kick-rewards-msg');
+      const say = (t, bad) => { msg.textContent = t; msg.hidden = !t; msg.classList.toggle('bad', !!bad); };
+      const back = new URLSearchParams(location.search).get('kick');
+      if (back) {
+        $('kick-rewards-box').open = true;
+        say(back === 'connected' ? 'Kick account connected. Now press "Create the rewards".' : back, back !== 'connected');
+        history.replaceState(null, '', location.pathname + '#kick');
+      }
+      const post = (url) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }).then(async (r) => ({ ok: r.ok, j: await r.json().catch(() => ({})) }));
+      const ago = (t) => { const s = Math.round((Date.now() - t) / 1000); return s < 90 ? `${s} s ago` : s < 5400 ? `${Math.round(s / 60)} min ago` : `${Math.round(s / 3600)} h ago`; };
+      const pill = (text, cls) => { const p = $('kick-pill'); p.textContent = text; p.className = `su-pill ${cls}`; };
+      const status = (s) => {
+        if (!s) { pill('Owner only', 'off'); $('kick-status').textContent = 'Sign in as the owner to see the Kick connection.'; return; }
+        $('kick-account').textContent = s.account ? `✓ Kick account connected${s.account.name ? ` (${s.account.name})` : ''}` : 'Kick account not connected yet';
+        if (!s.configured) {
+          pill('Not set up', 'off');
+          $('kick-status').textContent = 'Not connected yet: open "Connect Kick (once)" below.';
+          $('kick-setup').open = true;
+          return;
+        }
+        const ok = s.subscribed.length > 0 && !s.lastError;
+        pill(ok ? 'Connected' : 'Needs a look', ok ? 'on' : 'warn');
+        $('kick-status').textContent = `kick.com/${s.channel}: listening for ${s.subscribed.length} kinds of events` +
+          `${s.lastWebhookAt ? ` · last one ${ago(s.lastWebhookAt)}` : ' · nothing received yet'}${s.lastError ? ` · Problem: ${s.lastError}` : ''}`;
+        // What Kick has actually sent since the site started: shows straight away if follows never arrive.
+        const NAMES = { 'chat.message.sent': 'chat messages', 'channel.followed': 'follows', 'channel.subscription.new': 'subs', 'channel.subscription.renewal': 'resubs',
+          'channel.subscription.gifts': 'gifted subs', 'kicks.gifted': 'Kicks', 'channel.reward.redemption.updated': 'rewards', 'livestream.status.updated': 'live/offline' };
+        const r = s.received || {};
+        $('kick-received').textContent = 'Received from Kick since the site started: ' +
+          Object.entries(NAMES).map(([k, n]) => `${r[k] || 0} ${n}`).join(' · ');
+      };
+      document.querySelectorAll('[data-test]').forEach((b) => b.addEventListener('click', async () => {
+        const r = await fetch('/api/overlay/kick/test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: b.dataset.test }) });
+        toast(r.ok ? `Test ${b.textContent.toLowerCase()} sent: watch the Kick alerts in OBS` : 'Could not send the test');
+      }));
+      const refresh = () => fetch('/api/overlay/kick/status').then((r) => (r.ok ? r.json() : null)).then(status).catch(() => status(null));
+      refresh();
+      $('kick-connect').addEventListener('click', async () => {
+        $('kick-status').textContent = 'Connecting…';
+        const { ok, j } = await post('/api/overlay/kick/connect');
+        if (!ok) { $('kick-status').textContent = j.error || 'Could not connect.'; pill('Needs a look', 'warn'); return; }
+        refresh();
+      });
+      fetch('/api/overlay/kick/rewards').then((r) => (r.ok ? r.json() : null)).then((d) => {
+        if (!d) return;
+        const t = $('kick-rewards');
+        t.innerHTML = '<thead><tr><th>Reward</th><th class="num">Points</th><th>What happens</th></tr></thead><tbody></tbody>';
+        for (const r of d.rewards) {
+          const tr = t.tBodies[0].insertRow();
+          const c1 = tr.insertCell();
+          c1.textContent = r.title;
+          if (r.minecraft) c1.insertAdjacentHTML('beforeend', ' <span class="su-tag">Minecraft</span>');
+          if (r.input) c1.insertAdjacentHTML('beforeend', ' <span class="su-tag">viewer types</span>');
+          const c2 = tr.insertCell(); c2.className = 'num'; c2.textContent = r.cost.toLocaleString('en-US');
+          tr.insertCell().textContent = r.description;
+        }
+        if (!d.minecraft.server && !back) say('The Minecraft rewards are made once TREEHOST_KICK_MC_SERVER is set.');
+      }).catch(() => {});
+      $('kick-make').addEventListener('click', async () => {
+        say('Making the rewards on Kick…');
+        const { ok, j } = await post('/api/overlay/kick/rewards');
+        if (!ok) { say(j.error || 'Could not make the rewards.', true); return; }
+        say(`Made ${j.created.length} reward${j.created.length === 1 ? '' : 's'}` + (j.already.length ? ` · ${j.already.length} were already there` : '') + (j.errors.length ? ` · Problems: ${j.errors.join('; ')}` : ''), j.errors.length > 0);
+      });
+      $('kick-out').addEventListener('click', async () => {
+        if (!confirm('Disconnect the Kick account? The rewards stay on Kick; you can connect again any time.')) return;
+        await post('/api/overlay/kick/disconnect');
+        say('Kick account disconnected.');
+        refresh();
+      });
+    })();
+  </script>
+</body>
+</html>

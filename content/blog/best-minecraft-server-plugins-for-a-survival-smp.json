@@ -1,0 +1,277 @@
+{
+  "slug": "best-minecraft-server-plugins-for-a-survival-smp",
+  "title": "Best Minecraft Server Plugins for a Survival SMP",
+  "description": "The plugins a survival SMP actually needs: permissions, homes, anti-grief, rollback and performance tools, with first commands for each on Paper.",
+  "keywords": [
+    "best minecraft server plugins for survival",
+    "survival smp plugins",
+    "minecraft survival server plugins",
+    "essentialsx luckperms coreprotect",
+    "best paper plugins"
+  ],
+  "published": "2026-11-23",
+  "updated": "2026-11-23",
+  "faq": [
+    {
+      "q": "What are the best plugins for a Minecraft survival server?",
+      "a": "LuckPerms, EssentialsX, GriefPrevention, CoreProtect, Chunky and spark cover most survival servers. Add WorldGuard for protected areas such as spawn. Keep the list short, so the game stays close to vanilla."
+    },
+    {
+      "q": "How many plugins is too many for a Minecraft server?",
+      "a": "There is no fixed number. A few well-made plugins use less than one badly written plugin. Add them one at a time, and use spark to see which ones cost the most time. If TPS drops after you add one, remove it."
+    },
+    {
+      "q": "Do I need a plugin to stop griefing?",
+      "a": "On a friends-only server you can often rely on trust and a whitelist. On a public server, use a claim plugin such as GriefPrevention, plus CoreProtect so you can see who did what and roll it back."
+    },
+    {
+      "q": "Do survival plugins work on Fabric or Forge?",
+      "a": "No. Bukkit, Spigot and Paper plugins run on Paper, Spigot and Purpur. Fabric and Forge use mods instead, which are a different kind of file."
+    },
+    {
+      "q": "Should I use GriefPrevention or WorldGuard?",
+      "a": "They do different jobs. GriefPrevention lets players claim their own land. WorldGuard protects regions that admins define, such as spawn. Many servers run both."
+    },
+    {
+      "q": "Will plugins make my server lag?",
+      "a": "Some can. Most well-known plugins are light, but heavy ones and misconfigured ones add up. Run `/spark profiler start` to see where the time goes, and pre-generate your world with Chunky."
+    },
+    {
+      "q": "Where do I download Minecraft plugins safely?",
+      "a": "Use the plugin's official page, Modrinth or Hangar. Avoid re-upload sites. Match the plugin version to your Minecraft version, and read the changelog."
+    }
+  ],
+  "body": [
+    {
+      "p": "The best plugins for a survival SMP are LuckPerms for permissions, EssentialsX for homes and teleports, GriefPrevention or WorldGuard for protection, and CoreProtect to undo damage. Add Chunky to pre-generate the world and spark to find lag. Five or six plugins cover almost every survival server. Everything here runs on Paper."
+    },
+    {
+      "p": "A survival multiplayer (SMP) server is simple: friends build, farm and explore together. You want it to stay close to vanilla, so the plugin list should be short. Every plugin you add is something to update, configure and debug. This guide picks the ones that earn their place, says what each one does, and shows the first commands to run. It is written for Paper on Minecraft 1.21 and newer. Always check the plugin's download page for the version you run."
+    },
+    {
+      "h2": "Quick picks"
+    },
+    {
+      "table": {
+        "head": [
+          "Job",
+          "Plugin",
+          "Do you need it?"
+        ],
+        "rows": [
+          [
+            "Permissions and ranks",
+            "LuckPerms",
+            "Yes, as soon as you have a moderator"
+          ],
+          [
+            "Homes, spawn, teleport requests, kits",
+            "EssentialsX",
+            "Yes, for most SMPs"
+          ],
+          [
+            "Stop griefing: claim land",
+            "GriefPrevention",
+            "Yes, for public or semi-public servers"
+          ],
+          [
+            "Stop griefing: protect regions",
+            "WorldGuard",
+            "For spawn and admin-built areas"
+          ],
+          [
+            "Undo damage and see who did it",
+            "CoreProtect",
+            "Yes, even on friends-only servers"
+          ],
+          [
+            "Faster world exploring",
+            "Chunky",
+            "Strongly recommended"
+          ],
+          [
+            "Find the cause of lag",
+            "spark",
+            "Install it before you need it"
+          ],
+          [
+            "Let older or newer clients join",
+            "ViaVersion",
+            "Only if players use other versions"
+          ],
+          [
+            "Bedrock players on a Java server",
+            "Geyser and Floodgate",
+            "Only if you have Bedrock friends"
+          ],
+          [
+            "Live map on a web page",
+            "Dynmap or BlueMap",
+            "Optional"
+          ]
+        ]
+      }
+    },
+    {
+      "h2": "1. LuckPerms: permissions and ranks"
+    },
+    {
+      "p": "LuckPerms decides who can run which command. Without it, you have two groups: operators who can do everything, and players who can do very little. With it, you can make a Moderator who can teleport and mute but cannot give items."
+    },
+    {
+      "list": [
+        "Install it, then restart the server.",
+        "Run `/lp editor` in the console or in game. It gives you a link to a web editor where you click to add groups and permissions.",
+        "Or use commands: `/lp creategroup moderator`, then `/lp group moderator permission set essentials.tp true`.",
+        "Add someone to the group with `/lp user PlayerName parent add moderator`."
+      ]
+    },
+    {
+      "p": "Keep permission changes small. Start with a `default` group for everyone and one `moderator` group. You can always add more later. If you only need one or two ops, the vanilla [op command](/blog/how-to-make-yourself-op-on-a-minecraft-server) is enough, and you can add LuckPerms when the staff team grows."
+    },
+    {
+      "h2": "2. EssentialsX: the quality-of-life basics"
+    },
+    {
+      "p": "EssentialsX adds the commands players expect on a server: `/sethome`, `/home`, `/spawn`, `/tpa`, `/warp`, `/back` and kits. It is split into modules, so you install the main jar and only the extra modules you want, such as EssentialsX Chat or EssentialsX Spawn."
+    },
+    {
+      "list": [
+        "`/sethome base` saves a home, and `/home base` takes you back.",
+        "`/tpa PlayerName` asks to teleport to a friend, who answers with `/tpaccept`.",
+        "`/setspawn` sets where new players arrive.",
+        "`/warp` lets you build a list of shared places, such as a market."
+      ]
+    },
+    {
+      "p": "Think about balance. Unlimited homes and instant teleports make survival much easier, which some groups love and others find boring. Edit `plugins/Essentials/config.yml` to set teleport delays and a home limit."
+    },
+    {
+      "h2": "3. GriefPrevention: let players claim their land"
+    },
+    {
+      "p": "GriefPrevention lets players protect their own builds without asking an admin. A player holds a golden shovel and clicks two corners, and the area inside is theirs. Nobody else can break blocks, open chests or hurt animals there unless the owner trusts them."
+    },
+    {
+      "list": [
+        "New players get a small starting claim on their first build, such as a chest or bed.",
+        "They gain more claim blocks the longer they play.",
+        "`/trust PlayerName` lets a friend build in the claim you are standing in.",
+        "`/abandonclaim` gives the land back."
+      ]
+    },
+    {
+      "p": "This works well for public servers where you do not know everyone. On a small friends-only SMP you may not need it at all."
+    },
+    {
+      "h2": "4. WorldGuard: protect the places you build"
+    },
+    {
+      "p": "WorldGuard protects regions you choose, set by an admin. It needs WorldEdit to select the area. Use it for spawn, a shop street or an admin-built arena, where you want nobody to break anything, including you by accident."
+    },
+    {
+      "list": [
+        "Select the area with the WorldEdit wand, `//wand`.",
+        "Create a region: `/rg define spawn`.",
+        "Block building for everyone: `/rg flag spawn build deny`.",
+        "Turn off creeper damage there: `/rg flag spawn creeper-explosion deny`."
+      ]
+    },
+    {
+      "p": "WorldGuard and GriefPrevention solve different problems. GriefPrevention is for player land. WorldGuard is for places the admins own. Many servers run both."
+    },
+    {
+      "h2": "5. CoreProtect: your undo button"
+    },
+    {
+      "p": "CoreProtect logs every block change, chest access and kill, then lets you roll them back. It is the plugin you are glad to have the day somebody breaks the spawn or empties a chest."
+    },
+    {
+      "list": [
+        "`/co inspect` turns on inspect mode. Click any block to see who changed it and when.",
+        "`/co rollback u:PlayerName t:1d r:30` undoes that player's last day of changes within 30 blocks.",
+        "`/co restore` reverses a rollback if you made a mistake.",
+        "`/co lookup` searches the log without changing anything."
+      ]
+    },
+    {
+      "p": "CoreProtect keeps its log in a database file, so it grows over time. It does not replace [backups](/blog/how-to-back-up-a-minecraft-server). A rollback fixes some blocks, while a backup restores the whole world."
+    },
+    {
+      "h2": "6. Chunky: pre-generate the world"
+    },
+    {
+      "p": "Generating new chunks as players fly around is one of the biggest causes of lag. Chunky builds the area ahead of time, so exploring is smooth. Run it once, before launch, and again if you grow the border. We have a full walkthrough in [how to pre-generate a Minecraft world with Chunky](/blog/how-to-pregenerate-a-minecraft-world-with-chunky)."
+    },
+    {
+      "h2": "7. spark: find out why it lags"
+    },
+    {
+      "p": "spark is a profiler. When the server feels slow, `/spark profiler start` records what the server is doing, and `/spark profiler stop` gives you a web report showing the plugin or the redstone farm that is costing the most time. `/spark tps` shows your current ticks per second. If you are new to those numbers, read [what TPS is in Minecraft](/blog/what-is-tps-in-minecraft), then work through [how to fix Minecraft server lag](/blog/how-to-fix-minecraft-server-lag)."
+    },
+    {
+      "h2": "Optional plugins worth a look"
+    },
+    {
+      "list": [
+        "**ViaVersion**: lets players on a slightly newer client join. Install ViaBackwards too if you want older clients.",
+        "**Geyser and Floodgate**: let Bedrock players (phones, consoles, Windows 10 and 11) join a Java server.",
+        "**Dynmap or BlueMap**: a live map of your world on a web page.",
+        "**A Discord bridge**: shows chat between Minecraft and a Discord channel."
+      ]
+    },
+    {
+      "h2": "Plugins to skip"
+    },
+    {
+      "list": [
+        "**Anything that changes core survival too much.** Flying, instant mining and mob changes turn survival into a different game.",
+        "**Two plugins that do the same job.** Two claim plugins or two permission plugins will fight each other.",
+        "**Old jars from random sites.** Download from the plugin's official page or Modrinth, and match your Minecraft version.",
+        "**Big \"all in one\" packs** you do not understand. You can't fix what you can't read."
+      ]
+    },
+    {
+      "h2": "How to install them"
+    },
+    {
+      "list": [
+        "Check you run Paper, Purpur or Spigot. Plugins do not run on Vanilla, Fabric or Forge.",
+        "Download the `.jar` for your Minecraft version.",
+        "Put it in the `plugins` folder, or upload it in your panel.",
+        "Restart the server. A reload can break plugins, so restart instead.",
+        "Check the console for errors, then edit the files in `plugins/<PluginName>/`."
+      ]
+    },
+    {
+      "p": "The full steps, with the common errors, are in [how to add plugins to a Minecraft server](/blog/how-to-add-plugins-to-a-minecraft-server). Not sure which server software? Read [Paper vs Purpur vs Fabric](/blog/paper-vs-purpur-vs-fabric)."
+    },
+    {
+      "h2": "A starter setup you can copy"
+    },
+    {
+      "list": [
+        "**Day one:** Paper, LuckPerms, EssentialsX, CoreProtect, Chunky.",
+        "**When strangers join:** add GriefPrevention and a whitelist (see [how to whitelist a server](/blog/how-to-whitelist-a-minecraft-server)).",
+        "**When the server grows:** add WorldGuard for spawn, and keep spark installed.",
+        "**Only if needed:** ViaVersion, Geyser and Floodgate, a map."
+      ]
+    },
+    {
+      "p": "Add one plugin at a time. Restart, test it, then move on. If something breaks, you know what caused it."
+    },
+    {
+      "h2": "Running a survival server on Tree Host"
+    },
+    {
+      "p": "On Tree Host, open the Plugins tab, click Browse plugins and search. It only shows plugins that work with your server type and version, so you will not install the wrong jar by accident. You can also upload your own jar. Plugins load after a restart. See the [servers guide](/help/servers) for the steps. Creating your own server opens at launch, and you can read about the plans on the [pricing page](/pricing)."
+    },
+    {
+      "cta": {
+        "text": "Tree Host runs Paper with a plugin browser that only shows what works on your version. Check the plans or try the demo server.",
+        "primary": "See plans",
+        "demo": "Try the demo server"
+      }
+    }
+  ]
+}

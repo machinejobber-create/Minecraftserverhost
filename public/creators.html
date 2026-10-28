@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Creator Program - Tree Host</title>
+  <meta name="description" content="Get paid to recommend Tree Host. Share your personal link, earn 10-20% of every referred first payment, paid out without asking. No follower minimums to start.">
+  <link rel="icon" href="/brand/tree-host-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+  <style>
+    .tier-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:20px; align-items:stretch; }
+    .tier-card { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:28px; display:flex; flex-direction:column; position:relative; transition:transform .25s, box-shadow .25s, border-color .25s; }
+    .tier-card:hover { transform:translateY(-4px); box-shadow:0 24px 60px rgba(0,0,0,.4); }
+    .tier-card.gold { border-color:rgba(232,194,122,.55); background:linear-gradient(135deg, rgba(232,194,122,.10), var(--panel) 55%); }
+    .tier-badge { width:58px; height:58px; border-radius:50%; display:grid; place-items:center; margin-bottom:14px; position:relative; box-shadow: inset 0 0 0 2px currentColor, inset 0 0 0 5px var(--panel), inset 0 0 0 7px currentColor; font-size:10px; font-weight:800; letter-spacing:1px; }
+    .tier-badge.bronze { color:#e0a878; background:radial-gradient(circle at 32% 28%, rgba(224,168,120,.4), rgba(138,90,52,.16) 65%); }
+    .tier-badge.silver { color:#d7dee3; background:radial-gradient(circle at 32% 28%, rgba(215,222,227,.38), rgba(124,139,149,.14) 65%); }
+    .tier-badge.gold { color:#e8c27a; background:radial-gradient(circle at 32% 28%, rgba(232,194,122,.42), rgba(197,169,68,.16) 65%); }
+    .tier-badge::after { content:""; position:absolute; inset:12px; border-radius:50%; background:currentColor; opacity:.14; }
+    .tier-card h3 { font-size:20px; margin-bottom:2px; }
+    .tier-pct { font-size:40px; font-weight:800; line-height:1.1; background:linear-gradient(180deg, var(--accent2), var(--accent)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .tier-card.gold .tier-pct { background:linear-gradient(180deg,#f0cf8c,#c5a944); -webkit-background-clip:text; background-clip:text; }
+    .tier-req { color:var(--muted); font-size:14.5px; margin:6px 0 0; }
+    .tier-card.tier-note { background:var(--panel2); }
+    .tier-card.tier-note p { color:var(--muted); font-size:14.5px; margin:0; }
+    .tier-card.tier-note b { color:var(--accent2); }
+    .steps-box { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; position:relative; }
+    .steps-box::before { content:""; position:absolute; top:34px; left:16%; right:16%; height:2px; background:linear-gradient(90deg, var(--accent), var(--accent2)); transform:scaleX(0); transform-origin:left; transition:transform 1.4s ease .3s; }
+    .steps-box.in::before { transform:scaleX(1); }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    textarea { padding:11px 12px; border-radius:10px; border:1px solid var(--border); background:var(--bg2); color:var(--text); font:inherit; font-weight:400; width:100%; resize:vertical; }
+    textarea:focus { outline:none; border-color:var(--accent); }
+    select { padding:11px 12px; border-radius:10px; border:1px solid var(--border); background:var(--bg2); color:var(--text); font:inherit; font-weight:400; width:100%; }
+    select:focus { outline:none; border-color:var(--accent); }
+    .char-count { font-size:12.5px; color:var(--muted); text-align:right; margin-top:4px; }
+    .char-count.over { color:#ff8f8f; }
+    .form-ok { background:rgba(70,195,123,.12); border:1px solid rgba(70,195,123,.45); color:var(--accent2); border-radius:10px; padding:14px 16px; font-size:14.5px; }
+    .form-err { background:rgba(220,80,80,.12); border:1px solid rgba(255,120,120,.45); color:#ff9d9d; border-radius:10px; padding:14px 16px; font-size:14.5px; }
+    .result-head { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+    .tier-badge-sm { display:inline-block; font-size:12px; font-weight:800; letter-spacing:.5px; padding:3px 12px; border-radius:99px; border:1px solid; text-transform:uppercase; }
+    .tier-badge-sm.bronze { color:#e0a878; border-color:#8a5a34; background:rgba(138,90,52,.22); }
+    .tier-badge-sm.silver { color:#d7dee3; border-color:#7c8b95; background:rgba(124,139,149,.18); }
+    .tier-badge-sm.gold { color:#e8c27a; border-color:#c5a944; background:rgba(197,169,68,.18); }
+    .stat-boxes { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:16px 0; }
+    .stat-box { background:var(--bg2); border:1px solid var(--border); border-radius:10px; padding:12px 14px; }
+    .stat-box .v { font-size:22px; font-weight:800; color:var(--accent2); font-variant-numeric:tabular-nums; line-height:1.2; }
+    .stat-box .l { font-size:12.5px; color:var(--muted); }
+    .code-chip { display:flex; align-items:center; gap:8px; background:rgba(70,195,123,.10); border:1px solid rgba(70,195,123,.35); border-radius:10px; padding:10px 12px; font-family:var(--mono); font-size:15px; font-weight:700; color:var(--accent2); }
+    .code-chip.off { opacity:.55; border-style:dashed; }
+    .copy-btn { background:none; border:1px solid var(--border); border-radius:8px; color:var(--muted); font:inherit; font-size:13px; font-weight:600; padding:5px 12px; cursor:pointer; transition:border-color .2s, color .2s; margin-left:auto; flex:none; }
+    .copy-btn:hover { border-color:var(--accent); color:var(--accent2); }
+    .ref-link { font-family:var(--mono); font-size:13.5px; word-break:break-all; }
+    .earnings { list-style:none; padding:0; margin:0; }
+    .earnings li { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid var(--border); font-size:14px; }
+    .earnings li:last-child { border-bottom:0; }
+    .earnings .amt { font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .earnings .amt.pos { color:var(--accent2); }
+    .earnings .amt.neg { color:#ff8f8f; }
+    .earnings .lbl { color:var(--muted); }
+    @media (max-width:600px) { .stat-boxes { grid-template-columns:1fr 1fr; } }
+    @media (max-width:960px) { .steps-box { grid-template-columns:1fr; gap:34px; } .steps-box::before { display:none; } }
+    @media (max-width:600px) { .form-row { grid-template-columns:1fr; } }
+
+    /* ---------- perks ---------- */
+    .perks-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+    .perk { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:22px 20px; display:flex; flex-direction:column; gap:10px; transition:border-color .25s,transform .25s; }
+    .perk:hover { border-color:rgba(70,195,123,.4); transform:translateY(-3px); }
+    .perk-ico { width:42px; height:42px; border-radius:10px; display:grid; place-items:center; background:rgba(70,195,123,.12); flex:none; }
+    .perk h3 { font-size:16px; margin:0; }
+    .perk p { color:var(--muted); font-size:14px; margin:0; line-height:1.55; }
+    .perk.accent { border-color:rgba(70,195,123,.4); background:linear-gradient(135deg,rgba(70,195,123,.08),var(--panel) 60%); }
+    /* ---------- earn example ---------- */
+    .earn-example { background:var(--panel2); border:1px solid var(--border); border-radius:14px; padding:20px 22px; margin-top:24px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+    .earn-example .earn-num { font-size:32px; font-weight:800; color:var(--accent2); white-space:nowrap; }
+    .earn-example p { color:var(--muted); font-size:14px; margin:0; }
+    /* ---------- events ---------- */
+    .events-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+    .event-card { background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:24px; display:flex; flex-direction:column; gap:12px; transition:transform .25s,border-color .25s,box-shadow .25s; }
+    .event-card:hover { transform:translateY(-4px); border-color:rgba(70,195,123,.4); box-shadow:0 16px 44px rgba(0,0,0,.35); }
+    .event-card.event-featured { border-color:rgba(70,195,123,.45); background:linear-gradient(135deg,rgba(70,195,123,.09),var(--panel) 55%); grid-column:span 2; }
+    @media (max-width:760px) { .event-card.event-featured { grid-column:span 1; } }
+    .event-top { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .event-tag { font-size:11.5px; font-weight:700; letter-spacing:.6px; padding:3px 10px; border-radius:99px; }
+    .tag-live  { background:rgba(70,195,123,.15); color:var(--accent2); border:1px solid rgba(70,195,123,.4); }
+    .tag-open  { background:rgba(74,158,255,.12); color:#8cc2ff; border:1px solid rgba(74,158,255,.4); }
+    .tag-soon  { background:rgba(217,164,65,.12); color:#e8c27a; border:1px solid rgba(217,164,65,.4); }
+    .event-type { font-size:12px; font-weight:600; color:var(--muted); text-transform:uppercase; letter-spacing:.8px; margin-left:auto; }
+    .event-title { font-size:19px; margin:0; }
+    .event-desc { color:var(--muted); font-size:15px; margin:0; flex:1; }
+    .event-perks { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:5px; }
+    .event-perks li { font-size:14px; color:var(--muted); padding-left:1.2em; position:relative; }
+    .event-perks li::before { content:"✓"; color:var(--accent); font-weight:700; position:absolute; left:0; }
+    .event-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-top:auto; padding-top:4px; border-top:1px solid var(--border); }
+    .event-date { font-size:13px; color:var(--muted); }
+    .events-note { text-align:center; color:var(--muted); font-size:15px; margin:32px 0 0; }
+    .role-tag { display:inline-block; font-family:var(--mono); font-size:13px; font-weight:800; letter-spacing:.5px; padding:4px 10px; border-radius:8px; border-width:1px; border-style:solid; margin-bottom:10px; }
+    .role-where { color:var(--muted); font-size:13.5px; margin:8px 0 0; }
+    .wall-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:18px; }
+    .wall-grid > .member { flex:0 1 calc((100% - 54px) / 4); min-width:220px; padding:24px 18px; }
+    .wall-grid .member-ava { width:88px; height:88px; }
+    .wall-grid .role-tag { margin:6px 0 2px; font-size:11.5px; }
+    .wall-links { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:auto; padding-top:12px; }
+    .wall-code { font-family:var(--mono); font-size:13px; font-weight:700; color:var(--accent2); background:rgba(70,195,123,.10); border:1px solid rgba(70,195,123,.35); border-radius:8px; padding:5px 10px; text-decoration:none; }
+    .wall-grid h3 a { color:inherit; text-decoration:none; }
+    .live-tag { display:inline-flex; align-items:center; gap:6px; margin:2px auto 6px; font-family:var(--mono); font-size:12px; font-weight:800; letter-spacing:.5px; color:#fff; background:#d93636; border-radius:8px; padding:3px 9px; text-decoration:none; }
+    .live-tag::before { content:''; width:7px; height:7px; border-radius:50%; background:#fff; }
+    .wall-grid h3 a:hover { text-decoration:underline; }
+    @media (max-width:700px) { .wall-grid > .member { flex-basis:100%; } }
+    .events-prelaunch { background:rgba(217,164,65,.10); border:1px solid rgba(217,164,65,.35); border-radius:12px; padding:14px 18px; color:#e8c27a; font-size:14.5px; margin-bottom:28px; }
+  </style>
+</head>
+<body data-page="creators">
+  <header id="site-header"></header>
+
+  <div class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow reveal">Creator program</span>
+      <h1 class="reveal d1">The Tree Host creator program</h1>
+      <p class="reveal d2">For Minecraft YouTubers, streamers, TikTokers and other creators of any size. You get a personal link and earn 10% to 20%
+        of the first payment from every player who signs up through it, plus a free server and an in-game creator badge.</p>
+      <div class="reveal d3" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px">
+        <a href="#events" class="btn-ghost btn-sm">See events</a>
+        <a href="#apply" class="btn-cta btn-sm">Apply (it's free)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- A signed-in creator who hasn't agreed to the Creator Agreement: the agreement right here too (18+ sign it,
+       13-17 send it to their parent or guardian), the same as on their dashboard. -->
+  <section id="my-agreement" hidden style="padding-top:40px">
+    <div class="wrap">
+      <div class="card" style="padding:26px;max-width:760px;margin:0 auto">
+        <h2 style="margin-top:0">Your Creator Agreement</h2>
+        <div id="ma-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== CREATOR WALL ====================== -->
+  <section id="wall" style="padding-top:16px" hidden>
+    <div class="wrap">
+      <div class="section-head reveal in"><h2>Meet our creators</h2><p>The YouTubers, streamers and TikTokers already making videos with Tree Host.
+        Use their code when you sign up to support them.</p></div>
+      <div class="wall-grid" id="wall-grid"></div>
+    </div>
+  </section>
+
+  <!-- ====================== PERKS ====================== -->
+  <section style="padding-top:16px">
+    <div class="wrap">
+      <div class="section-head reveal"><h2>Everything you get</h2><p>Joining the program is free. Here's what's in it for you from day one.</p></div>
+      <div class="perks-grid">
+        <div class="perk accent reveal">
+          <div class="perk-ico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#star"/></svg></div>
+          <h3>10–20% commission</h3>
+          <p>Earn a cut of every referred player's first payment. Starting at 10% from your very first referral, scaling to 20% as your audience grows.</p>
+        </div>
+        <div class="perk reveal d1">
+          <div class="perk-ico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#tree"/></svg></div>
+          <h3>Free server, yours to keep</h3>
+          <p>Accepted creators get a Tree Host server at no cost so you can genuinely show off what the product looks like. No trial, no expiry.</p>
+        </div>
+        <div class="perk reveal d2">
+          <div class="perk-ico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#sparkle"/></svg></div>
+          <h3>Creator badge in-game</h3>
+          <p>A <b class="role-youtuber" style="background:none">TH | YOUTUBER</b>, <b class="role-streamer" style="background:none">TH | STREAMER</b> or <b class="role-tiktoker" style="background:none">TH | TIKTOKER</b> badge in your platform's colors above your head, in chat and in the player list on Tree Host servers that run plugins (Paper, Purpur, Spigot and similar).</p>
+        </div>
+        <div class="perk reveal d3">
+          <div class="perk-ico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#video"/></svg></div>
+          <h3>A ready-made creator kit</h3>
+          <p>Dashboard footage for normal videos and Shorts, a lower third and logo sting, end cards, a QR end screen to the launch fund, logos, music and 30- and 60-second scripts. Plus a stream card for OBS with your link and QR code.</p>
+        </div>
+        <div class="perk reveal d4">
+          <div class="perk-ico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#handshake"/></svg></div>
+          <h3>Creator-only events</h3>
+          <p>SMP seasons, monthly build battles, collab weeks. Tree Host runs events that give you a reason to film and give players a reason to watch.</p>
+        </div>
+        <div class="perk reveal d5">
+          <div class="perk-ico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#receipt"/></svg></div>
+          <h3>Payouts without asking</h3>
+          <p>PayPal, Venmo, bank transfer and Stripe payouts are sent automatically the moment your balance reaches your minimum (from $5). Prefer Cash App, Ko-fi or Buy Me a Coffee? The team sends those within 3 days of them being due. You never have to request it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== ROLES ====================== -->
+  <section id="roles" style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head reveal"><h2>Pick your role</h2><p>Your role matches where you post and decides what your badge says.
+        Commission, discounts, payouts and perks are the same for every role.</p></div>
+      <div class="perks-grid">
+        <div class="perk reveal">
+          <span class="role-tag role-youtuber">TH | YOUTUBER</span>
+          <h3>YouTuber</h3>
+          <p>Videos and Shorts: server builds, tutorials, SMP series, reviews.</p>
+          <p class="role-where">YouTube videos and YouTube Shorts</p>
+        </div>
+        <div class="perk reveal d1">
+          <span class="role-tag role-streamer">TH | STREAMER</span>
+          <h3>Streamer</h3>
+          <p>Mostly live: play on your Tree Host server with chat, run viewer events and SMPs.</p>
+          <p class="role-where">YouTube Live, Twitch, Kick and others</p>
+        </div>
+        <div class="perk reveal d2">
+          <span class="role-tag role-tiktoker">TH | TIKTOKER</span>
+          <h3>TikToker</h3>
+          <p>Short clips: quick setups, plugin tips, funny moments from your SMP.</p>
+          <p class="role-where">TikTok, Instagram Reels</p>
+        </div>
+        <div class="perk reveal d4">
+          <span class="role-tag role-creator">TH | CREATOR</span>
+          <h3>Creator</h3>
+          <p>Everyone else: written guides, podcasts, Discord communities.</p>
+          <p class="role-where">Blogs, podcasts, Discord and more</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:8px">
+    <div class="wrap">
+      <div class="section-head reveal"><h2>Referral tiers</h2><p>The more players you send who stay, the bigger your cut.
+        Your tier moves itself. You never ask, and it never drops.</p></div>
+      <div class="tier-grid">
+        <div class="tier-card reveal">
+          <div class="tier-badge bronze" title="Bronze"><svg class="ic" style="width:20px;height:20px;position:relative;z-index:1"><use href="/icons.svg#star"/></svg></div>
+          <h3>Bronze</h3>
+          <div class="tier-pct">10%</div>
+          <p class="tier-req">of every first payment · from your very first referral, where everyone starts</p>
+        </div>
+        <div class="tier-card reveal d1">
+          <div class="tier-badge silver" title="Silver"><svg class="ic" style="width:20px;height:20px;position:relative;z-index:1"><use href="/icons.svg#star"/></svg></div>
+          <h3>Silver</h3>
+          <div class="tier-pct">15%</div>
+          <p class="tier-req">of every first payment · at <b>5+ paying referrals</b></p>
+        </div>
+        <div class="tier-card gold reveal d2">
+          <div class="tier-badge gold" title="Gold"><svg class="ic" style="width:20px;height:20px;position:relative;z-index:1"><use href="/icons.svg#star"/></svg></div>
+          <h3>Gold</h3>
+          <div class="tier-pct">20%</div>
+          <p class="tier-req">of every first payment · at <b>25+ paying referrals</b></p>
+        </div>
+        <div class="tier-card tier-note reveal d3">
+          <div class="ico" style="width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(70,195,123,.12);margin-bottom:14px"><svg class="ic" aria-hidden="true"><use href="/icons.svg#sparkle"/></svg></div>
+          <h3 style="color:var(--accent2)">Your tier moves itself</h3>
+          <p>Auto-promotes the moment a referral's first payment lands. You're paid at your current tier, and every
+            payment you've already earned stays counted. Your tier never drops back down.</p>
+        </div>
+      </div>
+      <div class="earn-example reveal">
+        <div class="earn-num">$45 to $90</div>
+        <p><b>An example:</b> if 50 of your viewers buy the $9/month Oak plan, their first payments earn you $45 at Bronze (10%),
+          or $90 once you're at Gold (20%). Commission is paid once per player, on their first payment, not every month. Founding Lifetime purchases earn no commission.</p>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal"><h2>How referrals work</h2><p>Three steps between your channel and your first payout.</p></div>
+      <div class="steps-box">
+        <div class="step reveal"><div class="step-num">1</div><h3>Get your code</h3><p>Apply below. We review new creators by hand, usually within a couple of days, and send you a personal code.</p></div>
+        <div class="step reveal d1"><div class="step-num">2</div><h3>Share your link</h3><p>Your link is <code><span data-site-host>demo.treehost.online</span>/YOURCODE</code>. You also get an optional discount code your viewers can use at checkout.</p></div>
+        <div class="step reveal d2"><div class="step-num">3</div><h3>Earn on every first payment</h3><p>When a referred player's first payment lands, your cut is added to your balance. Once it reaches your minimum, it's sent to your payout account: automatically with Stripe, by the team for the other methods.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== EVENTS ====================== -->
+  <section id="events">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Creator events</span>
+        <h2>Create with the community</h2>
+        <p>Tree Host runs events that give creators a reason to film and give players a reason to watch.
+          Join a season, enter a build battle, or collab with other Tree Host creators. All on servers we spin up for free.</p>
+      </div>
+      <p class="events-prelaunch reveal">&#9888; Tree Host is not live yet. These events will be announced and opened once we launch. Apply now to be first in line.</p>
+      <div class="events-grid">
+        <!-- First Creator SMP -->
+        <div class="event-card event-featured reveal">
+          <div class="event-top">
+            <span class="event-tag tag-open">Announced</span>
+            <span class="event-type">SMP Series</span>
+          </div>
+          <h3 class="event-title">First Tree Host Creator SMP</h3>
+          <p class="event-desc">The first SMP built just for Tree Host creators — 20 spots, one shared world. While you're online you must be live or recording; no silent AFK. Tree Host creators welcome, and bring other creators into the program.</p>
+          <ul class="event-perks">
+            <li>Free dedicated server slot for the event</li>
+            <li>Creator badge in-game for all participants</li>
+            <li>Footage may be featured on Tree Host channels</li>
+          </ul>
+          <div class="event-foot">
+            <span class="event-date">December 10, 2026 · 20 spots</span>
+            <a href="/creator-smp.html" class="btn-cta btn-sm">Claim a spot</a>
+          </div>
+        </div>
+        <!-- Build Battle -->
+        <div class="event-card reveal d1">
+          <div class="event-top">
+            <span class="event-tag tag-soon">Coming at launch</span>
+            <span class="event-type">Competition</span>
+          </div>
+          <h3 class="event-title">Monthly Build Battle</h3>
+          <p class="event-desc">A theme drops on the 1st of every month. Film your build, upload it, and Tree Host promotes the best entries across our socials and Discord.</p>
+          <ul class="event-perks">
+            <li>Tree Host hosts a judging server for free</li>
+            <li>Winner featured on Tree Host socials</li>
+            <li>Open to any creator, any audience size</li>
+          </ul>
+          <div class="event-foot">
+            <span class="event-date">Every month after launch</span>
+            <a href="#apply" class="btn-ghost btn-sm">Get involved</a>
+          </div>
+        </div>
+        <!-- Collab Week -->
+        <div class="event-card reveal d2">
+          <div class="event-top">
+            <span class="event-tag tag-soon">Coming soon</span>
+            <span class="event-type">Collab</span>
+          </div>
+          <h3 class="event-title">Creator Collab Week</h3>
+          <p class="event-desc">A curated week where Tree Host pairs up creators from different audiences for a joint video. You get a new creator friend, they get exposure to your viewers.</p>
+          <ul class="event-perks">
+            <li>We handle the matchmaking</li>
+            <li>Tree Host spins up a collab server free</li>
+            <li>Joint announcement on both channels</li>
+          </ul>
+          <div class="event-foot">
+            <span class="event-date">After launch</span>
+            <a href="#apply" class="btn-ghost btn-sm">Express interest</a>
+          </div>
+        </div>
+      </div>
+      <p class="events-note reveal">Have an event idea? <a data-email="promo" href="#">Drop us a line</a>. We build these around what creators actually want.</p>
+    </div>
+  </section>
+
+  <!-- ====================== FAQ ====================== -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal"><h2>Common questions</h2><p>Everything you're probably wondering before you apply.</p></div>
+      <div class="faq">
+        <details class="reveal"><summary>Do I need a minimum number of followers?</summary>
+          <p>No. We care that your audience plays Minecraft, not how large your channel is. Everyone starts at Bronze on their very first referral.</p></details>
+        <details class="reveal"><summary>When do I get my referral code?</summary>
+          <p>We review every application by hand, usually within a couple of days, and email you a personal code once you're accepted. Tree Host is pre-launch right now, so codes go out as we approve creators. Applying early means getting in line early.</p></details>
+        <details class="reveal"><summary>How and when do I get paid?</summary>
+          <p>Your balance updates the moment a referred player's first payment clears. You don't have to wait until the end of the month. Connect a payout account on your dashboard and pick your minimum, from $5 to $100. With PayPal, Venmo, a bank transfer or Stripe, Tree Host sends it automatically the moment your balance reaches it. With Cash App, Ko-fi or Buy Me a Coffee, the team is told it's due and sends it within 3 days. Either way, you never have to request it.</p></details>
+        <details class="reveal"><summary>What exactly counts as a referral?</summary>
+          <p>Anyone who signs up through your link and makes a first payment. Accounts that never pay don't count. The Founding Lifetime pre-sale earns no commission (its price is already the launch discount, and it pays for the first server), but if that player later buys another plan, that one counts. If a first payment is later refunded, the commission is clawed back automatically, so your earnings always reflect genuine customers.</p></details>
+        <details class="reveal"><summary>Can I promote Tree Host alongside other hosts?</summary>
+          <p>Yes. There's no exclusivity requirement. Please only recommend Tree Host where you think it fits.</p></details>
+        <details class="reveal"><summary>What's the viewer discount code for?</summary>
+          <p>Alongside your referral link you get an optional viewer discount code, something like YOURCODE10, for a percentage off your viewers' first payment. Anyone who signs up through your link gets it filled in at checkout automatically; others can type it in. It only ever applies to that first payment. You still earn commission on that payment, worked out on the price after the discount.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0" id="lookup">
+    <div class="wrap">
+      <div class="section-head reveal"><h2>Already a creator?</h2><p>Enter your creator code to see your referrals and tier. Earnings are private. Sign in with your account to see them.</p></div>
+      <div class="lookup-grid">
+        <div class="lookup-card reveal">
+          <div id="lookup-idle">
+            <div class="lookup-row">
+              <label class="d-field" style="flex:1"><span class="sr-only" hidden>Your creator code</span>
+                <input type="text" id="l-code" placeholder="e.g. SPARK" autocomplete="off" spellcheck="false" maxlength="32" style="text-transform:uppercase"></label>
+              <button type="button" class="btn-cta" id="l-go">Look up</button>
+            </div>
+            <p class="lookup-hint">Codes are case-insensitive. Lost it? <a data-email="promo" href="#">Email the team</a>.</p>
+            <div class="form-err" id="l-err" hidden></div>
+          </div>
+          <div id="lookup-result" hidden>
+            <div class="result-head">
+              <h3 id="r-greeting" style="margin:0">Here's how <span class="green" id="r-code"></span> is doing</h3>
+              <span class="tier-badge-sm" id="r-tier-badge"></span>
+            </div>
+            <p class="muted small" id="r-tier-line" style="margin:6px 0 0"></p>
+            <div class="stat-boxes">
+              <div class="stat-box"><div class="v" id="r-signups">0</div><div class="l">Signups from your link</div></div>
+              <div class="stat-box"><div class="v" id="r-paying">0</div><div class="l">Paying referrals</div></div>
+              <div class="stat-box"><div class="v" id="r-tier">—</div><div class="l">Current tier</div></div>
+            </div>
+            <div class="d-field"><span>Your referral link (the one to share)</span>
+              <div class="code-chip"><span class="ref-link" id="r-link"></span><button type="button" class="copy-btn" id="r-copy">Copy</button></div>
+            </div>
+            <div class="d-field" id="r-viewer-wrap" style="margin-top:14px" hidden><span>Your viewer discount code</span>
+              <div class="code-chip" id="r-viewer-chip"><span id="r-viewer-code"></span><span class="muted small" id="r-viewer-off" style="font-weight:400"></span></div>
+              <span class="muted small">Viewers enter this at checkout for a discount on their first payment.</span>
+            </div>
+            <div id="r-money" hidden>
+              <div class="d-field" style="margin-top:14px"><span>Recent earnings</span>
+                <ul class="earnings" id="r-earnings"></ul>
+              </div>
+              <div class="stat-boxes">
+                <div class="stat-box"><div class="v" id="r-balance">$0.00</div><div class="l">Balance (USD)</div></div>
+                <div class="stat-box"><div class="v" id="r-paidout">$0.00</div><div class="l">Paid out (USD)</div></div>
+              </div>
+              <p class="muted small" id="r-payout-hint" style="margin:14px 0 0"></p>
+            </div>
+            <div id="r-login" hidden>
+              <div class="form-ok" style="background:var(--bg2);border-color:var(--border);color:var(--text)">
+                <b>Earnings are private.</b><br>
+                <span class="small" id="r-login-text">Log in with your own Tree Host account (the one linked to your creator code) to see your earnings.</span>
+              </div>
+              <a class="btn-cta btn-sm" id="r-login-link" href="/dashboard?signup" style="margin-top:12px;display:inline-block">Log in</a>
+            </div>
+            <button type="button" class="btn-ghost btn-sm" id="r-back" style="margin-top:14px">Look up another code</button>
+          </div>
+          <div id="lookup-dead" hidden>
+            <div class="form-err"><b>This creator code is no longer active.</b><br>
+              <span class="small">If you think this is a mistake, <a data-email="promo" href="#">email the team</a>. Earned balances are still honoured.</span></div>
+            <button type="button" class="btn-ghost btn-sm" id="d-back" style="margin-top:14px">Try another code</button>
+          </div>
+        </div>
+        <div class="card reveal d1" style="padding:26px">
+          <div class="ico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#search"/></svg></div>
+          <h3>Where to find it</h3>
+          <p>Your creator code was in the email from the Tree Host team when you were accepted. It's the same code
+            that's at the end of your creator link.</p>
+          <h3 style="margin-top:18px">Your earnings</h3>
+          <p>They're tied to your account, not just the code: after looking up your code, log in with your own Tree Host account
+            (the one you applied with) and your balance, paid-out total and recent activity appear on your dashboard. Payouts
+            are sent to the account you connect there once your balance reaches your minimum. You don't have to request them.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apply">
+    <div class="wrap">
+      <div class="section-head reveal"><h2>Apply to the program</h2><p>Free to join. Reviewed by hand. Usually a response within a couple of days.</p></div>
+      <div class="apply-grid">
+        <form class="creator-form reveal" id="apply-form" novalidate>
+          <div class="form-row">
+            <label class="d-field"><span>Your name</span>
+              <input type="text" id="a-name" maxlength="40" placeholder="Alex" autocomplete="name" required></label>
+            <label class="d-field"><span>Channel handle</span>
+              <input type="text" id="a-handle" maxlength="40" placeholder="@yourchannel" autocomplete="off"></label>
+          </div>
+          <label class="d-field" style="margin-top:14px"><span>Email <span class="muted">(so we can get back to you)</span></span>
+            <input type="email" id="a-email" maxlength="254" placeholder="you@example.com" autocomplete="email" required></label>
+          <label class="d-field" style="margin-top:14px"><span>Where do you post?</span>
+            <select id="a-platform" required>
+              <option value="">Choose a platform…</option>
+              <option>YouTube</option>
+              <option>Twitch</option>
+              <option>Kick</option>
+              <option>TikTok</option>
+              <option>Instagram Reels</option>
+              <option>Discord</option>
+              <option>Reddit</option>
+              <option>Forum / website</option>
+              <option>Other</option>
+            </select></label>
+          <label class="d-field" style="margin-top:14px"><span>Anything we should know? <span class="muted">(optional, max 500 characters)</span></span>
+            <textarea id="a-message" rows="4" maxlength="500" placeholder="I make SMP survival series with 8k subscribers…"></textarea>
+            <span class="char-count" id="a-count">500 characters left</span></label>
+          <fieldset class="d-field" id="a-age" style="margin-top:14px;border:0;padding:0">
+            <span>How old are you?</span>
+            <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;font-size:14px">
+              <label><input type="radio" name="age" value="adult"> 18 or older</label>
+              <label><input type="radio" name="age" value="minor"> 13 to 17</label>
+              <label><input type="radio" name="age" value="child"> Under 13</label>
+            </div>
+          </fieldset>
+          <div id="a-child" class="form-err" hidden>You need to be 13 or older to join the creator program.</div>
+          <div id="a-guardian" hidden style="margin-top:14px;padding:14px 16px;border:1px solid var(--border);border-radius:12px">
+            <b style="font-size:14px">Your parent or guardian agrees for you</b>
+            <p class="muted" style="margin:4px 0 10px;font-size:13px">You're under 18, so you can't agree to the Creator Agreement yourself.
+              We'll email your parent or guardian a link to read it and approve it. We review your application once they have.</p>
+            <div class="form-row">
+              <label class="d-field"><span>Their full name</span><input type="text" id="g-name" maxlength="70" autocomplete="off"></label>
+              <label class="d-field"><span>They are your</span>
+                <select id="g-rel"><option value="parent">Parent</option><option value="guardian">Legal guardian</option></select></label>
+            </div>
+            <label class="d-field" style="margin-top:10px"><span>Their email (not yours)</span>
+              <input type="email" id="g-email" maxlength="254" autocomplete="off" placeholder="parent@example.com"></label>
+          </div>
+          <label class="agree-check" id="a-agree-wrap" style="display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;line-height:1.5">
+            <input type="checkbox" id="a-agree" required style="margin-top:4px">
+            <span>I have read and agree to the <a href="/creator-agreement" target="_blank" rel="noopener">Creator Agreement</a>: my stream card on screen
+              for every whole live stream, the Tree Host description on every video, and an ad spot of at least 30 seconds in every video,
+              always marked as sponsored. I am 18 or older.</span></label>
+          <div class="form-ok" id="a-ok" hidden></div>
+          <div class="form-err" id="a-err" hidden></div>
+          <button type="submit" class="btn-cta block" id="a-go" style="margin-top:16px">Send application</button>
+        </form>
+        <div class="card reveal d1" style="padding:26px">
+          <div class="ico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#handshake"/></svg></div>
+          <h3>What we look for</h3>
+          <p>Minecraft content of any size. An SMP series, a modpack spotlight, a tutorial, a server list. We care
+            that your audience actually plays, not how big the channel is. No follower minimums to start.</p>
+          <h3 style="margin-top:18px">What you agree to</h3>
+          <p>Every creator signs the <a href="/creator-agreement">Creator Agreement</a>: your stream card on screen for every
+            whole live stream, the Tree Host description on every video, and a Tree Host ad spot of at least 30 seconds in
+            every video (Shorts just need a mention and the link), always marked as sponsored. Under 18? Your parent or
+            guardian approves it for you by email. You need to be 13 or older.</p>
+          <h3 style="margin-top:18px">The fine print</h3>
+          <p>Commission is a cut of the <b>first payment</b> from each referred player. It lands in your Tree Host
+            balance the moment their server goes live. Once your balance reaches your minimum, it's sent to the payout account
+            you connected. If a first payment is refunded, the commission is clawed back automatically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <footer id="site-footer"></footer>
+  <script src="/icons.js"></script>
+  <script src="/site.js"></script>
+  <script src="/staging.js" defer></script>
+  <script>
+  (() => {
+    const $ = (s) => document.querySelector(s);
+    const esc = window.esc || ((v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]));
+    const money = (cents) => { try { return new Intl.NumberFormat(undefined, { style: 'currency', currency: 'USD' }).format(cents / 100); } catch { return '$' + (cents / 100).toFixed(2); } };
+
+    // ---------- application form ----------
+    const form = $('#apply-form'), aErr = $('#a-err'), aOk = $('#a-ok'), aGo = $('#a-go');
+    // Age decides who agrees: 18+ ticks the box; 13-17 can't (a parent/guardian approves by email); under 13 can't apply.
+    const ageNow = () => (form.querySelector('[name=age]:checked') || {}).value || '';
+    const syncAge = () => {
+      const age = ageNow();
+      const agree = $('#a-agree');
+      agree.disabled = age !== 'adult';
+      if (age !== 'adult') agree.checked = false;
+      $('#a-agree-wrap').style.opacity = age === 'adult' ? '' : '.45';
+      $('#a-guardian').hidden = age !== 'minor';
+      $('#a-child').hidden = age !== 'child';
+      aGo.disabled = age === 'child';
+    };
+    form.querySelectorAll('[name=age]').forEach((r) => r.addEventListener('change', syncAge));
+    syncAge();
+    fetch('/api/auth/me').then((r) => r.json()).then((me) => {
+      const group = me && me.user && me.user.ageGroup;
+      if (group !== 'adult' && group !== 'minor') return;
+      form.querySelectorAll('[name=age]').forEach((r) => {
+        r.checked = r.value === group;
+        r.disabled = r.value !== group;
+      });
+      syncAge();
+    }).catch(() => {});
+    const msg = $('#a-message'), count = $('#a-count');
+    const left = () => { const n = 500 - msg.value.length; count.textContent = `${n} character${n === 1 ? '' : 's'} left`; count.classList.toggle('over', n < 0); };
+    msg.addEventListener('input', left); left();
+    // Signed in with an email on the account? Prefill it (still editable).
+    const aEmail = $('#a-email');
+    const prefillEmail = () => fetch('/api/auth/me').then((r) => r.json()).then((me) => {
+      if (me && me.user && me.user.email && !aEmail.value) aEmail.value = me.user.email;
+    }).catch(() => {});
+    prefillEmail();
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      aErr.hidden = true; aOk.hidden = true;
+      const age = ageNow();
+      const body = { name: $('#a-name').value.trim(), email: aEmail.value.trim(), handle: $('#a-handle').value.trim(), platform: $('#a-platform').value, message: msg.value.trim(), age,
+        agree: age === 'adult' && $('#a-agree').checked,
+        guardian: age === 'minor' ? { name: $('#g-name').value.trim(), email: $('#g-email').value.trim(), relationship: $('#g-rel').value } : undefined };
+      if (!body.name) return show(aErr, 'Enter your name.');
+      if (!body.email) return show(aErr, 'Enter your email address so we can get back to you.');
+      if (body.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email)) return show(aErr, 'That email address does not look right.');
+      if (!body.platform) return show(aErr, 'Choose where you post.');
+      if (body.message.length > 500) return show(aErr, 'Keep the message under 500 characters.');
+      if (!age) return show(aErr, 'Tell us how old you are.');
+      if (age === 'child') return show(aErr, 'You need to be 13 or older to join the creator program.');
+      if (age === 'adult' && !body.agree) return show(aErr, 'Read and agree to the Creator Agreement to apply.');
+      if (age === 'minor' && (!body.guardian.name || !body.guardian.email)) return show(aErr, "Enter your parent or guardian's name and email.");
+      aGo.disabled = true; aGo.textContent = 'Sending…';
+      try {
+        const r = await fetch('/api/creators/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const d = await r.json().catch(() => ({}));
+        if (r.status === 429) show(aErr, 'Too many applications from your network right now. Try again in a little while.');
+        else if (!r.ok) show(aErr, d.error || 'Something went wrong. Try again, or email the team.');
+        else {
+          aOk.hidden = false;
+          aOk.innerHTML = d.guardian && d.guardian.unsent
+            ? `<b>Application sent. Thank you!</b> We couldn't email your ${esc(d.guardian.relationship)} just now, so we'll keep trying and our team has been told. We review your application once they've approved.`
+            : d.guardian
+            ? `<b>Application sent. Thank you!</b> We emailed your ${esc(d.guardian.relationship)} at ${esc(d.guardian.email)} to approve the Creator Agreement. Ask them to check their inbox (and spam). We review your application once they've approved.`
+            : '<b>Application sent. Thank you!</b> We review every application by hand, usually within a couple of days. We\'ll get back to you by email.';
+          form.reset(); left(); prefillEmail(); syncAge();
+        }
+      } catch { show(aErr, 'Could not reach the server. Check your connection and try again.'); }
+      aGo.disabled = false; aGo.textContent = 'Send application';
+    });
+    function show(el, text) { el.textContent = text; el.hidden = false; el.scrollIntoView({ block: 'nearest' }); }
+
+    // ---------- a signed-in creator's own Creator Agreement ----------
+    (async () => {
+      const box = $('#my-agreement'), bodyEl = $('#ma-body');
+      const getJson = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const post = async (u, b) => {
+        const r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(d.error || 'That did not work. Try again in a minute.');
+        return d;
+      };
+      const meNow = await getJson('/api/auth/me');
+      if (!meNow || !meNow.user || !meNow.user.creatorOwner || !['unsigned', 'waiting'].includes(meNow.user.creatorAgreement)) return;
+      const render = async (note) => {
+        const mine = await getJson('/api/creators/me');
+        const a = mine && mine.agreement;
+        if (!mine || !mine.found) {
+          bodyEl.innerHTML = '<p style="margin:0"><b>You\'ve left the creator program.</b> Your creator code no longer earns commission. Commission you earned before is still paid to you. Changed your mind? Write to us.</p>';
+          return;
+        }
+        if (!a || !a.required) {
+          bodyEl.innerHTML = '<p class="form-ok" style="margin:0"><b>Thanks, you agreed to the Creator Agreement.</b> <a href="/dashboard">Open your creator dashboard</a>.</p>';
+          return;
+        }
+        const g = a.guardian;
+        bodyEl.innerHTML = `
+          ${note ? `<div class="form-ok" style="margin:0 0 12px">${note}</div>` : ''}
+          <p class="muted" style="margin-top:0">Creator code <b>${esc(mine.code)}</b>. Your creator dashboard, kit and payouts open once you've answered the
+            <a href="/creator-agreement" target="_blank" rel="noopener">Creator Agreement</a> (version ${esc(a.version)}).</p>
+          ${g && !note ? `<div style="margin:0 0 12px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;font-size:14px"><b>Waiting for your ${esc(g.relationship)}.</b> ${g.unsent
+            ? `We couldn't email ${esc(g.name)} yet. We keep trying every hour and our team has been told.`
+            : `We emailed ${esc(g.name)} at ${esc(g.email)}${g.expired ? ', but the link has expired: send a new one below.' : '. Ask them to check their inbox and spam folder.'}`}</div>` : ''}
+          <fieldset class="d-field" style="border:0;padding:0;margin:0"><span>How old are you?</span>
+            <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:6px;font-size:14px">
+              ${meNow.user.ageGroup !== 'minor' ? `<label><input type="radio" name="ma-age" value="adult" ${meNow.user.ageGroup === 'adult' ? 'checked' : ''}> 18 or older</label>` : ''}
+              ${meNow.user.ageGroup !== 'adult' ? `<label><input type="radio" name="ma-age" value="minor" ${g || meNow.user.ageGroup === 'minor' ? 'checked' : ''}> 13 to 17</label>` : ''}
+            </div></fieldset>
+          <form id="ma-adult" hidden style="margin-top:14px">
+            <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5"><input type="checkbox" id="ma-read" style="margin-top:4px">
+              <span>I have read the Creator Agreement (version ${esc(a.version)}), I agree to it, and I am 18 or older.</span></label>
+            <label class="d-field" style="margin-top:12px;max-width:380px"><span>Your full name, as your signature</span><input type="text" id="ma-name" maxlength="70" autocomplete="name"></label>
+            <button type="submit" class="btn-cta" style="margin-top:14px">Agree</button>
+          </form>
+          <form id="ma-minor" hidden style="margin-top:14px">
+            <p class="muted" style="margin:0 0 10px;font-size:14px">You're under 18, so you can't agree yourself. We'll email your parent or legal guardian a link to read it and approve it for you.</p>
+            <div class="form-row">
+              <label class="d-field"><span>Their full name</span><input type="text" id="ma-gname" maxlength="70" value="${esc(g ? g.name : '')}"></label>
+              <label class="d-field"><span>They are your</span><select id="ma-grel"><option value="parent">Parent</option><option value="guardian">Legal guardian</option></select></label>
+            </div>
+            <label class="d-field" style="margin-top:10px"><span>Their email (not yours)</span><input type="email" id="ma-gemail" maxlength="254" placeholder="parent@example.com"></label>
+            <button type="submit" class="btn-cta" style="margin-top:14px">${g ? 'Send a new link' : 'Email my parent or guardian'}</button>
+          </form>
+          <p class="form-err" id="ma-err" hidden></p>
+          <p class="muted" style="font-size:13px;margin:16px 0 0;border-top:1px solid var(--border);padding-top:12px">${a.deadline ? `Please answer by <b>${esc(new Date(a.deadline).toLocaleDateString())}</b>: after that your creator code is paused. ` : ''}
+            Don't want to? <a href="#" id="ma-decline">I don't agree: leave the creator program</a>.</p>`;
+        $('#ma-decline').addEventListener('click', async (e) => {
+          e.preventDefault();
+          if (!confirm("Leave the creator program? Your creator code stops earning commission and its viewer discount turns off. Commission you've already earned is still paid to you. Your Tree Host account and servers are not affected.")) return;
+          try { await post('/api/creators/me/agreement/decline', {}); render(); } catch (x) { err(x.message); }
+        });
+        const err = (m) => { $('#ma-err').textContent = m; $('#ma-err').hidden = false; };
+        const sync = () => {
+          const v = (bodyEl.querySelector('[name=ma-age]:checked') || {}).value;
+          $('#ma-adult').hidden = v !== 'adult';
+          $('#ma-minor').hidden = v !== 'minor';
+        };
+        bodyEl.querySelectorAll('[name=ma-age]').forEach((r) => r.addEventListener('change', sync));
+        sync();
+        $('#ma-adult').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!$('#ma-read').checked) return err('Tick the box to agree.');
+          try { await post('/api/creators/me/agreement', { version: a.version, name: $('#ma-name').value, adult: true }); render(); } catch (x) { err(x.message); }
+        });
+        $('#ma-minor').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          try {
+            const r = await post('/api/creators/me/agreement/guardian', { guardian: { name: $('#ma-gname').value, email: $('#ma-gemail').value, relationship: $('#ma-grel').value } });
+            render(r.guardian.unsent
+              ? `We couldn't email your ${esc(r.guardian.relationship)} yet: we'll keep trying, and our team has been told.`
+              : `We emailed your ${esc(r.guardian.relationship)} at ${esc(r.guardian.email)}. Your creator dashboard opens once they approve.`);
+          } catch (x) { err(x.message); }
+        });
+      };
+      box.hidden = false;
+      await render();
+      if (location.hash === '#my-agreement') box.scrollIntoView();
+    })();
+
+    // ---------- creator code lookup (two tiers: public aggregates + sign-in for earnings) ----------
+    const idle = $('#lookup-idle'), result = $('#lookup-result'), dead = $('#lookup-dead');
+    const lCode = $('#l-code'), lErr = $('#l-err'), lGo = $('#l-go');
+    const state = (s) => { for (const el of [idle, result, dead]) el.hidden = el !== s; };
+    lCode.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); lGo.click(); } });
+    lGo.addEventListener('click', async () => {
+      const code = lCode.value.trim().toUpperCase();
+      lErr.hidden = true;
+      if (!code) { show(lErr, 'Enter your creator code.'); return; }
+      lGo.disabled = true; lGo.textContent = 'Checking…';
+      try {
+        const r = await fetch(`/api/creators/lookup?code=${encodeURIComponent(code)}`);
+        const d = await r.json().catch(() => ({}));
+        if (r.status === 429) { state(idle); show(lErr, 'Too many lookups right now. Wait a few minutes and try again.'); }
+        else if (r.ok && d.found) { render(d); renderEarnings(d.code); }
+        else if (r.ok) { state(dead); $('#d-back').focus(); } // identical for unknown + disabled (GAP-1)
+        else show(lErr, d.error || 'Could not look that up. Try again.');
+      } catch { state(idle); show(lErr, 'Could not reach the server. Check your connection and try again.'); }
+      lGo.disabled = false; lGo.textContent = 'Look up';
+    });
+    const back = () => { state(idle); lCode.value = ''; lCode.focus(); };
+    $('#r-back').addEventListener('click', back);
+    $('#d-back').addEventListener('click', back);
+
+    // The "See your earnings" step (money is never in the public lookup): if the visitor is
+    // signed in AND their account's creatorCode matches the code they entered, the full data
+    // comes from /api/creators/me. Otherwise a sign-in nudge, nothing more. Never a hint about
+    // whose account the code belongs to beyond what the public lookup already showed.
+    async function loadEarnings(code) {
+      try {
+        const me = await fetch('/api/auth/me').then((r) => r.json()).catch(() => null);
+        if (!me || !me.user) return null;
+        if (String(me.user.creatorCode || '').toUpperCase() !== String(code || '').toUpperCase()) return 'other';
+        const r = await fetch('/api/creators/me');
+        if (!r.ok) return null;
+        return await r.json();
+      } catch { return null; }
+    }
+
+    async function renderEarnings(code) {
+      const mine = await loadEarnings(code);
+      if (mine && mine.found && mine.stats) {
+        $('#r-balance').textContent = money(mine.stats.balanceCents);
+        $('#r-paidout').textContent = money(mine.stats.paidOutCents);
+        const ul = $('#r-earnings'); ul.innerHTML = '';
+        (mine.recent || []).forEach((e) => {
+          const li = document.createElement('li');
+          li.innerHTML = `<span class="lbl">${esc(e.label)}</span><span class="amt ${e.amountCents >= 0 ? 'pos' : 'neg'}">${e.amountCents >= 0 ? '+' : ''}${money(e.amountCents)}</span>`;
+          ul.appendChild(li);
+        });
+        if (!(mine.recent || []).length) ul.innerHTML = '<li><span class="lbl">No earnings yet. Share your link to get started.</span></li>';
+        $('#r-payout-hint').textContent = mine.payoutHint || '';
+        $('#r-money').hidden = false;
+        $('#r-login').hidden = true;
+      } else if (mine && mine.found && !mine.stats) {
+        // A mismatched/old response shape must never blank the page. Show the nudge.
+        $('#r-login-text').textContent = 'Your earnings are ready. Log in again to see them.';
+        $('#r-money').hidden = true;
+        $('#r-login').hidden = false;
+      } else {
+        $('#r-login-text').textContent = mine === 'other'
+          ? 'This code belongs to a different account. Log in with the account linked to your creator code.'
+          : 'Log in with your own Tree Host account (the one linked to your creator code) to see your earnings.';
+        $('#r-money').hidden = true;
+        $('#r-login').hidden = false;
+      }
+    }
+
+    function render(d) {
+      $('#r-code').textContent = d.code;
+      const tb = $('#r-tier-badge');
+      tb.textContent = `${d.tier.label} · ${d.tier.percent}%`;
+      tb.className = `tier-badge-sm ${d.tier.id}`;
+      $('#r-tier-line').textContent = `You earn ${d.tier.percent}% of every referred first payment at your current tier.`;
+      $('#r-signups').textContent = (d.stats || {}).signups ?? 0;
+      $('#r-paying').textContent = (d.stats || {}).payingReferrals ?? 0;
+      $('#r-tier').textContent = d.tier.label;
+      const origin = location.origin.startsWith('http') && !location.origin.includes('localhost') ? location.origin : 'https://demo.treehost.online';
+      $('#r-link').textContent = `${origin}/${encodeURIComponent(d.code)}`;
+      $('#r-viewer-wrap').hidden = !d.viewerCode;
+      if (d.viewerCode) {
+        $('#r-viewer-code').textContent = d.viewerCode.code;
+        $('#r-viewer-off').textContent = d.viewerCode.active ? `${d.viewerCode.percentOff}% off their first payment` : 'no longer active';
+        $('#r-viewer-chip').classList.toggle('off', !d.viewerCode.active);
+      }
+      $('#r-money').hidden = true;
+      $('#r-login').hidden = true;
+      state(result);
+      result.scrollIntoView({ block: 'nearest' });
+      // referral-link copy (reduced-motion safe: no animation involved)
+      $('#r-copy').onclick = async () => {
+        const b = $('#r-copy');
+        try { await navigator.clipboard.writeText($('#r-link').textContent); b.textContent = 'Copied!'; }
+        catch { const sel = getSelection(); sel.removeAllRanges(); const rg = document.createRange(); rg.selectNodeContents($('#r-link')); sel.addRange(rg); document.execCommand('copy'); b.textContent = 'Copied!'; }
+        setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+      };
+    }
+
+  })();
+  </script>
+  <script>
+  // The creator wall: everyone with a creator role who hasn't turned it off in Account. Hidden while it's empty.
+  (() => {
+    const esc = window.esc || ((v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]));
+    const ROLES = ['youtuber', 'streamer', 'tiktoker', 'creator'];
+    const watch = (url) => (/twitch.tv|kick.com/.test(url) ? 'Watch live' : /tiktok|instagram/.test(url) ? 'Follow' : 'Watch');
+    fetch('/api/creator-wall')
+      .then((r) => r.json())
+      .then(({ creators }) => {
+        if (!creators || !creators.length) return;
+        const grid = document.getElementById('wall-grid');
+        grid.innerHTML = creators.map((c) => {
+          const role = ROLES.includes(c.roleId) ? c.roleId : 'creator';
+          const initial = esc((c.name || '?').charAt(0).toUpperCase());
+          return `<article class="member">
+            <div class="member-ava">${c.mcName ? `<img src="/api/mc/avatar/${encodeURIComponent(c.mcName)}/96" alt="${esc(c.name)}'s Minecraft head" width="88" height="88" loading="lazy" data-initial="${initial}">` : `<span>${initial}</span>`}</div>
+            <h3>${c.profile ? `<a href="${esc(c.profile)}">${esc(c.name)}</a>` : esc(c.name)}</h3>
+            ${c.live ? `<a class="live-tag" href="${esc(c.live.watch)}" target="_blank" rel="noopener">LIVE on ${esc(c.live.platform)}</a>` : ''}
+            <span class="role-tag role-${role}">TH | ${esc(String(c.role).toUpperCase())}</span>
+            ${c.bio ? `<p>${esc(c.bio)}</p>` : ''}
+            <div class="wall-links">
+              ${c.channel ? `<a class="btn-ghost btn-sm" href="${esc(c.channel)}" target="_blank" rel="noopener nofollow ugc">${watch(c.channel)}</a>` : ''}
+              ${c.profile ? `<a class="btn-ghost btn-sm" href="${esc(c.profile)}">Creator page</a>` : ''}
+              ${c.code ? `<a class="wall-code" href="/${encodeURIComponent(c.code)}" title="Sign up with ${esc(c.name)}'s link">Code ${esc(c.code)}</a>` : ''}
+            </div>
+          </article>`;
+        }).join('');
+        grid.querySelectorAll('img[data-initial]').forEach((img) => img.addEventListener('error', () => img.replaceWith(Object.assign(document.createElement('span'), { textContent: img.dataset.initial }))));
+        document.getElementById('wall').hidden = false;
+      })
+      .catch(() => {});
+  })();
+  </script>
+  <script>document.querySelectorAll('[data-site-host]').forEach((el) => { el.textContent = location.host; });</script>
+</body>
+</html>

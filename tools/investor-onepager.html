@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tree Host: investor one-pager</title>
+<!-- Source of public/investor-onepager.pdf. Rebuild with: node tools/build-onepager.js
+     Every number here comes from the code or the live site; update it when they change. -->
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --bg: #0b110d; --panel: #121b15; --border: #23342a; --text: #e8efe9; --muted: #9fb0a5; --accent: #46c37b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 12.5px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .page { width: 210mm; min-height: 297mm; padding: 16mm 15mm; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; }
+  header h1 { margin: 0; font-size: 24px; }
+  header .meta { text-align: right; color: var(--muted); font-size: 11.5px; }
+  h2 { font-size: 15px; margin: 16px 0 6px; color: var(--accent); }
+  p { margin: 0 0 8px; }
+  .lead { font-size: 14px; }
+  .muted { color: var(--muted); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 6px; }
+  th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; font-size: 11.5px; }
+  ul { margin: 0 0 8px; padding-left: 18px; }
+  li { margin: 2px 0; }
+  .box { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  footer { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 8px; color: var(--muted); font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div><h1>Tree Host</h1><div class="muted">Minecraft server hosting</div></div>
+    <div class="meta">Investor one-pager<br>demo.treehost.online<br>October 2026</div>
+  </header>
+
+  <p class="lead">Tree Host is Minecraft server hosting built and run by one developer, with no outside funding.
+    The software is built: accounts, Stripe billing, the dashboard, Docker-isolated servers and a staff console.
+    The first production machine isn't rented yet. The site is in pre-launch.</p>
+
+  <div class="cols">
+    <div>
+      <h2>Prices</h2>
+      <table>
+        <tr><th>Plan</th><th>Tree Host</th><th>Other hosts, same memory</th></tr>
+        <tr><td>2 GB</td><td>$5/mo</td><td>$5.18 – $7.99</td></tr>
+        <tr><td>4 GB</td><td>$9/mo</td><td>$10.36 – $14.99</td></tr>
+        <tr><td>8 GB</td><td>$16/mo</td><td>$20.72 – $27.99</td></tr>
+        <tr><td>Lifetime</td><td>$750 once</td><td>4 servers + 2 proxies</td></tr>
+        <tr><td>Founding Lifetime</td><td>$199 once</td><td>first 25 buyers</td></tr>
+      </table>
+      <p class="muted">Other hosts: Sparked Host, Shockbyte (with its lasting 30% discount) and Apex Hosting, checked October 27, 2026.</p>
+
+      <h2>How it works</h2>
+      <ul>
+        <li>After 15 minutes with nobody online, a server saves and stops, using no memory. The first player to join starts it again and can join about 30 seconds later.</li>
+        <li>Tree Host sells no more memory than the machine has. Memory freed by sleeping servers lets customers run extra servers on one plan.</li>
+        <li>One 64 GB machine (about $77 a month) can sell about 57 GB: 24 Sapling plans, about $120 a month. It covers its monthly cost at 16.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>The ask: a $2,000 launch fund</h2>
+      <div class="box">
+        <p>It pays for the first dedicated server (Ryzen 7 9700X, 64 GB), its $77 setup fee and its first year: about $1,007, plus the
+          launch costs listed at demo.treehost.online/contribute. Founding Lifetime pre-sales help pay for it too.</p>
+        <p>Every pre-launch payment is refunded in full if Tree Host doesn't launch (Terms of Service, section 3).</p>
+      </div>
+
+      <h2>What's built</h2>
+      <ul>
+        <li>A crash doctor that explains crashes in plain words and how to fix them, and a lag doctor that names the likely cause of lag.</li>
+        <li>Modrinth plugins, mods and Fabric modpacks from the dashboard; Bedrock crossplay; backups; templates.</li>
+        <li>A public server list, staff badges on plugin servers, moderation with appeals and a public status page.</li>
+      </ul>
+
+      <h2>Next</h2>
+      <ul>
+        <li>Launch: rent the machine, switch payments on, first paying customer.</li>
+        <li>More machines when the first is full (planned, not built).</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>See it</h2>
+  <p>Website: demo.treehost.online. Sign up to open the demo server: the real dashboard on a simulated Paper server.
+    Community: discord.gg/a37pbwajKd. Contact: support@treehost.online.</p>
+
+  <footer>Tree Host · Investment information, not an offer of securities.</footer>
+</div>
+</body>
+</html>

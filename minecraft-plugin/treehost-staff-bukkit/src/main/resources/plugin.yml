@@ -1,0 +1,37 @@
+name: TreeHostStaff
+version: ${project_version}
+main: online.treehost.staff.bukkit.TreeHostBukkitPlugin
+api-version: 1.13
+folia-supported: true
+author: Tree Host
+website: https://treehost.online
+description: Required by Tree Host. Lets official Tree Host staff help on your server (badges, staff chat, vanish, reports and creator perks), and shows the badges of Tree Host creators.
+
+commands:
+  thstaff:
+    description: The Tree Host staff menu (official Tree Host staff only)
+    usage: /thstaff [help]
+  thchat:
+    description: Chat with the other Tree Host staff on this server (alone, toggles staff chat mode)
+    usage: /sc [message]
+    aliases: [sc]
+  thvanish:
+    description: Hide from players while looking into a problem (Tree Host staff)
+    usage: /thvanish
+    aliases: [thv]
+  thinfo:
+    description: Server health at a glance (Tree Host staff)
+    usage: /thinfo
+  thnick:
+    description: Set a display name for chat and the tab list (Tree Host staff)
+    usage: /thnick <name|reset>
+  thcreator:
+    description: Creator tools — vanish, nick and fly (Tree Host creators only)
+    usage: /thcreator [vanish|nick <name>|reset|fly]
+    aliases: [thc]
+  report:
+    description: Report a player to Tree Host staff
+    usage: /report <player> [reason] [note]
+  reportreply:
+    description: The reported player's side of the story, with a way to reach them
+    usage: /reportreply <report number> [contact=Discord name] <what happened>

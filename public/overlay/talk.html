@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tree Host overlay: just talking</title>
+  <link rel="stylesheet" href="/overlay/overlay.css">
+</head>
+<body>
+  <!-- A full scene for talking to the camera, with no screen share. Two OBS browser sources, both 1920 x 1080, with the
+       webcam between them:
+         talk.html?layer=back   the background (bottom)
+         your webcam            1200 x 675 at 80, 170 (a 1920 x 1080 camera at scale 0.625)
+         talk.html              the frame, the segment, the chat panel, the QR code and the bottom strip (top)
+         your chat overlay      480 x 440 at 1340, 222, inside the chat panel (Restream's chat for OBS, or any chat
+                                widget with a see-through background)
+       ?name= and ?role= set the name tag, ?title= the line in the strip and ?fine= the small line under the QR code. It follows the look picked on the control page. -->
+  <div class="talk-bg" id="bg">
+    <div class="blob"></div><div class="blob b2"></div>
+    <div class="talk-code" id="code" aria-hidden="true"></div>
+  </div>
+  <div class="talk-front" id="front">
+    <div class="talk-top"><span data-logo></span> Tree Host <span class="live-pill"><i></i>LIVE<span class="kick-only">&nbsp;ON KICK</span></span><span class="viewers-pill" data-o-viewers title="Watching on Kick"><span class="vp-eye">👁</span><b data-o="kick-viewers">0</b> watching</span></div>
+    <div class="talk-now" data-o-topic><span class="topic-now">Now</span><div><div class="topic-t" data-o="topic"></div><div class="topic-s" data-o="topic-sub"></div></div></div>
+    <div class="talk-cam"><div class="talk-cam-window"></div>
+      <div class="cam-tag"><span data-logo></span><div><b id="name">Daniel</b><small id="role">Building Tree Host</small></div></div></div>
+    <div class="talk-side">
+      <div class="talk-chat glass"><div class="talk-chat-h">💬 Chat <small><span class="not-kick">YouTube + Twitch</span><span class="kick-only">Kick · kick.com/tree-host</span></small></div><div class="talk-chat-room"></div></div>
+      <div class="talk-join glass">
+        <div class="qr" data-o="qr" data-size="170"></div>
+        <div><div class="cta">Try the demo server <b>in your browser</b></div><div class="link" data-o="link">Loading…</div><div class="fine" id="fine">Ask me anything in chat</div></div>
+      </div>
+    </div>
+    <div class="talk-strip glass">
+      <div class="talk-left">
+        <div class="talk-title" id="title">What it's really like making a Minecraft host</div>
+        <div class="talk-shipped hidden" id="shipped"><span class="talk-shipped-h">Shipped <span id="range"></span></span>
+          <span class="talk-shipped-item" id="item"><span class="shipped-kind" id="kind"></span> <span id="text"></span> <span class="talk-by">by <b id="by"></b></span></span><span id="count" hidden></span></div>
+      </div>
+      <div class="stats" data-o="stats"></div>
+    </div>
+  </div>
+  <script src="/qr.js"></script>
+  <script src="/overlay/overlay.js"></script>
+  <script src="/overlay/shipped.js"></script>
+  <script>
+    (() => {
+      const p = Overlay.params;
+      const back = p.get('layer') === 'back';
+      document.getElementById(back ? 'front' : 'bg').remove();
+      document.body.classList.add(back ? 'talk-back' : 'talk-over');
+      if (back) {
+        // Lines of code behind you: what a Minecraft host does all day. They hold still (moving them cost a frame redraw).
+        const LINES = [
+          'server.sleep() // nobody online for 15 minutes', 'player.join("Steve") → waking server', 'docker run --read-only tree-host/java21',
+          'scanJar("plugins/EssentialsX.jar") ✓ clean', 'backup.create("Before update") ✓', 'crashDoctor.explain(log)',
+          'paper 1.21.1 · build 133 · installed', 'world/level.dat · DataVersion 3955', 'tps 20.0 · 3/20 players', 'neoforge 21.1.265 · @libraries/unix_args.txt',
+          'git commit -m "fix: Paper is not NeoForge"', 'npm test · 258 passing', 'detectImport("old-server.zip") → paper 1.21.1',
+          'curseforge: 2 mods blocked by their authors', 'sleep → wake in 30 s', 'git push origin feat/importer-route',
+        ];
+        const box = document.getElementById('code');
+        for (let i = 0; i < 18; i++) {
+          const el = document.createElement('div');
+          el.className = 'talk-line';
+          el.textContent = LINES[i % LINES.length];
+          el.style.top = `${4 + i * 5.4}%`;
+          el.style.left = `${((i * 37) % 60) - 8}%`;
+          box.appendChild(el);
+        }
+        return;
+      }
+      document.getElementById('name').textContent = (p.get('name') || 'Daniel').slice(0, 30);
+      document.getElementById('role').textContent = (p.get('role') || 'Building Tree Host').slice(0, 40);
+      if (p.get('title')) document.getElementById('title').textContent = p.get('title').slice(0, 80);
+      // No ?title=: the strip says what Starting soon says (set on the control page, Scenes), so one place sets the stream's title.
+      else setInterval(() => {
+        const d = Overlay.last();
+        const t = d && d.scenes && d.scenes.starting && d.scenes.starting.title;
+        if (t) document.getElementById('title').textContent = t.slice(0, 80);
+      }, 1000);
+      if (p.get('fine')) document.getElementById('fine').textContent = p.get('fine').slice(0, 40);
+    })();
+  </script>
+</body>
+</html>

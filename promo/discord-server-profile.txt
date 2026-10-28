@@ -1,0 +1,22 @@
+TREE HOST: DISCORD SERVER PROFILE
+Discord → Server Settings → Server Profile (bots can't set these, so paste them in).
+The bot's own profile (About Me + tags) is already set automatically by the setup.
+
+==================== DESCRIPTION ====================
+(Shows in the server profile, invites and Discovery. Keep it under 120 characters.)
+
+Minecraft server hosting built from scratch 🌳 Devlogs, Minecraft server help and a chill community.
+
+==================== TRAITS (pick an emoji + a few words for each, up to 5) ====================
+🌳  Minecraft Hosting
+⛏️  Minecraft
+🛠️  Devlogs
+🎫  Server Help
+💬  Chill Community
+
+==================== GAMES ====================
+Minecraft
+
+==================== SERVER TAG (optional, needs Server Boosts) ====================
+If Discord offers "Server Tag" (the short tag shown next to members' names), use:
+Tag:    TREE      Badge: a leaf or tree

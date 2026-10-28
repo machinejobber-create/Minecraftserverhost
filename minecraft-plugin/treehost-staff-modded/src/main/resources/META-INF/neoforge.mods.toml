@@ -1,0 +1,20 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="Proprietary"
+
+[[mods]]
+modId="treehoststaff"
+version="${project_version}"
+displayName="TreeHostStaff"
+description='''
+Tree Host multi-platform staff protection, security, MOTD, maintenance, and reporting for NeoForge (1.20.2 - 26.4+).
+'''
+displayURL="https://treehost.online"
+authors="plex4r"
+
+[[dependencies.treehoststaff]]
+    modId="neoforge"
+    type="optional"
+    versionRange="[20.2,)"
+    ordering="NONE"
+    side="BOTH"

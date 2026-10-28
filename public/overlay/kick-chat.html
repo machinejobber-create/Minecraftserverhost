@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tree Host overlay: Kick chat</title>
+  <link rel="stylesheet" href="/overlay/overlay.css">
+</head>
+<body data-theme="kick">
+  <!-- OBS browser source: 520 x 900 (any size works: newest message at the bottom). Kick chat, live, in the Kick look.
+       ?fade=60 hides each message after 60 seconds (default: they stay until pushed out) · ?commands=1 shows !commands
+       · ?bg=0 no panel behind the messages · ?demo=1 sample chat while placing it. Still on purpose (no long animations):
+       the streaming PC has no graphics card. -->
+  <div class="kc" id="kc">
+    <div class="kc-head"><span class="k-chip">KICK</span> Chat <span class="kc-view" id="view" hidden>👁 <b id="view-n">0</b></span><span class="kc-chan" id="chan"></span></div>
+    <div class="kc-list" id="list"></div>
+  </div>
+  <script src="/overlay/overlay.js"></script>
+  <script src="/overlay/kick.js"></script>
+  <script>
+    (() => {
+      const p = Overlay.params;
+      const list = document.getElementById('list');
+      const fade = Math.max(0, Number(p.get('fade')) || 0) * 1000;
+      const commands = p.get('commands') === '1';
+      if (p.get('bg') === '0') document.getElementById('kc').classList.add('kc-clear');
+      // Kick's badges, as small chips (their own icons are Kick's artwork).
+      const BADGE = { broadcaster: ['🎥', 'Streamer'], moderator: ['🛡️', 'Mod'], vip: ['💎', 'VIP'], og: ['👑', 'OG'], founder: ['🏅', 'Founder'], subscriber: ['⭐', 'Sub'], sub_gifter: ['🎁', 'Gifter'], verified: ['✔️', 'Verified'], staff: ['⚙️', 'Staff'] };
+      KickFeed.onState((d) => {
+        document.getElementById('chan').textContent = d.channel ? `kick.com/${d.channel}` : '';
+        const on = !!d.live && Number.isFinite(d.viewers);
+        document.getElementById('view').hidden = !on;
+        if (on) document.getElementById('view-n').textContent = d.viewers.toLocaleString('en-US');
+      });
+      KickFeed.onReset(() => list.replaceChildren()); // the site restarted: its chat starts over, so does this list
+      KickFeed.onChat((m) => {
+        const words = (m.parts || []).map((x) => x.t || '').join('').trim();
+        if (!commands && words.startsWith('!')) return;
+        const row = document.createElement('div');
+        row.className = 'kc-msg';
+        row.dataset.user = String(m.userId ?? '');
+        for (const b of m.badges || []) {
+          if (!BADGE[b]) continue;
+          const s = document.createElement('span');
+          s.className = `kc-badge kc-b-${b}`;
+          s.title = BADGE[b][1];
+          s.textContent = BADGE[b][0];
+          row.append(s);
+        }
+        const who = document.createElement('b');
+        who.className = 'kc-user';
+        who.textContent = m.user;
+        if (m.color) who.style.color = m.color;
+        const text = document.createElement('span');
+        text.className = 'kc-text';
+        text.append(KickFeed.parts(m.parts));
+        row.append(who, text);
+        list.append(row);
+        while (list.children.length > 30) list.firstChild.remove();
+        if (fade) setTimeout(() => { row.classList.add('out'); setTimeout(() => row.remove(), 500); }, fade);
+      });
+      // A ban or timeout takes that viewer's messages off the screen.
+      KickFeed.onEvent((e) => {
+        if (e.type === 'clear' && e.userId != null) list.querySelectorAll(`[data-user="${CSS.escape(String(e.userId))}"]`).forEach((el) => el.remove());
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Server stats - Tree Host</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/brand/tree-host-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+  <style>
+    .sh-wrap { max-width: 860px; margin: 0 auto; padding: 24px 20px 64px; }
+    .sh-head { display: flex; gap: 16px; align-items: center; margin-bottom: 22px; }
+    .sh-icon { width: 72px; height: 72px; border-radius: 10px; background: #2a352e; display: grid; place-items: center; font-size: 30px; image-rendering: pixelated; overflow: hidden; }
+    .sh-head h1 { margin: 0; font-size: 26px; }
+    .sh-sub { color: var(--muted); font-size: 14px; }
+    .sh-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 22px 0; }
+    .sh-stat { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+    .sh-stat b { font-size: 26px; font-variant-numeric: tabular-nums; display: block; }
+    .sh-stat span { color: var(--muted); font-size: 13px; }
+    .sh-chart { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; }
+    .sh-chart h3 { margin: 0 0 10px; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+    .sh-players { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .sh-pill { font-size: 13px; background: var(--panel2); border: 1px solid var(--border); border-radius: 999px; padding: 3px 12px; }
+    .sh-offline { color: var(--muted); font-style: italic; }
+  </style>
+</head>
+<body data-page="share">
+  <header id="site-header"></header>
+  <div class="sh-wrap" id="sh-body"><p class="sh-sub">Loading…</p></div>
+  <footer id="site-footer"></footer>
+  <script src="/site.js"></script>
+  <script>
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    const seg = location.pathname.split('/').filter(Boolean); // /s/<id>/<token>
+    const [id, tk] = [seg[1], seg[2]];
+    fetch(`/api/public/share/${encodeURIComponent(id)}/${encodeURIComponent(tk)}`).then((r) => r.json()).then((d) => {
+      if (d.error) throw new Error(d.error);
+      const svg = (samples, key, color, label, fmt) => {
+        const pts = samples.filter((s) => s[key] !== null);
+        if (pts.length < 2) return `<p class="sh-sub">${esc(label)}: no data yet (the server needs to run for a bit).</p>`;
+        const w = 760, h = 120, max = Math.max(...pts.map((p) => p[key])) || 1;
+        const path = pts.map((p, i) => `${i ? 'L' : 'M'}${(i / (pts.length - 1)) * w},${h - (p[key] / max) * (h - 8) - 4}`).join(' ');
+        return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto"><path d="${path}" fill="none" stroke="${color}" stroke-width="2"/></svg>`;
+      };
+      document.getElementById('sh-body').innerHTML = `
+        <div class="sh-head">
+          <div class="sh-icon">${d.icon ? `<img src="/api/public/servers/${encodeURIComponent(id)}/icon" alt="" style="width:100%;height:100%;object-fit:cover" onerror="this.remove()">` : '🎮'}</div>
+          <div><h1>${esc(d.name)}</h1><div class="sh-sub">${esc(d.type)} ${esc(d.version)} · ${d.online ? '<span style="color:var(--accent2)">online now</span>' : '<span class="sh-offline">offline</span>'}</div></div>
+        </div>
+        <div class="sh-stats">
+          <div class="sh-stat"><b>${d.playerCount}</b><span>players online now</span></div>
+          <div class="sh-stat"><b>${d.peak24h}</b><span>peak, last 24h</span></div>
+        </div>
+        <div class="sh-chart"><h3>Players, last 24 h</h3>${svg(d.samples, 'players', '#46c37b', 'Players')}</div>
+        <div class="sh-chart"><h3>Memory used</h3>${svg(d.samples, 'mem', '#4a9eff', 'Memory')}</div>
+        <div class="sh-chart"><h3>CPU</h3>${svg(d.samples, 'cpu', '#e8c27a', 'CPU')}</div>
+        ${d.players.length ? `<div class="sh-players">${d.players.map((p) => `<span class="sh-pill">${esc(p)}</span>`).join('')}</div>` : ''}
+        <p class="sh-sub" style="margin-top:22px">Powered by <a href="/">Tree Host</a>. Stats update live while the server runs.</p>`;
+    }).catch(() => {
+      document.getElementById('sh-body').innerHTML = '<p class="sh-sub">This page does not exist, or the owner turned sharing off.</p>';
+    });
+  </script>
+</body>
+</html>

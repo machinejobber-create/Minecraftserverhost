@@ -1,0 +1,148 @@
+# Render.com deployment for the Tree Host demo site (demo.treehost.online).
+# The real production host runs on a dedicated machine — see deploy/install.sh and
+# staff-docs/hosting-guide.md. Render serves the website; it can't run Minecraft servers
+# (no Docker-in-service, ephemeral disk).
+#
+# Secrets are marked `sync: false`: Render prompts for them on first apply (Blueprint) or you
+# set them in Dashboard → tree-host-web → Environment. Never commit real keys here.
+#
+# ONE service runs both the website and the Discord bot (deploy/render-start.js starts the two).
+# Render bills per service and the bot listens on no port, so a second service would only add cost.
+#
+# IF A SERVICE IS SET TO THE DOCKER RUNTIME, the `buildCommand` and `startCommand` below do not
+# apply to it: Render builds the Dockerfile and starts its CMD (already the launcher), or whatever
+# is typed into Settings -> Deploy -> "Docker Command", which overrides CMD. A Docker service with
+# `node src/server.js` still in that box runs the website WITHOUT the bot. Clear the box, or set it
+# to `node deploy/render-start.js`. The Dockerfile installs discord.js and ships the bot's source.
+
+services:
+  - type: web
+    name: tree-host-web
+    runtime: node
+    plan: starter # free tier spins down after 15 min idle and wipes /tmp on deploy
+    region: oregon
+    branch: main
+    # Node-runtime only (a Docker service uses the Dockerfile instead - see the note at the top).
+    # The website itself has no npm dependencies; the second install is discord.js for the bot.
+    buildCommand: npm install && npm install --prefix discord-bot --omit=dev
+    # Starts the website AND the Discord bot in this one service. The website is what gets
+    # health-checked; the bot is restarted on its own if it crashes. See deploy/render-start.js.
+    startCommand: node deploy/render-start.js
+    # A service with a disk cannot run more than one instance (and gives up zero-downtime deploys):
+    # the bot must be a single copy anyway, or it answers every button twice.
+    numInstances: 1
+    healthCheckPath: /api/health
+
+    # Persists the bot's memory of the Discord server it built (role, channel and message IDs).
+    # Everything outside this disk is wiped on every deploy, and the bot deliberately stops when it
+    # cannot find that state ("Run npm run setup first"), so without the disk it would stop working
+    # after the first redeploy.
+    disk:
+      name: tree-host-state
+      mountPath: /var/data
+      sizeGB: 1
+
+    envVars:
+      # ---- web ----
+      - key: NODE_ENV
+        value: production
+      - key: TREEHOST_PORT
+        value: 8080
+      # Render routes to the service over the container network: the server must listen on all
+      # interfaces (the default 127.0.0.1 only applies when a reverse proxy shares the machine).
+      - key: TREEHOST_HOST
+        value: 0.0.0.0
+      # On the persistent disk, NOT /tmp. Rows are mirrored to Firebase and survive anything, but
+      # files are not: moderation evidence and support-chat attachments exist only in this folder.
+      # On /tmp they were wiped by every deploy, which lost the evidence an appeal can turn on.
+      - key: TREEHOST_DATA
+        value: /var/data/treehost
+      - key: TREEHOST_TEAM
+        value: "1"
+      # The address visitors use: creator links, email buttons, verification links and checkout
+      # return pages are built from it. tree-host.onrender.com still works (RENDER_EXTERNAL_HOSTNAME).
+      - key: TREEHOST_PUBLIC_URL
+        value: https://demo.treehost.online
+      # sitemap.xml, robots.txt and canonical tags.
+      - key: TREEHOST_SEO_BASE
+        value: https://demo.treehost.online
+      - key: TREEHOST_GAME_HOST
+        value: demo.treehost.online
+      - key: TREEHOST_ADMIN_EMAILS
+        value: daniel@treehost.online
+      # Public contact inboxes for support, billing, DMCA and promotions
+      - key: TREEHOST_SUPPORT_EMAIL
+        value: support@treehost.online
+      - key: TREEHOST_BILLING_EMAIL
+        value: billing@treehost.online
+      - key: TREEHOST_DMCA_EMAIL
+        value: dmca@treehost.online
+      - key: TREEHOST_PROMO_EMAIL
+        value: promotion@treehost.online
+      # Behind Render's managed proxy: trust X-Forwarded-For so rate limiting and the Security
+      # dashboard see real client IPs instead of the proxy's.
+      - key: TREEHOST_TRUST_PROXY
+        value: "1"
+      - key: TREEHOST_DISCORD_INVITE
+        value: https://discord.gg/a37pbwajKd
+      - key: TREEHOST_YOUTUBE_URL
+        value: https://www.youtube.com/@TreeHost
+      # Lets the Discord bot ask the site who should have which role (src/discord-link.js). Must be the
+      # exact same value as BOT_API_SECRET on the tree-host-discord worker below; empty = no role sync.
+      - key: BOT_API_SECRET
+        sync: false
+
+      # ---- Discord bot (runs in this same service; see deploy/render-start.js) ----
+      # Keep the bot's state on the disk above, not in the container.
+      - key: BOT_STATE_FILE
+        value: /var/data/state.json
+      # One-time migration: paste the contents of your current discord-bot/state.json here and the
+      # first run writes it to the disk, so the bot adopts the server you already built instead of
+      # asking for setup. Clear it once the disk has the file (the file on disk always wins).
+      - key: BOT_STATE_JSON
+        sync: false
+      - key: YOUTUBE_CHANNEL_ID
+        value: UCbkEF_PjOK5Z7CiaAXAvXWA
+      # From the Discord Developer Portal; never commit these. Leave DISCORD_TOKEN unset and the
+      # service runs the website only - the launcher just logs that the bot is not starting.
+      - key: DISCORD_TOKEN
+        sync: false
+      - key: DISCORD_CLIENT_ID
+        sync: false
+      - key: DISCORD_GUILD_ID
+        sync: false
+
+      # ---- mode ----
+      # Staging on until launch. TREEHOST_PRELAUNCH shows the 100% refund promise on
+      # donate/pricing/terms/checkout; at go-live remove both keys (or set TREEHOST_LAUNCHED=1).
+      - key: TREEHOST_STAGING
+        value: "1"
+      - key: TREEHOST_PRELAUNCH
+        value: "1"
+
+      # ---- Firebase (web config is public by design) ----
+      - key: FIREBASE_API_KEY
+        sync: false
+      - key: FIREBASE_APP_ID
+        sync: false
+      - key: FIREBASE_AUTH_DOMAIN
+        value: tree-host.firebaseapp.com
+      - key: FIREBASE_DATABASE_URL
+        value: https://tree-host-default-rtdb.firebaseio.com
+      - key: FIREBASE_PROJECT_ID
+        value: tree-host
+      # The service account (server-side). Paste the whole JSON as one line.
+      - key: FIREBASE_SERVICE_ACCOUNT
+        sync: false
+
+      # ---- billing ----
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: BILLING_CURRENCY
+        value: usd
+
+      # ---- email (Resend) ----
+      - key: RESEND_API_KEY
+        sync: false

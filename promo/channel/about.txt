@@ -1,0 +1,38 @@
+==================== CHANNEL NAME & HANDLE ====================
+Name:    Tree Host
+Handle:  @TreeHost   (if taken: @TreeHostMC, @TreeHostOnline or @PlayTreeHost)
+
+==================== DESCRIPTION (Customization → Basic info → Description) ====================
+🌳 Tree Host: Minecraft server hosting, built from scratch.
+
+We're building our own Minecraft server host: pick a plan, pick any server type and version, and your server is ready in about a minute. Paper, Purpur, Folia, Spigot, Vanilla, Fabric, Velocity and more, with a live console, one-click plugins, automatic backups and every server safely isolated.
+
+The website, dashboard and billing are done. What we need now is a real server to run it all on. We're raising $50 to get started and put treehost.online live.
+
+On this channel: devlogs, behind-the-scenes of building a hosting company, launch updates and Minecraft server tips.
+
+💚 Want to help us launch? The donate link is below. Every dollar counts!
+
+Subscribe to follow along from $0 to launch day 🌱
+
+==================== LINKS (Customization → Basic info → Links) ====================
+Title: Donate to Tree Host 💚
+URL:   https://buy.stripe.com/00wcN7cfK3Jh9lEgEf0oM00
+
+Title: Website (launching soon)
+URL:   https://treehost.online
+(Optional. Right now it shows a parking page; add it once the site is live.)
+
+Tip: YouTube shows the first link next to your channel name, so keep "Donate" first.
+
+==================== CONTACT EMAIL (Basic info) ====================
+promotion@treehost.online   (YouTube shows this as the business / sponsorship contact)
+Customers who need help: support@treehost.online (put it in the description too)
+
+==================== CHANNEL KEYWORDS (Settings → Channel → Basic info → Keywords) ====================
+tree host, treehost, minecraft server hosting, minecraft hosting, minecraft server, cheap minecraft server, minecraft host, minecraft plugins, paper server, fabric server, devlog, indie dev, startup, building a business
+
+==================== IMAGES (Customization → Branding) ====================
+Profile picture:  profile-picture.png   (800x800, made for the circle crop)
+Banner image:     banner.png            (2560x1440; the text stays inside the area phones show)
+Video watermark:  watermark.png         (150x150; shows on every video. Choose "Entire video")

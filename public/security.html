@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security Policy - Tree Host</title>
+  <link rel="icon" href="/brand/tree-host-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <section class="wrap legal" style="padding-top:56px">
+    <h1>Security Policy</h1>
+    <p class="muted">Last updated: <span data-updated>December 15, 2026</span></p>
+
+    <p>This page covers two things: <b>how to report a security problem</b> to <b data-company>Tree Host</b>, and
+      <b>what we do to protect your account, your servers and your files</b>. If you are here because you found
+      something, skip to <a href="#reporting">Reporting a vulnerability</a>.</p>
+
+    <h2 id="reporting">Reporting a vulnerability</h2>
+    <p>Email <a data-email="security" href="#">our security address</a>. Please include what you found, the steps to
+      reproduce it, and what an attacker could do with it. Screenshots or a short recording help.</p>
+    <p>We aim to:</p>
+    <ul>
+      <li><b>Acknowledge your report within 2 working days.</b></li>
+      <li><b>Tell you our assessment within 7 days</b> — whether we can reproduce it, how serious we think it is, and
+        roughly when we expect to fix it.</li>
+      <li><b>Keep you updated</b> until it is fixed, and tell you when it ships.</li>
+    </ul>
+    <p>We are a very small team, so please allow for that. If you do not hear back within 7 days, send a reminder — it
+      means the first message did not reach us.</p>
+
+    <h3>Safe harbour</h3>
+    <p>If you follow this policy in good faith, we will not pursue or support legal action against you for your
+      research, and we will treat your report as an accident if you unintentionally cross a line while following it.
+      We will work with you to understand and resolve the issue quickly. This does not bind third parties.</p>
+
+    <h3>What we ask</h3>
+    <ul>
+      <li><b>Only test against your own account and your own servers.</b> Do not touch other customers' accounts,
+        servers, files, backups or conversations.</li>
+      <li><b>Do not run denial-of-service, spam or load tests.</b> Other people's game servers run on the same
+        machines.</li>
+      <li><b>Do not socially engineer our staff</b> — that includes asking support to run, open or paste something for
+        you, or sending test payloads through support chat. Email the security address instead; it is read by people
+        who want to hear from you.</li>
+      <li><b>Stop at proof.</b> Once you can show a problem exists, stop. Do not read, change, keep or publish anyone
+        else's data, and do not pivot further into our systems.</li>
+      <li><b>Give us a reasonable chance to fix it</b> before telling anyone else.</li>
+    </ul>
+
+    <h3>In scope</h3>
+    <ul>
+      <li>Our website and dashboard, and the API behind them.</li>
+      <li>The game-server control plane: the console, file manager, SFTP, backups and scheduled tasks.</li>
+      <li>Our Discord bot, and the Minecraft staff plugin we install on servers.</li>
+    </ul>
+
+    <h3>Out of scope</h3>
+    <p>These are things we already know about, have accepted, or that are not ours to fix. Reports about them will be
+      closed politely:</p>
+    <ul>
+      <li>Findings from an automated scanner with no demonstrated impact, and "missing header" reports with no attack
+        behind them.</li>
+      <li>Anything requiring a user to be already compromised — malware on their PC, a stolen session, or a password
+        they gave away.</li>
+      <li>Self-XSS, and anything that needs a victim to paste attacker-supplied content into their own browser console.</li>
+      <li>Missing rate limits on actions that cannot be abused, and "account enumeration" on endpoints that have to
+        tell you whether a username is free.</li>
+      <li>Vulnerabilities in third-party services we use (our payment processor, our sign-in provider, Discord) —
+        please report those to them.</li>
+      <li>The Minecraft game protocol itself, and attacks that need operator access on a server you already control.</li>
+      <li>Anything that only affects a server you own, on files you put there yourself.</li>
+    </ul>
+
+    <h3>Rewards</h3>
+    <p>We do not run a paid bug bounty — we are pre-launch and funded out of pocket. What we can offer, gladly, is
+      credit on this page if you want it, free hosting, and a genuinely fast response. We would rather hear about a
+      problem than not.</p>
+
+    <h2>How we protect your account</h2>
+    <ul>
+      <li><b>Passwords</b> are never stored as you typed them. Where we hold one, it is hashed with
+        <span class="mono">scrypt</span> and a per-account salt. Sign-in can also be handled by a trusted provider, in
+        which case we never see a password at all.</li>
+      <li><b>Two-factor sign-in</b> is available to everyone and <b>required for staff accounts</b> on the live site.</li>
+      <li><b>Sessions</b> use cookies that JavaScript cannot read, are restricted to our own site, and are sent only
+        over HTTPS. You can sign out every device from your account page.</li>
+      <li><b>Repeated wrong passwords are throttled</b>, per account and per network, and an address that keeps trying
+        is blocked automatically.</li>
+      <li><b>Changes to your account are logged</b>, and the important ones email you.</li>
+    </ul>
+
+    <h2>How we protect your servers and files</h2>
+    <ul>
+      <li><b>Servers are isolated from each other</b> in containers, with their own memory and storage limits.</li>
+      <li><b>SFTP access is confined to your own server's folder</b>, with its own password that is not your account
+        password, its own quota, and no ability to create links that point outside it.</li>
+      <li><b>Backups</b> are kept separately from the running server, and restoring one is logged.</li>
+      <li><b>Staff access is limited by role.</b> Permissions are granular — being able to answer a support chat does
+        not give access to files, consoles or billing — and staff actions are written to an audit log.</li>
+      <li><b>We do not read your files or console unless we need to</b> to answer something you asked us about, or to
+        investigate abuse. When staff open a server they do not own, it is logged.</li>
+    </ul>
+
+    <h2>How we protect the site itself</h2>
+    <ul>
+      <li><b>HTTPS everywhere</b>, with HSTS, so browsers refuse to fall back to an unencrypted connection.</li>
+      <li><b>A content security policy</b>, framing denied, and no content-type guessing — the defences that make an
+        injected script fail even if one ever got in.</li>
+      <li><b>Everything anyone types is escaped when it is displayed.</b> Support chat, server names, player names and
+        file names are shown as text, never as markup.</li>
+      <li><b>Uploads are judged by their contents, not their name.</b> A file claiming to be an image but carrying
+        markup or script is refused, and attachments are served so that a browser cannot be talked into running them.</li>
+      <li><b>Payment details never reach us.</b> Card numbers go directly to our payment processor; we receive a
+        signed confirmation and a record of what you bought.</li>
+      <li><b>We watch for people probing the site</b> and tell our own team when it happens. Probing is not treated as
+        a crime — but it is noticed, and sustained attempts get the address blocked.</li>
+    </ul>
+
+    <h2>If something goes wrong</h2>
+    <p>If customer data is exposed, we will tell the people affected directly and say what happened, what was involved,
+      what we have done, and what they should do — without waiting until we have every detail. Where the law requires
+      us to notify a regulator, we will. Service incidents are posted on our <a href="/status">status page</a>.</p>
+
+    <h2>What this page is not</h2>
+    <p>It describes how we work, not a contractual guarantee. No system is perfectly secure, and we would rather tell
+      you plainly what we do than imply we have solved a problem nobody has solved. What we do promise is that we will
+      answer you, take it seriously and fix what is broken.</p>
+
+    <h2>Advertising accounts and payments</h2>
+    <p>Advertiser profiles and campaign moderation use the same account security controls as the rest of Tree Host. Keep your sign-in email and account access secure, and contact us promptly if you believe someone has submitted an ad, changed your advertiser profile or used your advertising credit without permission. Never send a full card number, security code or payment password to Tree Host support. Card details are entered through Stripe's hosted payment pages; Tree Host only stores the limited payment-provider references and masked card details described in our <a href="/privacy">Privacy Policy</a>. To report a suspicious sponsored placement, send its destination URL and a screenshot to support.</p>
+
+    <h2>Related</h2>
+    <p><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a> ·
+      <a href="/legal">All legal documents</a> · <a href="/.well-known/security.txt">security.txt</a></p>
+  </section>
+  <footer id="site-footer"></footer>
+  <script src="/icons.js"></script>
+  <script src="/site.js"></script>
+  <script src="/staging.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+PASTE-READY OVERLAY TEXT — TREE HOST FOUNDER TALK
+Everything here goes into  demo.treehost.online/overlay/control.html
+
+==================== 1. AGENDA (shown on the Starting Soon screen) ====================
+Add these one at a time in the "Today" box (max 40 characters each, press Add after each):
+
+Introduction
+The story behind Tree Host
+Site tour
+The demo server
+Behind the scenes
+404 commits in 44 days
+What's new
+Coming next
+Launch fund
+Q&A
+
+==================== 2. SEGMENTS ("Now: ..." on the bottom bar) ====================
+Press the matching one as you move through the talk.
+Top box = the segment, second box = the line under it.
+
+  Introduction                |  Meet the founder and discover what Tree Host is
+  The story behind Tree Host  |  From Honey Host to building something of our own
+  Site tour                   |  A walkthrough of demo.treehost.online
+  The demo server             |  See how server creation works and try it yourself
+  Behind the scenes           |  How our team plans, develops and builds Tree Host
+  404 commits in 44 days      |  The development journey, challenges and fixes
+  What's new                  |  The latest changes to the website and dashboard
+  Coming next                 |  What we're building before launch
+  Launch fund                 |  Help us launch: demo.treehost.online/contribute
+  Q&A                         |  Ask anything about Tree Host in chat
+
+==================== 3. SCENE WORDS (Scenes section) ====================
+
+Starting soon
+  kicker:  FOUNDER TALK
+  title:   The story so far
+  tag:     44 days, 404 commits, still not launched - here's why
+
+Be right back
+  kicker:  BACK IN A SEC
+  title:   Be right back
+  tag:     Keep chat warm - make a server at demo.treehost.online
+
+Stream over
+  kicker:  THANKS FOR WATCHING
+  title:   That's the story
+  tag:     Try the demo: demo.treehost.online
+
+  ^ IMPORTANT: your saved Stream End words currently say "Follow on Kick so you know when we are
+    live next". Overwrite that line - you're on YouTube and Twitch tonight.
+
+==================== 4. THE SETTINGS PEOPLE FORGET ====================
+
+  Starting soon counts down  ->  5 min        (press it right before you go live)
+
+  The "Look on every overlay" button does NOT reach your OBS sources: every overlay URL in OBS had
+  the look pinned with &theme=... Those are already set to the Tree Host look, so leave them alone.
+  Only the agenda, the segments and the scene words above still need pasting in.

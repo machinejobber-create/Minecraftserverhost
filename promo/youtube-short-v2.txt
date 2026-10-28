@@ -1,0 +1,27 @@
+==================== TITLE (pick one; short titles work best on Shorts) ====================
+★ We forgot to buy a server for our Minecraft host 😅
+  We built a Minecraft host… it runs on our PC
+  Our Minecraft host is done (except one thing)
+  $50 away from launching our own Minecraft host 🌳
+
+==================== COVER ====================
+thumbnails/short-cover.jpg   ("WE FORGOT THE SERVER" + grass block)
+In the YouTube app's Shorts upload screen, tap the thumbnail/cover option and upload it.
+If your app only lets you pick a frame, use the first second (the "but it's OFFLINE" card).
+
+==================== DESCRIPTION ====================
+We built Tree Host, a whole Minecraft server host, from scratch. It's ready… but it's running on our PC 😅 $50 gets us a real server.
+
+💚 The donate link is on our channel page (tap our name above), or scan the QR code in the video.
+
+Full video: https://www.youtube.com/watch?v=nnwlUlDd1XE
+(swap in the new long video's link once it's posted)
+
+#Shorts #Minecraft #MinecraftServer #TreeHost #MinecraftHosting #IndieDev #GameDev #Devlog
+
+==================== PINNED COMMENT ====================
+💚 Want to help us launch? The donate link is on our channel page (tap our name), or scan the QR code at the end. Goal: $50!
+
+==================== UPLOAD SETTINGS ====================
+• Related video: set it to the new long video (Shorts upload screen → "Related video"); that's the tappable link.
+• AI disclosure: answer "Yes" to "Altered or synthetic content" (AI narration).

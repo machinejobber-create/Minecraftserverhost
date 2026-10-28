@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pricing - Tree Host</title>
+  <meta name="description" content="Explore Tree Host Minecraft server plans, the Founding Lifetime offer, and our pre-launch demo. Production hosting opens after infrastructure testing.">
+  <link rel="icon" href="/brand/tree-host-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body data-page="pricing">
+  <header id="site-header"></header>
+
+  <div class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow reveal">Pricing</span>
+      <h1 class="reveal d1">Pricing</h1>
+      <p class="reveal d2">Compare planned monthly plans and the one-time Lifetime options. Try the demo now; production Minecraft hosting opens after our first machine is funded, provisioned, and tested.</p>
+    </div>
+  </div>
+
+  <section class="pricing-launch-section" id="pricing-launch-note" hidden aria-live="polite">
+    <div class="wrap pricing-launch-note">
+      <div><span class="pricing-launch-kicker">PRE-LAUNCH</span><h2>Production Minecraft hosting is not open yet</h2><p>Tree Host's website and demo are available. The first production game server still needs to be funded, provisioned, secured, and tested. Monthly plans will open after those checks pass.</p></div>
+      <div class="pricing-launch-actions"><a class="btn-cta" href="https://demo.treehost.online">Try the demo</a><a class="btn-ghost" href="/founding-lifetime">Founding Lifetime · $199 once</a></div>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <!-- Plan sizer: drag to your player count, the plan that fits lifts, with its price at other hosts (site.js) -->
+      <div id="sizer" class="sizer reveal" hidden>
+        <div class="sizer-top">
+          <label for="sizer-range" class="sizer-q">How many players will be online at once?</label>
+          <output id="sizer-players" class="sizer-players" for="sizer-range">8 players</output>
+        </div>
+        <input type="range" id="sizer-range" class="sizer-range" min="0" max="15" step="1" value="6">
+        <div class="sizer-ticks" aria-hidden="true"><span>1</span><span>5</span><span>20</span><span>60+</span></div>
+        <label class="sizer-mod"><input type="checkbox" id="sizer-mod"><span class="sizer-switch" aria-hidden="true"></span>
+          It's a modpack <small>(Fabric mods need more memory)</small></label>
+        <div class="sizer-out" aria-live="polite">
+          <div class="sizer-pick"><span class="sizer-label">Fits your server</span><b id="sizer-plan">Oak</b><span id="sizer-spec" class="muted"></span></div>
+          <div class="sizer-buy">
+            <div class="sizer-price"><b id="sizer-price"></b><span>/month</span></div>
+            <a href="#plans" class="btn-cta" id="sizer-go">See this plan</a>
+          </div>
+        </div>
+        <div class="sizer-cmp" id="sizer-cmp" hidden></div>
+      </div>
+      <div id="plans" class="plans"><div class="loading">Loading plans...</div></div>
+      <div class="hw-strip reveal" data-hw-wrap hidden>
+        <span class="hw-label">Launch hardware</span>
+        <span><b data-cpu>AMD Ryzen 7 9700X</b> <span class="muted" data-cpu-detail></span></span>
+        <span class="muted" data-hardware></span>
+      </div>
+      <div class="section-head reveal" style="margin:64px auto 0"><h2 style="font-size:28px">Every plan includes</h2></div>
+      <div class="included reveal">
+        <div>Every server type and version</div><div>One-click plugin &amp; mod installer</div><div>Live console</div>
+        <div>File manager &amp; game settings</div><div>Manual &amp; automatic backups</div><div>Restart after a crash</div>
+        <div>Isolated memory &amp; CPU</div><div>Your own join address</div><div>Upload from Gradle / Maven</div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal"><h2>Billing questions</h2></div>
+      <div class="faq">
+        <details class="reveal"><summary>How do I pay?</summary><p>When production hosting opens, monthly plans will be paid by card through our secure payment provider. We never see or store your card number.</p></details>
+        <details class="reveal"><summary>Can I cancel any time?</summary><p>Yes. Open Billing in your dashboard → Payment method &amp; invoices → Cancel. Your server stays until the end of the period you paid for.</p></details>
+        <details class="reveal"><summary>What happens if a payment fails?</summary><p>We email you and your server keeps running for 3 days while you update your card. After that it's paused until the payment goes through. Billing questions: <a data-email="billing" href="mailto:billing@treehost.online">billing@treehost.online</a>.</p></details>
+        <details class="reveal"><summary>What hardware is planned?</summary><p>The current launch plan targets an <span data-hardware-short>OVH RISE-S dedicated server</span> with an <b data-cpu>AMD Ryzen 7 9700X</b> (<span data-cpu-detail>8 cores, 16 threads, up to 5.5 GHz</span>), DDR5 ECC memory and mirrored NVMe SSDs. This machine has not yet been purchased or rented. Final hardware and specifications may change after we confirm a current provider quote.</p></details>
+        <details class="reveal"><summary>Where will my server be located?</summary><p>The production server's data-center region has not been finalized. We have not purchased or rented the launch machine yet, so we can't give you a reliable location or ping estimate today. We'll publish the confirmed region before monthly hosting opens.</p></details>
+        <details class="reveal"><summary>What does unlimited servers actually mean?</summary><p>You can create as many servers as you need on a monthly plan. Each server gets the memory, CPU and disk listed for that plan; resources are not combined into one shared pool. One server can always run. Additional servers can run when the machine has spare memory, and a server that sleeps after being empty frees its running capacity. Production capacity will be confirmed before hosting opens.</p></details>
+        <details class="reveal"><summary>What does Founding Lifetime cover?</summary><p>It's a one-time payment for four servers (4 GB each), two proxies (Velocity, BungeeCord or Waterfall) and priority support. It never renews. Under our <a href="/terms">Terms</a>, Lifetime lasts as long as Tree Host offers the Service, and for at least five years from purchase. If we stop offering the Service within those five years, the unused part is refunded as described in the Terms.</p></details>
+        <details class="reveal"><summary>Can I move to a bigger plan?</summary><p>Yes. Buy the bigger plan, contact support and we'll move your world over, then cancel the old plan.</p></details>
+        <details class="reveal"><summary>Do you offer refunds?</summary><p>See our <a href="/terms">Terms of Service</a>. If something went wrong, contact us and we'll sort it out.</p></details>
+        <details class="reveal" id="protection-faq" hidden><summary>What if Tree Host doesn't launch?</summary>
+          <p><b>Your money is safe.</b> Every payment made before launch carries a simple promise: if the project doesn't go live, every pre-launch payment is refunded in full to your original payment method within 14 days, without you having to ask. If we fail to launch, we refund everyone who backed us.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap reveal">
+      <h2>Try Tree Host before launch</h2>
+      <p>Explore the demo today, or help fund the first production Minecraft server.</p>
+      <a href="https://demo.treehost.online" class="btn-cta">Try the demo</a>
+      <a href="/contribute#founding-card" class="btn-ghost">See Founding Lifetime</a>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+  <script src="/icons.js"></script>
+  <script src="/site.js"></script>
+  <script src="/prelaunch.js" defer></script>
+  <script>
+    fetch("/api/site").then((r) => r.json()).then((site) => {
+      const note = document.getElementById("pricing-launch-note");
+      if (note) note.hidden = !!(site && site.launched);
+    }).catch(() => {
+      const note = document.getElementById("pricing-launch-note");
+      if (note) note.hidden = false;
+    });
+  </script>
+  <script>
+    fetch('/api/site').then((r) => r.json()).then((site) => {
+      const el = document.getElementById('protection-faq');
+      if (el && site && site.prelaunch && !site.launched) el.hidden = false;
+    }).catch(() => {});
+  </script>
+  <script src="/staging.js" defer></script>
+</body>
+</html>

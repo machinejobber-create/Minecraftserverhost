@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Parent or guardian approval - Tree Host</title>
+  <link rel="icon" href="/brand/tree-host-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body>
+  <!-- A parent or guardian approves (or declines) the Creator Agreement for a creator aged 13-17, from the link we
+       emailed them (/creator-consent?t=TOKEN). The link works once; src/creators.js consentInfo / consentDecide. -->
+  <header id="site-header"></header>
+  <section class="wrap legal" style="padding-top:56px;max-width:760px">
+    <h1>Parent or guardian approval</h1>
+    <div id="loading" class="muted">Loading…</div>
+    <div id="gone" hidden>
+      <p><b>This link has expired or was already used.</b></p>
+      <p>If your child still wants to join, they can send a new request from their creator dashboard or the application form.</p>
+    </div>
+    <div id="ask" hidden>
+      <p><b id="child"></b> gave your email as their <span id="rel"></span> and wants to join the <b>Tree Host creator program</b>:
+        they'd earn a commission when people sign up for Minecraft server hosting through their link. Because they're
+        under 18, they can't agree to the Creator Agreement themselves.</p>
+      <div class="card" style="padding:18px 20px;margin:18px 0">
+        <b>What the agreement asks of them</b>
+        <ul style="margin:8px 0 0">
+          <li>Show the Tree Host stream card on screen for the whole of every live stream.</li>
+          <li>Put the Tree Host description in every video, and a Tree Host sponsored segment of at least 30 seconds
+            (short videos just need a mention and the link).</li>
+          <li>Always say it's sponsored, and only say true things about Tree Host.</li>
+          <li>Payouts go to a payout account <b>you</b> control. You're responsible for this agreement together with them.</li>
+        </ul>
+        <p style="margin:10px 0 0"><a href="/creator-agreement" target="_blank" rel="noopener">Read the full Creator Agreement</a>
+          <span class="muted">(version <span id="version"></span>)</span></p>
+      </div>
+      <form id="form">
+        <label style="display:flex;gap:10px;align-items:flex-start;line-height:1.5">
+          <input type="checkbox" id="ok" style="margin-top:5px">
+          <span>I am <b id="child2"></b>'s <span id="rel2"></span>. I have read the Creator Agreement and I agree to it on
+            their behalf.</span></label>
+        <label class="d-field" style="margin-top:14px;max-width:380px"><span>Your full name, as your signature</span>
+          <input type="text" id="name" maxlength="70" autocomplete="name"></label>
+        <p class="form-err" id="err" hidden style="color:#ff8a80"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button type="submit" class="btn-cta" id="approve">Approve</button>
+          <button type="button" class="btn-ghost" id="decline">Decline</button>
+        </div>
+      </form>
+    </div>
+    <div id="done" hidden></div>
+  </section>
+  <footer id="site-footer"></footer>
+  <script src="/icons.js"></script>
+  <script src="/site.js"></script>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const t = new URLSearchParams(location.search).get('t') || '';
+      // Keep the token out of the address bar (and anything that copies it) once read.
+      if (t) history.replaceState(null, '', location.pathname);
+      let info = null;
+      const fail = (m) => { $('err').textContent = m; $('err').hidden = false; };
+      const finish = (html) => { $('ask').hidden = true; $('done').innerHTML = html; $('done').hidden = false; };
+      fetch(`/api/creators/consent?t=${encodeURIComponent(t)}`).then(async (r) => {
+        $('loading').hidden = true;
+        if (!r.ok) { $('gone').hidden = false; return; }
+        info = await r.json();
+        $('child').textContent = $('child2').textContent = info.childName;
+        $('rel').textContent = $('rel2').textContent = info.relationship;
+        $('version').textContent = info.version;
+        $('name').value = info.guardianName || '';
+        $('ask').hidden = false;
+      }).catch(() => { $('loading').textContent = 'Could not reach Tree Host. Check your connection and reload.'; });
+      const send = async (approve) => {
+        $('err').hidden = true;
+        const r = await fetch('/api/creators/consent', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ t, approve, name: $('name').value, version: info.version }) }).catch(() => null);
+        const d = r ? await r.json().catch(() => ({})) : {};
+        if (!r || !r.ok) return fail((d && d.error) || 'That did not work. Try again in a minute.');
+        const who = info.childName.replace(/[&<>"']/g, '');
+        finish(!approve
+          ? '<p><b>Declined.</b> Nothing was agreed, and your child can\'t use the creator program unless you approve a new request.</p>'
+          : d.stage === 'creator'
+            ? `<p><b>Thank you, it's approved.</b></p><p>${who} can now use their creator dashboard. We've recorded your approval with the date and the agreement version.</p>`
+            : `<p><b>Thank you, it's approved.</b></p><p>Next, the Tree Host team reviews ${who}'s application, usually within a couple of days, and emails them when it's done. We've recorded your approval with the date and the agreement version.</p>`);
+      };
+      $('form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!$('ok').checked) return fail('Tick the box to approve.');
+        if ($('name').value.trim().length < 2) return fail('Type your full name to sign.');
+        send(true);
+      });
+      $('decline').addEventListener('click', () => send(false));
+    })();
+  </script>
+  <script src="/staging.js" defer></script>
+</body>
+</html>

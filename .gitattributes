@@ -1,0 +1,15 @@
+*.sh text eol=lf
+deploy/* text eol=lf
+*.bat text eol=crlf
+*.png binary
+*.service text eol=lf
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.wav filter=lfs diff=lfs merge=lfs -text
+*.mp3 filter=lfs diff=lfs merge=lfs -text
+*.zip filter=lfs diff=lfs merge=lfs -text
+# The creator kit is served by the site (creators download it from their dashboard), so its files are stored
+# directly in git: the host builds from a plain checkout and would otherwise get LFS pointer files.
+creator-kit/** -filter -diff -merge -text
+
+# Onboarding audio is stored directly in Git, not Git LFS.
+public/audio/onboarding/** -filter -diff -merge -text

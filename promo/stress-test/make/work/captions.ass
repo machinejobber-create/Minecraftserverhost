@@ -1,0 +1,671 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Segoe UI,56,&H00FFFFFF,&H00FFFFFF,&H50080C0A,&H00000000,-1,0,0,0,100,100,0,0,3,14,0,2,120,120,54,1
+Style: CapTop,Segoe UI,50,&H00FFFFFF,&H00FFFFFF,&H50080C0A,&H00000000,-1,0,0,0,100,100,0,0,3,12,0,8,380,380,46,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.30,0:00:00.60,CapTop,,0,0,0,,{\c&H7BEAA6&}Sixty{\c&HFFFFFF&} seconds.
+Dialogue: 0,0:00:00.60,0:00:00.90,CapTop,,0,0,0,,Sixty {\c&H7BEAA6&}seconds.{\c&HFFFFFF&}
+Dialogue: 0,0:00:00.90,0:00:01.20,CapTop,,0,0,0,,{\c&H7BEAA6&}That's{\c&HFFFFFF&} how long my Minecraft server
+Dialogue: 0,0:00:01.20,0:00:01.50,CapTop,,0,0,0,,That's {\c&H7BEAA6&}how{\c&HFFFFFF&} long my Minecraft server
+Dialogue: 0,0:00:01.50,0:00:01.80,CapTop,,0,0,0,,That's how {\c&H7BEAA6&}long{\c&HFFFFFF&} my Minecraft server
+Dialogue: 0,0:00:01.80,0:00:02.10,CapTop,,0,0,0,,That's how long {\c&H7BEAA6&}my{\c&HFFFFFF&} Minecraft server
+Dialogue: 0,0:00:02.10,0:00:02.40,CapTop,,0,0,0,,That's how long my {\c&H7BEAA6&}Minecraft{\c&HFFFFFF&} server
+Dialogue: 0,0:00:02.40,0:00:02.70,CapTop,,0,0,0,,That's how long my Minecraft {\c&H7BEAA6&}server{\c&HFFFFFF&}
+Dialogue: 0,0:00:02.70,0:00:03.00,CapTop,,0,0,0,,{\c&H7BEAA6&}sat{\c&HFFFFFF&} frozen,
+Dialogue: 0,0:00:03.00,0:00:03.30,CapTop,,0,0,0,,sat {\c&H7BEAA6&}frozen,{\c&HFFFFFF&}
+Dialogue: 0,0:00:03.30,0:00:03.60,CapTop,,0,0,0,,{\c&H7BEAA6&}before{\c&HFFFFFF&} its own watchdog gave up
+Dialogue: 0,0:00:03.60,0:00:03.90,CapTop,,0,0,0,,before {\c&H7BEAA6&}its{\c&HFFFFFF&} own watchdog gave up
+Dialogue: 0,0:00:03.90,0:00:04.20,CapTop,,0,0,0,,before its {\c&H7BEAA6&}own{\c&HFFFFFF&} watchdog gave up
+Dialogue: 0,0:00:04.20,0:00:04.50,CapTop,,0,0,0,,before its own {\c&H7BEAA6&}watchdog{\c&HFFFFFF&} gave up
+Dialogue: 0,0:00:04.50,0:00:04.80,CapTop,,0,0,0,,before its own watchdog {\c&H7BEAA6&}gave{\c&HFFFFFF&} up
+Dialogue: 0,0:00:04.80,0:00:05.10,CapTop,,0,0,0,,before its own watchdog gave {\c&H7BEAA6&}up{\c&HFFFFFF&}
+Dialogue: 0,0:00:05.10,0:00:05.40,CapTop,,0,0,0,,{\c&H7BEAA6&}and{\c&HFFFFFF&} shut it down.
+Dialogue: 0,0:00:05.40,0:00:05.70,CapTop,,0,0,0,,and {\c&H7BEAA6&}shut{\c&HFFFFFF&} it down.
+Dialogue: 0,0:00:05.70,0:00:06.00,CapTop,,0,0,0,,and shut {\c&H7BEAA6&}it{\c&HFFFFFF&} down.
+Dialogue: 0,0:00:06.00,0:00:06.30,CapTop,,0,0,0,,and shut it {\c&H7BEAA6&}down.{\c&HFFFFFF&}
+Dialogue: 0,0:00:06.30,0:00:06.60,CapTop,,0,0,0,,{\c&H7BEAA6&}And{\c&HFFFFFF&} I did that on purpose.
+Dialogue: 0,0:00:06.60,0:00:06.90,CapTop,,0,0,0,,And {\c&H7BEAA6&}I{\c&HFFFFFF&} did that on purpose.
+Dialogue: 0,0:00:06.90,0:00:07.20,CapTop,,0,0,0,,And I {\c&H7BEAA6&}did{\c&HFFFFFF&} that on purpose.
+Dialogue: 0,0:00:07.20,0:00:07.50,CapTop,,0,0,0,,And I did {\c&H7BEAA6&}that{\c&HFFFFFF&} on purpose.
+Dialogue: 0,0:00:07.50,0:00:07.80,CapTop,,0,0,0,,And I did that {\c&H7BEAA6&}on{\c&HFFFFFF&} purpose.
+Dialogue: 0,0:00:07.80,0:00:08.10,CapTop,,0,0,0,,And I did that on {\c&H7BEAA6&}purpose.{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.10,0:00:08.40,CapTop,,0,0,0,,{\c&H7BEAA6&}Well,{\c&HFFFFFF&}
+Dialogue: 0,0:00:08.40,0:00:09.00,CapTop,,0,0,0,,{\c&H7BEAA6&}mostly.{\c&HFFFFFF&}
+Dialogue: 0,0:00:09.03,0:00:09.33,Cap,,0,0,0,,{\c&H7BEAA6&}I{\c&HFFFFFF&} wanted to know how many
+Dialogue: 0,0:00:09.33,0:00:09.63,Cap,,0,0,0,,I {\c&H7BEAA6&}wanted{\c&HFFFFFF&} to know how many
+Dialogue: 0,0:00:09.63,0:00:09.93,Cap,,0,0,0,,I wanted {\c&H7BEAA6&}to{\c&HFFFFFF&} know how many
+Dialogue: 0,0:00:09.93,0:00:10.23,Cap,,0,0,0,,I wanted to {\c&H7BEAA6&}know{\c&HFFFFFF&} how many
+Dialogue: 0,0:00:10.23,0:00:10.53,Cap,,0,0,0,,I wanted to know {\c&H7BEAA6&}how{\c&HFFFFFF&} many
+Dialogue: 0,0:00:10.53,0:00:10.83,Cap,,0,0,0,,I wanted to know how {\c&H7BEAA6&}many{\c&HFFFFFF&}
+Dialogue: 0,0:00:10.83,0:00:11.13,Cap,,0,0,0,,{\c&H7BEAA6&}players{\c&HFFFFFF&} my hosting startup could really
+Dialogue: 0,0:00:11.13,0:00:11.43,Cap,,0,0,0,,players {\c&H7BEAA6&}my{\c&HFFFFFF&} hosting startup could really
+Dialogue: 0,0:00:11.43,0:00:11.73,Cap,,0,0,0,,players my {\c&H7BEAA6&}hosting{\c&HFFFFFF&} startup could really
+Dialogue: 0,0:00:11.73,0:00:12.03,Cap,,0,0,0,,players my hosting {\c&H7BEAA6&}startup{\c&HFFFFFF&} could really
+Dialogue: 0,0:00:12.03,0:00:12.33,Cap,,0,0,0,,players my hosting startup {\c&H7BEAA6&}could{\c&HFFFFFF&} really
+Dialogue: 0,0:00:12.33,0:00:12.63,Cap,,0,0,0,,players my hosting startup could {\c&H7BEAA6&}really{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.63,0:00:12.93,Cap,,0,0,0,,{\c&H7BEAA6&}handle.{\c&HFFFFFF&}
+Dialogue: 0,0:00:12.93,0:00:13.23,Cap,,0,0,0,,{\c&H7BEAA6&}The{\c&HFFFFFF&} target was ten thousand.
+Dialogue: 0,0:00:13.23,0:00:13.53,Cap,,0,0,0,,The {\c&H7BEAA6&}target{\c&HFFFFFF&} was ten thousand.
+Dialogue: 0,0:00:13.53,0:00:13.83,Cap,,0,0,0,,The target {\c&H7BEAA6&}was{\c&HFFFFFF&} ten thousand.
+Dialogue: 0,0:00:13.83,0:00:14.13,Cap,,0,0,0,,The target was {\c&H7BEAA6&}ten{\c&HFFFFFF&} thousand.
+Dialogue: 0,0:00:14.13,0:00:14.43,Cap,,0,0,0,,The target was ten {\c&H7BEAA6&}thousand.{\c&HFFFFFF&}
+Dialogue: 0,0:00:14.43,0:00:14.73,Cap,,0,0,0,,{\c&H7BEAA6&}Spoiler:{\c&HFFFFFF&} we got nowhere near it.
+Dialogue: 0,0:00:14.73,0:00:15.03,Cap,,0,0,0,,Spoiler: {\c&H7BEAA6&}we{\c&HFFFFFF&} got nowhere near it.
+Dialogue: 0,0:00:15.03,0:00:15.33,Cap,,0,0,0,,Spoiler: we {\c&H7BEAA6&}got{\c&HFFFFFF&} nowhere near it.
+Dialogue: 0,0:00:15.33,0:00:15.63,Cap,,0,0,0,,Spoiler: we got {\c&H7BEAA6&}nowhere{\c&HFFFFFF&} near it.
+Dialogue: 0,0:00:15.63,0:00:15.93,Cap,,0,0,0,,Spoiler: we got nowhere {\c&H7BEAA6&}near{\c&HFFFFFF&} it.
+Dialogue: 0,0:00:15.93,0:00:16.23,Cap,,0,0,0,,Spoiler: we got nowhere near {\c&H7BEAA6&}it.{\c&HFFFFFF&}
+Dialogue: 0,0:00:16.23,0:00:16.53,Cap,,0,0,0,,{\c&H7BEAA6&}But{\c&HFFFFFF&} what we found was a
+Dialogue: 0,0:00:16.53,0:00:16.83,Cap,,0,0,0,,But {\c&H7BEAA6&}what{\c&HFFFFFF&} we found was a
+Dialogue: 0,0:00:16.83,0:00:17.13,Cap,,0,0,0,,But what {\c&H7BEAA6&}we{\c&HFFFFFF&} found was a
+Dialogue: 0,0:00:17.13,0:00:17.43,Cap,,0,0,0,,But what we {\c&H7BEAA6&}found{\c&HFFFFFF&} was a
+Dialogue: 0,0:00:17.43,0:00:17.73,Cap,,0,0,0,,But what we found {\c&H7BEAA6&}was{\c&HFFFFFF&} a
+Dialogue: 0,0:00:17.73,0:00:18.03,Cap,,0,0,0,,But what we found was {\c&H7BEAA6&}a{\c&HFFFFFF&}
+Dialogue: 0,0:00:18.03,0:00:18.33,Cap,,0,0,0,,{\c&H7BEAA6&}lot{\c&HFFFFFF&} more useful than a big
+Dialogue: 0,0:00:18.33,0:00:18.63,Cap,,0,0,0,,lot {\c&H7BEAA6&}more{\c&HFFFFFF&} useful than a big
+Dialogue: 0,0:00:18.63,0:00:18.93,Cap,,0,0,0,,lot more {\c&H7BEAA6&}useful{\c&HFFFFFF&} than a big
+Dialogue: 0,0:00:18.93,0:00:19.23,Cap,,0,0,0,,lot more useful {\c&H7BEAA6&}than{\c&HFFFFFF&} a big
+Dialogue: 0,0:00:19.23,0:00:19.53,Cap,,0,0,0,,lot more useful than {\c&H7BEAA6&}a{\c&HFFFFFF&} big
+Dialogue: 0,0:00:19.53,0:00:19.83,Cap,,0,0,0,,lot more useful than a {\c&H7BEAA6&}big{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.83,0:00:20.43,Cap,,0,0,0,,{\c&H7BEAA6&}number.{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.00,0:00:19.30,Cap,,0,0,0,,{\c&H7BEAA6&}So{\c&HFFFFFF&} let's rewind,
+Dialogue: 0,0:00:19.30,0:00:19.60,Cap,,0,0,0,,So {\c&H7BEAA6&}let's{\c&HFFFFFF&} rewind,
+Dialogue: 0,0:00:19.60,0:00:19.90,Cap,,0,0,0,,So let's {\c&H7BEAA6&}rewind,{\c&HFFFFFF&}
+Dialogue: 0,0:00:19.90,0:00:20.20,Cap,,0,0,0,,{\c&H7BEAA6&}and{\c&HFFFFFF&} go through the whole thing.
+Dialogue: 0,0:00:20.20,0:00:20.50,Cap,,0,0,0,,and {\c&H7BEAA6&}go{\c&HFFFFFF&} through the whole thing.
+Dialogue: 0,0:00:20.50,0:00:20.80,Cap,,0,0,0,,and go {\c&H7BEAA6&}through{\c&HFFFFFF&} the whole thing.
+Dialogue: 0,0:00:20.80,0:00:21.10,Cap,,0,0,0,,and go through {\c&H7BEAA6&}the{\c&HFFFFFF&} whole thing.
+Dialogue: 0,0:00:21.10,0:00:21.40,Cap,,0,0,0,,and go through the {\c&H7BEAA6&}whole{\c&HFFFFFF&} thing.
+Dialogue: 0,0:00:21.40,0:00:21.70,Cap,,0,0,0,,and go through the whole {\c&H7BEAA6&}thing.{\c&HFFFFFF&}
+Dialogue: 0,0:00:21.70,0:00:22.00,Cap,,0,0,0,,{\c&H7BEAA6&}The{\c&HFFFFFF&} setup,
+Dialogue: 0,0:00:22.00,0:00:22.30,Cap,,0,0,0,,The {\c&H7BEAA6&}setup,{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.30,0:00:22.60,Cap,,0,0,0,,{\c&H7BEAA6&}the{\c&HFFFFFF&} tools,
+Dialogue: 0,0:00:22.60,0:00:22.90,Cap,,0,0,0,,the {\c&H7BEAA6&}tools,{\c&HFFFFFF&}
+Dialogue: 0,0:00:22.90,0:00:23.20,Cap,,0,0,0,,{\c&H7BEAA6&}every{\c&HFFFFFF&} stage of the test,
+Dialogue: 0,0:00:23.20,0:00:23.50,Cap,,0,0,0,,every {\c&H7BEAA6&}stage{\c&HFFFFFF&} of the test,
+Dialogue: 0,0:00:23.50,0:00:23.80,Cap,,0,0,0,,every stage {\c&H7BEAA6&}of{\c&HFFFFFF&} the test,
+Dialogue: 0,0:00:23.80,0:00:24.10,Cap,,0,0,0,,every stage of {\c&H7BEAA6&}the{\c&HFFFFFF&} test,
+Dialogue: 0,0:00:24.10,0:00:24.40,Cap,,0,0,0,,every stage of the {\c&H7BEAA6&}test,{\c&HFFFFFF&}
+Dialogue: 0,0:00:24.40,0:00:24.70,Cap,,0,0,0,,{\c&H7BEAA6&}the{\c&HFFFFFF&} crash,
+Dialogue: 0,0:00:24.70,0:00:25.00,Cap,,0,0,0,,the {\c&H7BEAA6&}crash,{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.00,0:00:25.30,Cap,,0,0,0,,{\c&H7BEAA6&}what{\c&HFFFFFF&} I changed,
+Dialogue: 0,0:00:25.30,0:00:25.60,Cap,,0,0,0,,what {\c&H7BEAA6&}I{\c&HFFFFFF&} changed,
+Dialogue: 0,0:00:25.60,0:00:25.90,Cap,,0,0,0,,what I {\c&H7BEAA6&}changed,{\c&HFFFFFF&}
+Dialogue: 0,0:00:25.90,0:00:26.20,Cap,,0,0,0,,{\c&H7BEAA6&}and{\c&HFFFFFF&} what it all means for
+Dialogue: 0,0:00:26.20,0:00:26.50,Cap,,0,0,0,,and {\c&H7BEAA6&}what{\c&HFFFFFF&} it all means for
+Dialogue: 0,0:00:26.50,0:00:26.80,Cap,,0,0,0,,and what {\c&H7BEAA6&}it{\c&HFFFFFF&} all means for
+Dialogue: 0,0:00:26.80,0:00:27.10,Cap,,0,0,0,,and what it {\c&H7BEAA6&}all{\c&HFFFFFF&} means for
+Dialogue: 0,0:00:27.10,0:00:27.40,Cap,,0,0,0,,and what it all {\c&H7BEAA6&}means{\c&HFFFFFF&} for
+Dialogue: 0,0:00:27.40,0:00:27.70,Cap,,0,0,0,,and what it all means {\c&H7BEAA6&}for{\c&HFFFFFF&}
+Dialogue: 0,0:00:27.70,0:00:28.00,Cap,,0,0,0,,{\c&H7BEAA6&}Tree{\c&HFFFFFF&} Host.
+Dialogue: 0,0:00:28.00,0:00:28.60,Cap,,0,0,0,,Tree {\c&H7BEAA6&}Host.{\c&HFFFFFF&}
+Dialogue: 0,0:00:28.81,0:00:29.11,CapTop,,0,0,0,,{\c&H7BEAA6&}If{\c&HFFFFFF&} you're new here,
+Dialogue: 0,0:00:29.11,0:00:29.41,CapTop,,0,0,0,,If {\c&H7BEAA6&}you're{\c&HFFFFFF&} new here,
+Dialogue: 0,0:00:29.41,0:00:29.71,CapTop,,0,0,0,,If you're {\c&H7BEAA6&}new{\c&HFFFFFF&} here,
+Dialogue: 0,0:00:29.71,0:00:30.01,CapTop,,0,0,0,,If you're new {\c&H7BEAA6&}here,{\c&HFFFFFF&}
+Dialogue: 0,0:00:30.01,0:00:30.31,CapTop,,0,0,0,,{\c&H7BEAA6&}this{\c&HFFFFFF&} is Tree Host.
+Dialogue: 0,0:00:30.31,0:00:30.61,CapTop,,0,0,0,,this {\c&H7BEAA6&}is{\c&HFFFFFF&} Tree Host.
+Dialogue: 0,0:00:30.61,0:00:30.91,CapTop,,0,0,0,,this is {\c&H7BEAA6&}Tree{\c&HFFFFFF&} Host.
+Dialogue: 0,0:00:30.91,0:00:31.21,CapTop,,0,0,0,,this is Tree {\c&H7BEAA6&}Host.{\c&HFFFFFF&}
+Dialogue: 0,0:00:31.21,0:00:31.51,CapTop,,0,0,0,,{\c&H7BEAA6&}It's{\c&HFFFFFF&} a Minecraft server host I'm
+Dialogue: 0,0:00:31.51,0:00:31.81,CapTop,,0,0,0,,It's {\c&H7BEAA6&}a{\c&HFFFFFF&} Minecraft server host I'm
+Dialogue: 0,0:00:31.81,0:00:32.11,CapTop,,0,0,0,,It's a {\c&H7BEAA6&}Minecraft{\c&HFFFFFF&} server host I'm
+Dialogue: 0,0:00:32.11,0:00:32.41,CapTop,,0,0,0,,It's a Minecraft {\c&H7BEAA6&}server{\c&HFFFFFF&} host I'm
+Dialogue: 0,0:00:32.41,0:00:32.71,CapTop,,0,0,0,,It's a Minecraft server {\c&H7BEAA6&}host{\c&HFFFFFF&} I'm
+Dialogue: 0,0:00:32.71,0:00:33.01,CapTop,,0,0,0,,It's a Minecraft server host {\c&H7BEAA6&}I'm{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.01,0:00:33.31,CapTop,,0,0,0,,{\c&H7BEAA6&}building{\c&HFFFFFF&} from scratch.
+Dialogue: 0,0:00:33.31,0:00:33.61,CapTop,,0,0,0,,building {\c&H7BEAA6&}from{\c&HFFFFFF&} scratch.
+Dialogue: 0,0:00:33.61,0:00:33.91,CapTop,,0,0,0,,building from {\c&H7BEAA6&}scratch.{\c&HFFFFFF&}
+Dialogue: 0,0:00:33.91,0:00:34.21,CapTop,,0,0,0,,{\c&H7BEAA6&}You{\c&HFFFFFF&} pick a plan,
+Dialogue: 0,0:00:34.21,0:00:34.51,CapTop,,0,0,0,,You {\c&H7BEAA6&}pick{\c&HFFFFFF&} a plan,
+Dialogue: 0,0:00:34.51,0:00:34.81,CapTop,,0,0,0,,You pick {\c&H7BEAA6&}a{\c&HFFFFFF&} plan,
+Dialogue: 0,0:00:34.81,0:00:35.11,CapTop,,0,0,0,,You pick a {\c&H7BEAA6&}plan,{\c&HFFFFFF&}
+Dialogue: 0,0:00:35.11,0:00:35.41,CapTop,,0,0,0,,{\c&H7BEAA6&}choose{\c&HFFFFFF&} your server type and version,
+Dialogue: 0,0:00:35.41,0:00:35.71,CapTop,,0,0,0,,choose {\c&H7BEAA6&}your{\c&HFFFFFF&} server type and version,
+Dialogue: 0,0:00:35.71,0:00:36.01,CapTop,,0,0,0,,choose your {\c&H7BEAA6&}server{\c&HFFFFFF&} type and version,
+Dialogue: 0,0:00:36.01,0:00:36.31,CapTop,,0,0,0,,choose your server {\c&H7BEAA6&}type{\c&HFFFFFF&} and version,
+Dialogue: 0,0:00:36.31,0:00:36.61,CapTop,,0,0,0,,choose your server type {\c&H7BEAA6&}and{\c&HFFFFFF&} version,
+Dialogue: 0,0:00:36.61,0:00:36.91,CapTop,,0,0,0,,choose your server type and {\c&H7BEAA6&}version,{\c&HFFFFFF&}
+Dialogue: 0,0:00:36.91,0:00:37.21,CapTop,,0,0,0,,{\c&H7BEAA6&}and{\c&HFFFFFF&} you're playing in a couple
+Dialogue: 0,0:00:37.21,0:00:37.51,CapTop,,0,0,0,,and {\c&H7BEAA6&}you're{\c&HFFFFFF&} playing in a couple
+Dialogue: 0,0:00:37.51,0:00:37.81,CapTop,,0,0,0,,and you're {\c&H7BEAA6&}playing{\c&HFFFFFF&} in a couple
+Dialogue: 0,0:00:37.81,0:00:38.11,CapTop,,0,0,0,,and you're playing {\c&H7BEAA6&}in{\c&HFFFFFF&} a couple
+Dialogue: 0,0:00:38.11,0:00:38.41,CapTop,,0,0,0,,and you're playing in {\c&H7BEAA6&}a{\c&HFFFFFF&} couple
+Dialogue: 0,0:00:38.41,0:00:38.71,CapTop,,0,0,0,,and you're playing in a {\c&H7BEAA6&}couple{\c&HFFFFFF&}
+Dialogue: 0,0:00:38.71,0:00:39.01,CapTop,,0,0,0,,{\c&H7BEAA6&}of{\c&HFFFFFF&} minutes,
+Dialogue: 0,0:00:39.01,0:00:39.31,CapTop,,0,0,0,,of {\c&H7BEAA6&}minutes,{\c&HFFFFFF&}
+Dialogue: 0,0:00:39.31,0:00:39.61,CapTop,,0,0,0,,{\c&H7BEAA6&}with{\c&HFFFFFF&} plugins,
+Dialogue: 0,0:00:39.61,0:00:39.91,CapTop,,0,0,0,,with {\c&H7BEAA6&}plugins,{\c&HFFFFFF&}
+Dialogue: 0,0:00:39.91,0:00:40.21,CapTop,,0,0,0,,{\c&H7BEAA6&}backups{\c&HFFFFFF&} and a live console built
+Dialogue: 0,0:00:40.21,0:00:40.51,CapTop,,0,0,0,,backups {\c&H7BEAA6&}and{\c&HFFFFFF&} a live console built
+Dialogue: 0,0:00:40.51,0:00:40.81,CapTop,,0,0,0,,backups and {\c&H7BEAA6&}a{\c&HFFFFFF&} live console built
+Dialogue: 0,0:00:40.81,0:00:41.11,CapTop,,0,0,0,,backups and a {\c&H7BEAA6&}live{\c&HFFFFFF&} console built
+Dialogue: 0,0:00:41.11,0:00:41.41,CapTop,,0,0,0,,backups and a live {\c&H7BEAA6&}console{\c&HFFFFFF&} built
+Dialogue: 0,0:00:41.41,0:00:41.71,Cap,,0,0,0,,backups and a live console {\c&H7BEAA6&}built{\c&HFFFFFF&}
+Dialogue: 0,0:00:41.71,0:00:42.31,Cap,,0,0,0,,{\c&H7BEAA6&}in.{\c&HFFFFFF&}
+Dialogue: 0,0:00:41.28,0:00:41.58,Cap,,0,0,0,,{\c&H7BEAA6&}There's{\c&HFFFFFF&} just one problem.
+Dialogue: 0,0:00:41.58,0:00:41.88,Cap,,0,0,0,,There's {\c&H7BEAA6&}just{\c&HFFFFFF&} one problem.
+Dialogue: 0,0:00:41.88,0:00:42.18,Cap,,0,0,0,,There's just {\c&H7BEAA6&}one{\c&HFFFFFF&} problem.
+Dialogue: 0,0:00:42.18,0:00:42.48,Cap,,0,0,0,,There's just one {\c&H7BEAA6&}problem.{\c&HFFFFFF&}
+Dialogue: 0,0:00:42.48,0:00:42.78,Cap,,0,0,0,,{\c&H7BEAA6&}Tree{\c&HFFFFFF&} Host isn't live yet.
+Dialogue: 0,0:00:42.78,0:00:43.08,Cap,,0,0,0,,Tree {\c&H7BEAA6&}Host{\c&HFFFFFF&} isn't live yet.
+Dialogue: 0,0:00:43.08,0:00:43.38,Cap,,0,0,0,,Tree Host {\c&H7BEAA6&}isn't{\c&HFFFFFF&} live yet.
+Dialogue: 0,0:00:43.38,0:00:43.68,Cap,,0,0,0,,Tree Host isn't {\c&H7BEAA6&}live{\c&HFFFFFF&} yet.
+Dialogue: 0,0:00:43.68,0:00:43.98,Cap,,0,0,0,,Tree Host isn't live {\c&H7BEAA6&}yet.{\c&HFFFFFF&}
+Dialogue: 0,0:00:43.98,0:00:44.28,Cap,,0,0,0,,{\c&H7BEAA6&}To{\c&HFFFFFF&} host everyone's servers properly,
+Dialogue: 0,0:00:44.28,0:00:44.58,Cap,,0,0,0,,To {\c&H7BEAA6&}host{\c&HFFFFFF&} everyone's servers properly,
+Dialogue: 0,0:00:44.58,0:00:44.88,Cap,,0,0,0,,To host {\c&H7BEAA6&}everyone's{\c&HFFFFFF&} servers properly,
+Dialogue: 0,0:00:44.88,0:00:45.18,Cap,,0,0,0,,To host everyone's {\c&H7BEAA6&}servers{\c&HFFFFFF&} properly,
+Dialogue: 0,0:00:45.18,0:00:45.48,Cap,,0,0,0,,To host everyone's servers {\c&H7BEAA6&}properly,{\c&HFFFFFF&}
+Dialogue: 0,0:00:45.48,0:00:45.78,Cap,,0,0,0,,{\c&H7BEAA6&}we{\c&HFFFFFF&} need a real dedicated server,
+Dialogue: 0,0:00:45.78,0:00:46.08,Cap,,0,0,0,,we {\c&H7BEAA6&}need{\c&HFFFFFF&} a real dedicated server,
+Dialogue: 0,0:00:46.08,0:00:46.38,Cap,,0,0,0,,we need {\c&H7BEAA6&}a{\c&HFFFFFF&} real dedicated server,
+Dialogue: 0,0:00:46.38,0:00:46.68,Cap,,0,0,0,,we need a {\c&H7BEAA6&}real{\c&HFFFFFF&} dedicated server,
+Dialogue: 0,0:00:46.68,0:00:46.98,Cap,,0,0,0,,we need a real {\c&H7BEAA6&}dedicated{\c&HFFFFFF&} server,
+Dialogue: 0,0:00:46.98,0:00:47.28,Cap,,0,0,0,,we need a real dedicated {\c&H7BEAA6&}server,{\c&HFFFFFF&}
+Dialogue: 0,0:00:47.28,0:00:47.58,Cap,,0,0,0,,{\c&H7BEAA6&}and{\c&HFFFFFF&} that costs money we don't
+Dialogue: 0,0:00:47.58,0:00:47.88,Cap,,0,0,0,,and {\c&H7BEAA6&}that{\c&HFFFFFF&} costs money we don't
+Dialogue: 0,0:00:47.88,0:00:48.18,Cap,,0,0,0,,and that {\c&H7BEAA6&}costs{\c&HFFFFFF&} money we don't
+Dialogue: 0,0:00:48.18,0:00:48.48,Cap,,0,0,0,,and that costs {\c&H7BEAA6&}money{\c&HFFFFFF&} we don't
+Dialogue: 0,0:00:48.48,0:00:48.78,Cap,,0,0,0,,and that costs money {\c&H7BEAA6&}we{\c&HFFFFFF&} don't
+Dialogue: 0,0:00:48.78,0:00:49.08,Cap,,0,0,0,,and that costs money we {\c&H7BEAA6&}don't{\c&HFFFFFF&}
+Dialogue: 0,0:00:49.08,0:00:49.38,Cap,,0,0,0,,{\c&H7BEAA6&}have{\c&HFFFFFF&} yet.
+Dialogue: 0,0:00:49.38,0:00:49.68,Cap,,0,0,0,,have {\c&H7BEAA6&}yet.{\c&HFFFFFF&}
+Dialogue: 0,0:00:49.68,0:00:49.98,Cap,,0,0,0,,{\c&H7BEAA6&}So{\c&HFFFFFF&} right now,
+Dialogue: 0,0:00:49.98,0:00:50.28,Cap,,0,0,0,,So {\c&H7BEAA6&}right{\c&HFFFFFF&} now,
+Dialogue: 0,0:00:50.28,0:00:50.58,Cap,,0,0,0,,So right {\c&H7BEAA6&}now,{\c&HFFFFFF&}
+Dialogue: 0,0:00:50.58,0:00:50.88,Cap,,0,0,0,,{\c&H7BEAA6&}everything{\c&HFFFFFF&} runs on my home PC.
+Dialogue: 0,0:00:50.88,0:00:51.18,Cap,,0,0,0,,everything {\c&H7BEAA6&}runs{\c&HFFFFFF&} on my home PC.
+Dialogue: 0,0:00:51.18,0:00:51.48,Cap,,0,0,0,,everything runs {\c&H7BEAA6&}on{\c&HFFFFFF&} my home PC.
+Dialogue: 0,0:00:51.48,0:00:51.78,Cap,,0,0,0,,everything runs on {\c&H7BEAA6&}my{\c&HFFFFFF&} home PC.
+Dialogue: 0,0:00:51.78,0:00:52.08,Cap,,0,0,0,,everything runs on my {\c&H7BEAA6&}home{\c&HFFFFFF&} PC.
+Dialogue: 0,0:00:52.08,0:00:52.68,Cap,,0,0,0,,everything runs on my home {\c&H7BEAA6&}PC.{\c&HFFFFFF&}
+Dialogue: 0,0:00:51.81,0:00:52.11,Cap,,0,0,0,,{\c&H7BEAA6&}Before{\c&HFFFFFF&} spending money on hardware,
+Dialogue: 0,0:00:52.11,0:00:52.41,Cap,,0,0,0,,Before {\c&H7BEAA6&}spending{\c&HFFFFFF&} money on hardware,
+Dialogue: 0,0:00:52.41,0:00:52.71,Cap,,0,0,0,,Before spending {\c&H7BEAA6&}money{\c&HFFFFFF&} on hardware,
+Dialogue: 0,0:00:52.71,0:00:53.01,Cap,,0,0,0,,Before spending money {\c&H7BEAA6&}on{\c&HFFFFFF&} hardware,
+Dialogue: 0,0:00:53.01,0:00:53.31,Cap,,0,0,0,,Before spending money on {\c&H7BEAA6&}hardware,{\c&HFFFFFF&}
+Dialogue: 0,0:00:53.31,0:00:53.61,Cap,,0,0,0,,{\c&H7BEAA6&}I{\c&HFFFFFF&} want to test everything I
+Dialogue: 0,0:00:53.61,0:00:53.91,Cap,,0,0,0,,I {\c&H7BEAA6&}want{\c&HFFFFFF&} to test everything I
+Dialogue: 0,0:00:53.91,0:00:54.21,Cap,,0,0,0,,I want {\c&H7BEAA6&}to{\c&HFFFFFF&} test everything I
+Dialogue: 0,0:00:54.21,0:00:54.51,Cap,,0,0,0,,I want to {\c&H7BEAA6&}test{\c&HFFFFFF&} everything I
+Dialogue: 0,0:00:54.51,0:00:54.81,Cap,,0,0,0,,I want to test {\c&H7BEAA6&}everything{\c&HFFFFFF&} I
+Dialogue: 0,0:00:54.81,0:00:55.11,Cap,,0,0,0,,I want to test everything {\c&H7BEAA6&}I{\c&HFFFFFF&}
+Dialogue: 0,0:00:55.11,0:00:55.41,Cap,,0,0,0,,{\c&H7BEAA6&}can{\c&HFFFFFF&} test right now.
+Dialogue: 0,0:00:55.41,0:00:55.71,Cap,,0,0,0,,can {\c&H7BEAA6&}test{\c&HFFFFFF&} right now.
+Dialogue: 0,0:00:55.71,0:00:56.01,Cap,,0,0,0,,can test {\c&H7BEAA6&}right{\c&HFFFFFF&} now.
+Dialogue: 0,0:00:56.01,0:00:56.31,Cap,,0,0,0,,can test right {\c&H7BEAA6&}now.{\c&HFFFFFF&}
+Dialogue: 0,0:00:56.31,0:00:56.61,Cap,,0,0,0,,{\c&H7BEAA6&}How{\c&HFFFFFF&} fast it is,
+Dialogue: 0,0:00:56.61,0:00:56.91,Cap,,0,0,0,,How {\c&H7BEAA6&}fast{\c&HFFFFFF&} it is,
+Dialogue: 0,0:00:56.91,0:00:57.21,Cap,,0,0,0,,How fast {\c&H7BEAA6&}it{\c&HFFFFFF&} is,
+Dialogue: 0,0:00:57.21,0:00:57.51,Cap,,0,0,0,,How fast it {\c&H7BEAA6&}is,{\c&HFFFFFF&}
+Dialogue: 0,0:00:57.51,0:00:57.81,Cap,,0,0,0,,{\c&H7BEAA6&}where{\c&HFFFFFF&} it breaks,
+Dialogue: 0,0:00:57.81,0:00:58.11,Cap,,0,0,0,,where {\c&H7BEAA6&}it{\c&HFFFFFF&} breaks,
+Dialogue: 0,0:00:58.11,0:00:58.41,Cap,,0,0,0,,where it {\c&H7BEAA6&}breaks,{\c&HFFFFFF&}
+Dialogue: 0,0:00:58.41,0:00:58.71,Cap,,0,0,0,,{\c&H7BEAA6&}and{\c&HFFFFFF&} what needs fixing before anyone
+Dialogue: 0,0:00:58.71,0:00:59.01,Cap,,0,0,0,,and {\c&H7BEAA6&}what{\c&HFFFFFF&} needs fixing before anyone
+Dialogue: 0,0:00:59.01,0:00:59.31,Cap,,0,0,0,,and what {\c&H7BEAA6&}needs{\c&HFFFFFF&} fixing before anyone
+Dialogue: 0,0:00:59.31,0:00:59.61,Cap,,0,0,0,,and what needs {\c&H7BEAA6&}fixing{\c&HFFFFFF&} before anyone
+Dialogue: 0,0:00:59.61,0:00:59.91,Cap,,0,0,0,,and what needs fixing {\c&H7BEAA6&}before{\c&HFFFFFF&} anyone
+Dialogue: 0,0:00:59.91,0:01:00.21,Cap,,0,0,0,,and what needs fixing before {\c&H7BEAA6&}anyone{\c&HFFFFFF&}
+Dialogue: 0,0:01:00.21,0:01:00.51,Cap,,0,0,0,,{\c&H7BEAA6&}trusts{\c&HFFFFFF&} it with their world.
+Dialogue: 0,0:01:00.51,0:01:00.81,Cap,,0,0,0,,trusts {\c&H7BEAA6&}it{\c&HFFFFFF&} with their world.
+Dialogue: 0,0:01:00.81,0:01:01.11,Cap,,0,0,0,,trusts it {\c&H7BEAA6&}with{\c&HFFFFFF&} their world.
+Dialogue: 0,0:01:01.11,0:01:01.41,Cap,,0,0,0,,trusts it with {\c&H7BEAA6&}their{\c&HFFFFFF&} world.
+Dialogue: 0,0:01:01.41,0:01:02.01,Cap,,0,0,0,,trusts it with their {\c&H7BEAA6&}world.{\c&HFFFFFF&}
+Dialogue: 0,0:01:01.23,0:01:01.53,Cap,,0,0,0,,{\c&H7BEAA6&}A{\c&HFFFFFF&} quick note.
+Dialogue: 0,0:01:01.53,0:01:01.83,Cap,,0,0,0,,A {\c&H7BEAA6&}quick{\c&HFFFFFF&} note.
+Dialogue: 0,0:01:01.83,0:01:02.13,Cap,,0,0,0,,A quick {\c&H7BEAA6&}note.{\c&HFFFFFF&}
+Dialogue: 0,0:01:02.13,0:01:02.43,Cap,,0,0,0,,{\c&H7BEAA6&}The{\c&HFFFFFF&} narration is an AI voice,
+Dialogue: 0,0:01:02.43,0:01:02.73,Cap,,0,0,0,,The {\c&H7BEAA6&}narration{\c&HFFFFFF&} is an AI voice,
+Dialogue: 0,0:01:02.73,0:01:03.03,Cap,,0,0,0,,The narration {\c&H7BEAA6&}is{\c&HFFFFFF&} an AI voice,
+Dialogue: 0,0:01:03.03,0:01:03.33,Cap,,0,0,0,,The narration is {\c&H7BEAA6&}an{\c&HFFFFFF&} AI voice,
+Dialogue: 0,0:01:03.33,0:01:03.63,Cap,,0,0,0,,The narration is an {\c&H7BEAA6&}AI{\c&HFFFFFF&} voice,
+Dialogue: 0,0:01:03.63,0:01:03.93,Cap,,0,0,0,,The narration is an AI {\c&H7BEAA6&}voice,{\c&HFFFFFF&}
+Dialogue: 0,0:01:03.93,0:01:04.23,Cap,,0,0,0,,{\c&H7BEAA6&}so{\c&HFFFFFF&} I can spend my time
+Dialogue: 0,0:01:04.23,0:01:04.53,Cap,,0,0,0,,so {\c&H7BEAA6&}I{\c&HFFFFFF&} can spend my time
+Dialogue: 0,0:01:04.53,0:01:04.83,Cap,,0,0,0,,so I {\c&H7BEAA6&}can{\c&HFFFFFF&} spend my time
+Dialogue: 0,0:01:04.83,0:01:05.13,Cap,,0,0,0,,so I can {\c&H7BEAA6&}spend{\c&HFFFFFF&} my time
+Dialogue: 0,0:01:05.13,0:01:05.43,Cap,,0,0,0,,so I can spend {\c&H7BEAA6&}my{\c&HFFFFFF&} time
+Dialogue: 0,0:01:05.43,0:01:05.73,Cap,,0,0,0,,so I can spend my {\c&H7BEAA6&}time{\c&HFFFFFF&}
+Dialogue: 0,0:01:05.73,0:01:06.03,Cap,,0,0,0,,{\c&H7BEAA6&}building{\c&HFFFFFF&} instead of recording.
+Dialogue: 0,0:01:06.03,0:01:06.33,Cap,,0,0,0,,building {\c&H7BEAA6&}instead{\c&HFFFFFF&} of recording.
+Dialogue: 0,0:01:06.33,0:01:06.63,Cap,,0,0,0,,building instead {\c&H7BEAA6&}of{\c&HFFFFFF&} recording.
+Dialogue: 0,0:01:06.63,0:01:06.93,Cap,,0,0,0,,building instead of {\c&H7BEAA6&}recording.{\c&HFFFFFF&}
+Dialogue: 0,0:01:06.93,0:01:07.23,Cap,,0,0,0,,{\c&H7BEAA6&}Everything{\c&HFFFFFF&} on screen is real,
+Dialogue: 0,0:01:07.23,0:01:07.53,Cap,,0,0,0,,Everything {\c&H7BEAA6&}on{\c&HFFFFFF&} screen is real,
+Dialogue: 0,0:01:07.53,0:01:07.83,Cap,,0,0,0,,Everything on {\c&H7BEAA6&}screen{\c&HFFFFFF&} is real,
+Dialogue: 0,0:01:07.83,0:01:08.13,Cap,,0,0,0,,Everything on screen {\c&H7BEAA6&}is{\c&HFFFFFF&} real,
+Dialogue: 0,0:01:08.13,0:01:08.43,Cap,,0,0,0,,Everything on screen is {\c&H7BEAA6&}real,{\c&HFFFFFF&}
+Dialogue: 0,0:01:08.43,0:01:08.73,Cap,,0,0,0,,{\c&H7BEAA6&}and{\c&HFFFFFF&} every number comes from the
+Dialogue: 0,0:01:08.73,0:01:09.03,Cap,,0,0,0,,and {\c&H7BEAA6&}every{\c&HFFFFFF&} number comes from the
+Dialogue: 0,0:01:09.03,0:01:09.33,Cap,,0,0,0,,and every {\c&H7BEAA6&}number{\c&HFFFFFF&} comes from the
+Dialogue: 0,0:01:09.33,0:01:09.63,Cap,,0,0,0,,and every number {\c&H7BEAA6&}comes{\c&HFFFFFF&} from the
+Dialogue: 0,0:01:09.63,0:01:09.93,Cap,,0,0,0,,and every number comes {\c&H7BEAA6&}from{\c&HFFFFFF&} the
+Dialogue: 0,0:01:09.93,0:01:10.23,Cap,,0,0,0,,and every number comes from {\c&H7BEAA6&}the{\c&HFFFFFF&}
+Dialogue: 0,0:01:10.23,0:01:10.53,Cap,,0,0,0,,{\c&H7BEAA6&}recorded{\c&HFFFFFF&} test runs.
+Dialogue: 0,0:01:10.53,0:01:10.83,Cap,,0,0,0,,recorded {\c&H7BEAA6&}test{\c&HFFFFFF&} runs.
+Dialogue: 0,0:01:10.83,0:01:11.13,Cap,,0,0,0,,recorded test {\c&H7BEAA6&}runs.{\c&HFFFFFF&}
+Dialogue: 0,0:01:11.13,0:01:11.43,Cap,,0,0,0,,{\c&H7BEAA6&}If{\c&HFFFFFF&} you want to hear the
+Dialogue: 0,0:01:11.43,0:01:11.73,Cap,,0,0,0,,If {\c&H7BEAA6&}you{\c&HFFFFFF&} want to hear the
+Dialogue: 0,0:01:11.73,0:01:12.03,Cap,,0,0,0,,If you {\c&H7BEAA6&}want{\c&HFFFFFF&} to hear the
+Dialogue: 0,0:01:12.03,0:01:12.33,Cap,,0,0,0,,If you want {\c&H7BEAA6&}to{\c&HFFFFFF&} hear the
+Dialogue: 0,0:01:12.33,0:01:12.63,Cap,,0,0,0,,If you want to {\c&H7BEAA6&}hear{\c&HFFFFFF&} the
+Dialogue: 0,0:01:12.63,0:01:12.93,Cap,,0,0,0,,If you want to hear {\c&H7BEAA6&}the{\c&HFFFFFF&}
+Dialogue: 0,0:01:12.93,0:01:13.23,Cap,,0,0,0,,{\c&H7BEAA6&}real{\c&HFFFFFF&} me,
+Dialogue: 0,0:01:13.23,0:01:13.53,Cap,,0,0,0,,real {\c&H7BEAA6&}me,{\c&HFFFFFF&}
+Dialogue: 0,0:01:13.53,0:01:13.83,Cap,,0,0,0,,{\c&H7BEAA6&}I{\c&HFFFFFF&} build Tree Host live on
+Dialogue: 0,0:01:13.83,0:01:14.13,Cap,,0,0,0,,I {\c&H7BEAA6&}build{\c&HFFFFFF&} Tree Host live on
+Dialogue: 0,0:01:14.13,0:01:14.43,Cap,,0,0,0,,I build {\c&H7BEAA6&}Tree{\c&HFFFFFF&} Host live on
+Dialogue: 0,0:01:14.43,0:01:14.73,Cap,,0,0,0,,I build Tree {\c&H7BEAA6&}Host{\c&HFFFFFF&} live on
+Dialogue: 0,0:01:14.73,0:01:15.03,Cap,,0,0,0,,I build Tree Host {\c&H7BEAA6&}live{\c&HFFFFFF&} on
+Dialogue: 0,0:01:15.03,0:01:15.33,Cap,,0,0,0,,I build Tree Host live {\c&H7BEAA6&}on{\c&HFFFFFF&}
+Dialogue: 0,0:01:15.33,0:01:15.93,Cap,,0,0,0,,{\c&H7BEAA6&}Twitch.{\c&HFFFFFF&}
+Dialogue: 0,0:01:14.81,0:01:15.11,Cap,,0,0,0,,{\c&H7BEAA6&}And{\c&HFFFFFF&} to be completely clear: the
+Dialogue: 0,0:01:15.11,0:01:15.41,Cap,,0,0,0,,And {\c&H7BEAA6&}to{\c&HFFFFFF&} be completely clear: the
+Dialogue: 0,0:01:15.41,0:01:15.71,Cap,,0,0,0,,And to {\c&H7BEAA6&}be{\c&HFFFFFF&} completely clear: the
+Dialogue: 0,0:01:15.71,0:01:16.01,Cap,,0,0,0,,And to be {\c&H7BEAA6&}completely{\c&HFFFFFF&} clear: the
+Dialogue: 0,0:01:16.01,0:01:16.31,Cap,,0,0,0,,And to be completely {\c&H7BEAA6&}clear:{\c&HFFFFFF&} the
+Dialogue: 0,0:01:16.31,0:01:16.61,Cap,,0,0,0,,And to be completely clear: {\c&H7BEAA6&}the{\c&HFFFFFF&}
+Dialogue: 0,0:01:16.61,0:01:16.91,Cap,,0,0,0,,{\c&H7BEAA6&}players{\c&HFFFFFF&} in this test are simulated.
+Dialogue: 0,0:01:16.91,0:01:17.21,Cap,,0,0,0,,players {\c&H7BEAA6&}in{\c&HFFFFFF&} this test are simulated.
+Dialogue: 0,0:01:17.21,0:01:17.51,Cap,,0,0,0,,players in {\c&H7BEAA6&}this{\c&HFFFFFF&} test are simulated.
+Dialogue: 0,0:01:17.51,0:01:17.81,Cap,,0,0,0,,players in this {\c&H7BEAA6&}test{\c&HFFFFFF&} are simulated.
+Dialogue: 0,0:01:17.81,0:01:18.11,Cap,,0,0,0,,players in this test {\c&H7BEAA6&}are{\c&HFFFFFF&} simulated.
+Dialogue: 0,0:01:18.11,0:01:18.41,Cap,,0,0,0,,players in this test are {\c&H7BEAA6&}simulated.{\c&HFFFFFF&}
+Dialogue: 0,0:01:18.41,0:01:18.71,Cap,,0,0,0,,{\c&H7BEAA6&}They're{\c&HFFFFFF&} bots,
+Dialogue: 0,0:01:18.71,0:01:19.01,Cap,,0,0,0,,They're {\c&H7BEAA6&}bots,{\c&HFFFFFF&}
+Dialogue: 0,0:01:19.01,0:01:19.31,Cap,,0,0,0,,{\c&H7BEAA6&}not{\c&HFFFFFF&} real people.
+Dialogue: 0,0:01:19.31,0:01:19.61,Cap,,0,0,0,,not {\c&H7BEAA6&}real{\c&HFFFFFF&} people.
+Dialogue: 0,0:01:19.61,0:01:19.91,Cap,,0,0,0,,not real {\c&H7BEAA6&}people.{\c&HFFFFFF&}
+Dialogue: 0,0:01:19.91,0:01:20.21,Cap,,0,0,0,,{\c&H7BEAA6&}This{\c&HFFFFFF&} is a test of my
+Dialogue: 0,0:01:20.21,0:01:20.51,Cap,,0,0,0,,This {\c&H7BEAA6&}is{\c&HFFFFFF&} a test of my
+Dialogue: 0,0:01:20.51,0:01:20.81,Cap,,0,0,0,,This is {\c&H7BEAA6&}a{\c&HFFFFFF&} test of my
+Dialogue: 0,0:01:20.81,0:01:21.11,Cap,,0,0,0,,This is a {\c&H7BEAA6&}test{\c&HFFFFFF&} of my
+Dialogue: 0,0:01:21.11,0:01:21.41,Cap,,0,0,0,,This is a test {\c&H7BEAA6&}of{\c&HFFFFFF&} my
+Dialogue: 0,0:01:21.41,0:01:21.71,Cap,,0,0,0,,This is a test of {\c&H7BEAA6&}my{\c&HFFFFFF&}
+Dialogue: 0,0:01:21.71,0:01:22.01,Cap,,0,0,0,,{\c&H7BEAA6&}development{\c&HFFFFFF&} setup,
+Dialogue: 0,0:01:22.01,0:01:22.31,Cap,,0,0,0,,development {\c&H7BEAA6&}setup,{\c&HFFFFFF&}
+Dialogue: 0,0:01:22.31,0:01:22.61,Cap,,0,0,0,,{\c&H7BEAA6&}not{\c&HFFFFFF&} a promise of what a
+Dialogue: 0,0:01:22.61,0:01:22.91,Cap,,0,0,0,,not {\c&H7BEAA6&}a{\c&HFFFFFF&} promise of what a
+Dialogue: 0,0:01:22.91,0:01:23.21,Cap,,0,0,0,,not a {\c&H7BEAA6&}promise{\c&HFFFFFF&} of what a
+Dialogue: 0,0:01:23.21,0:01:23.51,Cap,,0,0,0,,not a promise {\c&H7BEAA6&}of{\c&HFFFFFF&} what a
+Dialogue: 0,0:01:23.51,0:01:23.81,Cap,,0,0,0,,not a promise of {\c&H7BEAA6&}what{\c&HFFFFFF&} a
+Dialogue: 0,0:01:23.81,0:01:24.11,Cap,,0,0,0,,not a promise of what {\c&H7BEAA6&}a{\c&HFFFFFF&}
+Dialogue: 0,0:01:24.11,0:01:24.41,Cap,,0,0,0,,{\c&H7BEAA6&}launched{\c&HFFFFFF&} server will handle.
+Dialogue: 0,0:01:24.41,0:01:24.71,Cap,,0,0,0,,launched {\c&H7BEAA6&}server{\c&HFFFFFF&} will handle.
+Dialogue: 0,0:01:24.71,0:01:25.01,Cap,,0,0,0,,launched server {\c&H7BEAA6&}will{\c&HFFFFFF&} handle.
+Dialogue: 0,0:01:25.01,0:01:25.31,Cap,,0,0,0,,launched server will {\c&H7BEAA6&}handle.{\c&HFFFFFF&}
+Dialogue: 0,0:01:25.31,0:01:25.61,Cap,,0,0,0,,{\c&H7BEAA6&}I'll{\c&HFFFFFF&} explain exactly what the bots
+Dialogue: 0,0:01:25.61,0:01:25.91,Cap,,0,0,0,,I'll {\c&H7BEAA6&}explain{\c&HFFFFFF&} exactly what the bots
+Dialogue: 0,0:01:25.91,0:01:26.21,Cap,,0,0,0,,I'll explain {\c&H7BEAA6&}exactly{\c&HFFFFFF&} what the bots
+Dialogue: 0,0:01:26.21,0:01:26.51,Cap,,0,0,0,,I'll explain exactly {\c&H7BEAA6&}what{\c&HFFFFFF&} the bots
+Dialogue: 0,0:01:26.51,0:01:26.81,Cap,,0,0,0,,I'll explain exactly what {\c&H7BEAA6&}the{\c&HFFFFFF&} bots
+Dialogue: 0,0:01:26.81,0:01:27.11,Cap,,0,0,0,,I'll explain exactly what the {\c&H7BEAA6&}bots{\c&HFFFFFF&}
+Dialogue: 0,0:01:27.11,0:01:27.41,Cap,,0,0,0,,{\c&H7BEAA6&}do,{\c&HFFFFFF&}
+Dialogue: 0,0:01:27.41,0:01:27.71,Cap,,0,0,0,,{\c&H7BEAA6&}so{\c&HFFFFFF&} you can judge the results
+Dialogue: 0,0:01:27.71,0:01:28.01,Cap,,0,0,0,,so {\c&H7BEAA6&}you{\c&HFFFFFF&} can judge the results
+Dialogue: 0,0:01:28.01,0:01:28.31,Cap,,0,0,0,,so you {\c&H7BEAA6&}can{\c&HFFFFFF&} judge the results
+Dialogue: 0,0:01:28.31,0:01:28.61,Cap,,0,0,0,,so you can {\c&H7BEAA6&}judge{\c&HFFFFFF&} the results
+Dialogue: 0,0:01:28.61,0:01:28.91,Cap,,0,0,0,,so you can judge {\c&H7BEAA6&}the{\c&HFFFFFF&} results
+Dialogue: 0,0:01:28.91,0:01:29.21,Cap,,0,0,0,,so you can judge the {\c&H7BEAA6&}results{\c&HFFFFFF&}
+Dialogue: 0,0:01:29.21,0:01:29.81,Cap,,0,0,0,,{\c&H7BEAA6&}yourself.{\c&HFFFFFF&}
+Dialogue: 0,0:01:28.67,0:01:28.97,Cap,,0,0,0,,{\c&H7BEAA6&}Some{\c&HFFFFFF&} of the ideas for this
+Dialogue: 0,0:01:28.97,0:01:29.27,Cap,,0,0,0,,Some {\c&H7BEAA6&}of{\c&HFFFFFF&} the ideas for this
+Dialogue: 0,0:01:29.27,0:01:29.57,Cap,,0,0,0,,Some of {\c&H7BEAA6&}the{\c&HFFFFFF&} ideas for this
+Dialogue: 0,0:01:29.57,0:01:29.87,Cap,,0,0,0,,Some of the {\c&H7BEAA6&}ideas{\c&HFFFFFF&} for this
+Dialogue: 0,0:01:29.87,0:01:30.17,Cap,,0,0,0,,Some of the ideas {\c&H7BEAA6&}for{\c&HFFFFFF&} this
+Dialogue: 0,0:01:30.17,0:01:30.47,Cap,,0,0,0,,Some of the ideas for {\c&H7BEAA6&}this{\c&HFFFFFF&}
+Dialogue: 0,0:01:30.47,0:01:30.77,Cap,,0,0,0,,{\c&H7BEAA6&}video{\c&HFFFFFF&} came from a Reddit thread.
+Dialogue: 0,0:01:30.77,0:01:31.07,Cap,,0,0,0,,video {\c&H7BEAA6&}came{\c&HFFFFFF&} from a Reddit thread.
+Dialogue: 0,0:01:31.07,0:01:31.37,Cap,,0,0,0,,video came {\c&H7BEAA6&}from{\c&HFFFFFF&} a Reddit thread.
+Dialogue: 0,0:01:31.37,0:01:31.67,Cap,,0,0,0,,video came from {\c&H7BEAA6&}a{\c&HFFFFFF&} Reddit thread.
+Dialogue: 0,0:01:31.67,0:01:31.97,Cap,,0,0,0,,video came from a {\c&H7BEAA6&}Reddit{\c&HFFFFFF&} thread.
+Dialogue: 0,0:01:31.97,0:01:32.27,Cap,,0,0,0,,video came from a Reddit {\c&H7BEAA6&}thread.{\c&HFFFFFF&}
+Dialogue: 0,0:01:32.27,0:01:32.57,Cap,,0,0,0,,{\c&H7BEAA6&}Someone{\c&HFFFFFF&} suggested a timed demo,
+Dialogue: 0,0:01:32.57,0:01:32.87,Cap,,0,0,0,,Someone {\c&H7BEAA6&}suggested{\c&HFFFFFF&} a timed demo,
+Dialogue: 0,0:01:32.87,0:01:33.17,Cap,,0,0,0,,Someone suggested {\c&H7BEAA6&}a{\c&HFFFFFF&} timed demo,
+Dialogue: 0,0:01:33.17,0:01:33.47,Cap,,0,0,0,,Someone suggested a {\c&H7BEAA6&}timed{\c&HFFFFFF&} demo,
+Dialogue: 0,0:01:33.47,0:01:33.77,Cap,,0,0,0,,Someone suggested a timed {\c&H7BEAA6&}demo,{\c&HFFFFFF&}
+Dialogue: 0,0:01:33.77,0:01:34.07,Cap,,0,0,0,,{\c&H7BEAA6&}from{\c&HFFFFFF&} creating a server to a
+Dialogue: 0,0:01:34.07,0:01:34.37,Cap,,0,0,0,,from {\c&H7BEAA6&}creating{\c&HFFFFFF&} a server to a
+Dialogue: 0,0:01:34.37,0:01:34.67,Cap,,0,0,0,,from creating {\c&H7BEAA6&}a{\c&HFFFFFF&} server to a
+Dialogue: 0,0:01:34.67,0:01:34.97,Cap,,0,0,0,,from creating a {\c&H7BEAA6&}server{\c&HFFFFFF&} to a
+Dialogue: 0,0:01:34.97,0:01:35.27,Cap,,0,0,0,,from creating a server {\c&H7BEAA6&}to{\c&HFFFFFF&} a
+Dialogue: 0,0:01:35.27,0:01:35.57,Cap,,0,0,0,,from creating a server to {\c&H7BEAA6&}a{\c&HFFFFFF&}
+Dialogue: 0,0:01:35.57,0:01:35.87,Cap,,0,0,0,,{\c&H7BEAA6&}player{\c&HFFFFFF&} joining,
+Dialogue: 0,0:01:35.87,0:01:36.17,Cap,,0,0,0,,player {\c&H7BEAA6&}joining,{\c&HFFFFFF&}
+Dialogue: 0,0:01:36.17,0:01:36.47,Cap,,0,0,0,,{\c&H7BEAA6&}and{\c&HFFFFFF&} then a restart.
+Dialogue: 0,0:01:36.47,0:01:36.77,Cap,,0,0,0,,and {\c&H7BEAA6&}then{\c&HFFFFFF&} a restart.
+Dialogue: 0,0:01:36.77,0:01:37.07,Cap,,0,0,0,,and then {\c&H7BEAA6&}a{\c&HFFFFFF&} restart.
+Dialogue: 0,0:01:37.07,0:01:37.37,Cap,,0,0,0,,and then a {\c&H7BEAA6&}restart.{\c&HFFFFFF&}
+Dialogue: 0,0:01:37.37,0:01:37.67,Cap,,0,0,0,,{\c&H7BEAA6&}They{\c&HFFFFFF&} also asked to see the
+Dialogue: 0,0:01:37.67,0:01:37.97,Cap,,0,0,0,,They {\c&H7BEAA6&}also{\c&HFFFFFF&} asked to see the
+Dialogue: 0,0:01:37.97,0:01:38.27,Cap,,0,0,0,,They also {\c&H7BEAA6&}asked{\c&HFFFFFF&} to see the
+Dialogue: 0,0:01:38.27,0:01:38.57,Cap,,0,0,0,,They also asked {\c&H7BEAA6&}to{\c&HFFFFFF&} see the
+Dialogue: 0,0:01:38.57,0:01:38.87,Cap,,0,0,0,,They also asked to {\c&H7BEAA6&}see{\c&HFFFFFF&} the
+Dialogue: 0,0:01:38.87,0:01:39.17,Cap,,0,0,0,,They also asked to see {\c&H7BEAA6&}the{\c&HFFFFFF&}
+Dialogue: 0,0:01:39.17,0:01:39.47,Cap,,0,0,0,,{\c&H7BEAA6&}tick{\c&HFFFFFF&} rate,
+Dialogue: 0,0:01:39.47,0:01:39.77,Cap,,0,0,0,,tick {\c&H7BEAA6&}rate,{\c&HFFFFFF&}
+Dialogue: 0,0:01:39.77,0:01:40.07,Cap,,0,0,0,,{\c&H7BEAA6&}CPU,{\c&HFFFFFF&}
+Dialogue: 0,0:01:40.07,0:01:40.37,Cap,,0,0,0,,{\c&H7BEAA6&}memory{\c&HFFFFFF&} and disconnects,
+Dialogue: 0,0:01:40.37,0:01:40.67,Cap,,0,0,0,,memory {\c&H7BEAA6&}and{\c&HFFFFFF&} disconnects,
+Dialogue: 0,0:01:40.67,0:01:40.97,Cap,,0,0,0,,memory and {\c&H7BEAA6&}disconnects,{\c&HFFFFFF&}
+Dialogue: 0,0:01:40.97,0:01:41.27,Cap,,0,0,0,,{\c&H7BEAA6&}right{\c&HFFFFFF&} next to the server specs,
+Dialogue: 0,0:01:41.27,0:01:41.57,Cap,,0,0,0,,right {\c&H7BEAA6&}next{\c&HFFFFFF&} to the server specs,
+Dialogue: 0,0:01:41.57,0:01:41.87,Cap,,0,0,0,,right next {\c&H7BEAA6&}to{\c&HFFFFFF&} the server specs,
+Dialogue: 0,0:01:41.87,0:01:42.17,Cap,,0,0,0,,right next to {\c&H7BEAA6&}the{\c&HFFFFFF&} server specs,
+Dialogue: 0,0:01:42.17,0:01:42.47,Cap,,0,0,0,,right next to the {\c&H7BEAA6&}server{\c&HFFFFFF&} specs,
+Dialogue: 0,0:01:42.47,0:01:42.77,Cap,,0,0,0,,right next to the server {\c&H7BEAA6&}specs,{\c&HFFFFFF&}
+Dialogue: 0,0:01:42.77,0:01:43.07,Cap,,0,0,0,,{\c&H7BEAA6&}and{\c&HFFFFFF&} how long each test ran.
+Dialogue: 0,0:01:43.07,0:01:43.37,Cap,,0,0,0,,and {\c&H7BEAA6&}how{\c&HFFFFFF&} long each test ran.
+Dialogue: 0,0:01:43.37,0:01:43.67,Cap,,0,0,0,,and how {\c&H7BEAA6&}long{\c&HFFFFFF&} each test ran.
+Dialogue: 0,0:01:43.67,0:01:43.97,Cap,,0,0,0,,and how long {\c&H7BEAA6&}each{\c&HFFFFFF&} test ran.
+Dialogue: 0,0:01:43.97,0:01:44.27,Cap,,0,0,0,,and how long each {\c&H7BEAA6&}test{\c&HFFFFFF&} ran.
+Dialogue: 0,0:01:44.27,0:01:44.57,Cap,,0,0,0,,and how long each test {\c&H7BEAA6&}ran.{\c&HFFFFFF&}
+Dialogue: 0,0:01:44.57,0:01:44.87,Cap,,0,0,0,,{\c&H7BEAA6&}So{\c&HFFFFFF&} that's all in here.
+Dialogue: 0,0:01:44.87,0:01:45.17,Cap,,0,0,0,,So {\c&H7BEAA6&}that's{\c&HFFFFFF&} all in here.
+Dialogue: 0,0:01:45.17,0:01:45.47,Cap,,0,0,0,,So that's {\c&H7BEAA6&}all{\c&HFFFFFF&} in here.
+Dialogue: 0,0:01:45.47,0:01:45.77,CapTop,,0,0,0,,So that's all {\c&H7BEAA6&}in{\c&HFFFFFF&} here.
+Dialogue: 0,0:01:45.77,0:01:46.37,CapTop,,0,0,0,,So that's all in {\c&H7BEAA6&}here.{\c&HFFFFFF&}
+Dialogue: 0,0:01:45.28,0:01:45.58,CapTop,,0,0,0,,{\c&H7BEAA6&}Let's{\c&HFFFFFF&} start with that timed demo.
+Dialogue: 0,0:01:45.58,0:01:45.88,CapTop,,0,0,0,,Let's {\c&H7BEAA6&}start{\c&HFFFFFF&} with that timed demo.
+Dialogue: 0,0:01:45.88,0:01:46.18,CapTop,,0,0,0,,Let's start {\c&H7BEAA6&}with{\c&HFFFFFF&} that timed demo.
+Dialogue: 0,0:01:46.18,0:01:46.48,CapTop,,0,0,0,,Let's start with {\c&H7BEAA6&}that{\c&HFFFFFF&} timed demo.
+Dialogue: 0,0:01:46.48,0:01:46.78,CapTop,,0,0,0,,Let's start with that {\c&H7BEAA6&}timed{\c&HFFFFFF&} demo.
+Dialogue: 0,0:01:46.78,0:01:47.08,CapTop,,0,0,0,,Let's start with that timed {\c&H7BEAA6&}demo.{\c&HFFFFFF&}
+Dialogue: 0,0:01:47.08,0:01:47.38,CapTop,,0,0,0,,{\c&H7BEAA6&}This{\c&HFFFFFF&} is a throwaway copy of
+Dialogue: 0,0:01:47.38,0:01:47.68,CapTop,,0,0,0,,This {\c&H7BEAA6&}is{\c&HFFFFFF&} a throwaway copy of
+Dialogue: 0,0:01:47.68,0:01:47.98,CapTop,,0,0,0,,This is {\c&H7BEAA6&}a{\c&HFFFFFF&} throwaway copy of
+Dialogue: 0,0:01:47.98,0:01:48.28,CapTop,,0,0,0,,This is a {\c&H7BEAA6&}throwaway{\c&HFFFFFF&} copy of
+Dialogue: 0,0:01:48.28,0:01:48.58,CapTop,,0,0,0,,This is a throwaway {\c&H7BEAA6&}copy{\c&HFFFFFF&} of
+Dialogue: 0,0:01:48.58,0:01:48.88,CapTop,,0,0,0,,This is a throwaway copy {\c&H7BEAA6&}of{\c&HFFFFFF&}
+Dialogue: 0,0:01:48.88,0:01:49.18,CapTop,,0,0,0,,{\c&H7BEAA6&}Tree{\c&HFFFFFF&} Host on my PC.
+Dialogue: 0,0:01:49.18,0:01:49.48,CapTop,,0,0,0,,Tree {\c&H7BEAA6&}Host{\c&HFFFFFF&} on my PC.
+Dialogue: 0,0:01:49.48,0:01:49.78,CapTop,,0,0,0,,Tree Host {\c&H7BEAA6&}on{\c&HFFFFFF&} my PC.
+Dialogue: 0,0:01:49.78,0:01:50.08,CapTop,,0,0,0,,Tree Host on {\c&H7BEAA6&}my{\c&HFFFFFF&} PC.
+Dialogue: 0,0:01:50.08,0:01:50.38,CapTop,,0,0,0,,Tree Host on my {\c&H7BEAA6&}PC.{\c&HFFFFFF&}
+Dialogue: 0,0:01:50.38,0:01:50.68,CapTop,,0,0,0,,{\c&H7BEAA6&}I'm{\c&HFFFFFF&} making a Paper server,
+Dialogue: 0,0:01:50.68,0:01:50.98,CapTop,,0,0,0,,I'm {\c&H7BEAA6&}making{\c&HFFFFFF&} a Paper server,
+Dialogue: 0,0:01:50.98,0:01:51.28,CapTop,,0,0,0,,I'm making {\c&H7BEAA6&}a{\c&HFFFFFF&} Paper server,
+Dialogue: 0,0:01:51.28,0:01:51.58,CapTop,,0,0,0,,I'm making a {\c&H7BEAA6&}Paper{\c&HFFFFFF&} server,
+Dialogue: 0,0:01:51.58,0:01:51.88,CapTop,,0,0,0,,I'm making a Paper {\c&H7BEAA6&}server,{\c&HFFFFFF&}
+Dialogue: 0,0:01:51.88,0:01:52.18,CapTop,,0,0,0,,{\c&H7BEAA6&}version{\c&HFFFFFF&} one point twenty one point
+Dialogue: 0,0:01:52.18,0:01:52.48,CapTop,,0,0,0,,version {\c&H7BEAA6&}one{\c&HFFFFFF&} point twenty one point
+Dialogue: 0,0:01:52.48,0:01:52.78,CapTop,,0,0,0,,version one {\c&H7BEAA6&}point{\c&HFFFFFF&} twenty one point
+Dialogue: 0,0:01:52.78,0:01:53.08,CapTop,,0,0,0,,version one point {\c&H7BEAA6&}twenty{\c&HFFFFFF&} one point
+Dialogue: 0,0:01:53.08,0:01:53.38,CapTop,,0,0,0,,version one point twenty {\c&H7BEAA6&}one{\c&HFFFFFF&} point
+Dialogue: 0,0:01:53.38,0:01:53.68,CapTop,,0,0,0,,version one point twenty one {\c&H7BEAA6&}point{\c&HFFFFFF&}
+Dialogue: 0,0:01:53.68,0:01:53.98,CapTop,,0,0,0,,{\c&H7BEAA6&}four,{\c&HFFFFFF&}
+Dialogue: 0,0:01:53.98,0:01:54.28,CapTop,,0,0,0,,{\c&H7BEAA6&}with{\c&HFFFFFF&} two gigabytes of memory,
+Dialogue: 0,0:01:54.28,0:01:54.58,CapTop,,0,0,0,,with {\c&H7BEAA6&}two{\c&HFFFFFF&} gigabytes of memory,
+Dialogue: 0,0:01:54.58,0:01:54.88,CapTop,,0,0,0,,with two {\c&H7BEAA6&}gigabytes{\c&HFFFFFF&} of memory,
+Dialogue: 0,0:01:54.88,0:01:55.18,CapTop,,0,0,0,,with two gigabytes {\c&H7BEAA6&}of{\c&HFFFFFF&} memory,
+Dialogue: 0,0:01:55.18,0:01:55.48,CapTop,,0,0,0,,with two gigabytes of {\c&H7BEAA6&}memory,{\c&HFFFFFF&}
+Dialogue: 0,0:01:55.48,0:01:55.78,CapTop,,0,0,0,,{\c&H7BEAA6&}the{\c&HFFFFFF&} same as the Sapling plan.
+Dialogue: 0,0:01:55.78,0:01:56.08,CapTop,,0,0,0,,the {\c&H7BEAA6&}same{\c&HFFFFFF&} as the Sapling plan.
+Dialogue: 0,0:01:56.08,0:01:56.38,CapTop,,0,0,0,,the same {\c&H7BEAA6&}as{\c&HFFFFFF&} the Sapling plan.
+Dialogue: 0,0:01:56.38,0:01:56.68,CapTop,,0,0,0,,the same as {\c&H7BEAA6&}the{\c&HFFFFFF&} Sapling plan.
+Dialogue: 0,0:01:56.68,0:01:56.98,CapTop,,0,0,0,,the same as the {\c&H7BEAA6&}Sapling{\c&HFFFFFF&} plan.
+Dialogue: 0,0:01:56.98,0:01:57.28,CapTop,,0,0,0,,the same as the Sapling {\c&H7BEAA6&}plan.{\c&HFFFFFF&}
+Dialogue: 0,0:01:57.28,0:01:57.58,CapTop,,0,0,0,,{\c&H7BEAA6&}I'm{\c&HFFFFFF&} turning online mode off,
+Dialogue: 0,0:01:57.58,0:01:57.88,CapTop,,0,0,0,,I'm {\c&H7BEAA6&}turning{\c&HFFFFFF&} online mode off,
+Dialogue: 0,0:01:57.88,0:01:58.18,CapTop,,0,0,0,,I'm turning {\c&H7BEAA6&}online{\c&HFFFFFF&} mode off,
+Dialogue: 0,0:01:58.18,0:01:58.48,CapTop,,0,0,0,,I'm turning online {\c&H7BEAA6&}mode{\c&HFFFFFF&} off,
+Dialogue: 0,0:01:58.48,0:01:58.78,CapTop,,0,0,0,,I'm turning online mode {\c&H7BEAA6&}off,{\c&HFFFFFF&}
+Dialogue: 0,0:01:58.78,0:01:59.08,CapTop,,0,0,0,,{\c&H7BEAA6&}so{\c&HFFFFFF&} my simulated player can join,
+Dialogue: 0,0:01:59.08,0:01:59.38,CapTop,,0,0,0,,so {\c&H7BEAA6&}my{\c&HFFFFFF&} simulated player can join,
+Dialogue: 0,0:01:59.38,0:01:59.68,CapTop,,0,0,0,,so my {\c&H7BEAA6&}simulated{\c&HFFFFFF&} player can join,
+Dialogue: 0,0:01:59.68,0:01:59.98,CapTop,,0,0,0,,so my simulated {\c&H7BEAA6&}player{\c&HFFFFFF&} can join,
+Dialogue: 0,0:01:59.98,0:02:00.28,CapTop,,0,0,0,,so my simulated player {\c&H7BEAA6&}can{\c&HFFFFFF&} join,
+Dialogue: 0,0:02:00.28,0:02:00.58,CapTop,,0,0,0,,so my simulated player can {\c&H7BEAA6&}join,{\c&HFFFFFF&}
+Dialogue: 0,0:02:00.58,0:02:00.88,CapTop,,0,0,0,,{\c&H7BEAA6&}because{\c&HFFFFFF&} bots don't have Minecraft accounts.
+Dialogue: 0,0:02:00.88,0:02:01.18,CapTop,,0,0,0,,because {\c&H7BEAA6&}bots{\c&HFFFFFF&} don't have Minecraft accounts.
+Dialogue: 0,0:02:01.18,0:02:01.48,CapTop,,0,0,0,,because bots {\c&H7BEAA6&}don't{\c&HFFFFFF&} have Minecraft accounts.
+Dialogue: 0,0:02:01.48,0:02:01.78,CapTop,,0,0,0,,because bots don't {\c&H7BEAA6&}have{\c&HFFFFFF&} Minecraft accounts.
+Dialogue: 0,0:02:01.78,0:02:02.08,CapTop,,0,0,0,,because bots don't have {\c&H7BEAA6&}Minecraft{\c&HFFFFFF&} accounts.
+Dialogue: 0,0:02:02.08,0:02:02.38,CapTop,,0,0,0,,because bots don't have Minecraft {\c&H7BEAA6&}accounts.{\c&HFFFFFF&}
+Dialogue: 0,0:02:02.38,0:02:02.68,CapTop,,0,0,0,,{\c&H7BEAA6&}The{\c&HFFFFFF&} clock starts the moment I
+Dialogue: 0,0:02:02.68,0:02:02.98,CapTop,,0,0,0,,The {\c&H7BEAA6&}clock{\c&HFFFFFF&} starts the moment I
+Dialogue: 0,0:02:02.98,0:02:03.28,CapTop,,0,0,0,,The clock {\c&H7BEAA6&}starts{\c&HFFFFFF&} the moment I
+Dialogue: 0,0:02:03.28,0:02:03.58,CapTop,,0,0,0,,The clock starts {\c&H7BEAA6&}the{\c&HFFFFFF&} moment I
+Dialogue: 0,0:02:03.58,0:02:03.88,CapTop,,0,0,0,,The clock starts the {\c&H7BEAA6&}moment{\c&HFFFFFF&} I
+Dialogue: 0,0:02:03.88,0:02:04.18,CapTop,,0,0,0,,The clock starts the moment {\c&H7BEAA6&}I{\c&HFFFFFF&}
+Dialogue: 0,0:02:04.18,0:02:04.48,CapTop,,0,0,0,,{\c&H7BEAA6&}click{\c&HFFFFFF&} create.
+Dialogue: 0,0:02:04.48,0:02:05.08,CapTop,,0,0,0,,click {\c&H7BEAA6&}create.{\c&HFFFFFF&}
+Dialogue: 0,0:02:03.59,0:02:03.89,CapTop,,0,0,0,,{\c&H7BEAA6&}First,{\c&HFFFFFF&}
+Dialogue: 0,0:02:03.89,0:02:04.19,CapTop,,0,0,0,,{\c&H7BEAA6&}Tree{\c&HFFFFFF&} Host downloads Paper,
+Dialogue: 0,0:02:04.19,0:02:04.49,CapTop,,0,0,0,,Tree {\c&H7BEAA6&}Host{\c&HFFFFFF&} downloads Paper,
+Dialogue: 0,0:02:04.49,0:02:04.79,CapTop,,0,0,0,,Tree Host {\c&H7BEAA6&}downloads{\c&HFFFFFF&} Paper,
+Dialogue: 0,0:02:04.79,0:02:05.09,CapTop,,0,0,0,,Tree Host downloads {\c&H7BEAA6&}Paper,{\c&HFFFFFF&}
+Dialogue: 0,0:02:05.09,0:02:05.39,CapTop,,0,0,0,,{\c&H7BEAA6&}and{\c&HFFFFFF&} gets the right version of
+Dialogue: 0,0:02:05.39,0:02:05.69,CapTop,,0,0,0,,and {\c&H7BEAA6&}gets{\c&HFFFFFF&} the right version of
+Dialogue: 0,0:02:05.69,0:02:05.99,CapTop,,0,0,0,,and gets {\c&H7BEAA6&}the{\c&HFFFFFF&} right version of
+Dialogue: 0,0:02:05.99,0:02:06.29,CapTop,,0,0,0,,and gets the {\c&H7BEAA6&}right{\c&HFFFFFF&} version of
+Dialogue: 0,0:02:06.29,0:02:06.59,CapTop,,0,0,0,,and gets the right {\c&H7BEAA6&}version{\c&HFFFFFF&} of
+Dialogue: 0,0:02:06.59,0:02:06.89,CapTop,,0,0,0,,and gets the right version {\c&H7BEAA6&}of{\c&HFFFFFF&}
+Dialogue: 0,0:02:06.89,0:02:07.19,CapTop,,0,0,0,,{\c&H7BEAA6&}Java{\c&HFFFFFF&} ready.
+Dialogue: 0,0:02:07.19,0:02:07.49,CapTop,,0,0,0,,Java {\c&H7BEAA6&}ready.{\c&HFFFFFF&}
+Dialogue: 0,0:02:07.49,0:02:07.79,CapTop,,0,0,0,,{\c&H7BEAA6&}That{\c&HFFFFFF&} took just under a minute.
+Dialogue: 0,0:02:07.79,0:02:08.09,CapTop,,0,0,0,,That {\c&H7BEAA6&}took{\c&HFFFFFF&} just under a minute.
+Dialogue: 0,0:02:08.09,0:02:08.39,CapTop,,0,0,0,,That took {\c&H7BEAA6&}just{\c&HFFFFFF&} under a minute.
+Dialogue: 0,0:02:08.39,0:02:08.69,CapTop,,0,0,0,,That took just {\c&H7BEAA6&}under{\c&HFFFFFF&} a minute.
+Dialogue: 0,0:02:08.69,0:02:08.99,CapTop,,0,0,0,,That took just under {\c&H7BEAA6&}a{\c&HFFFFFF&} minute.
+Dialogue: 0,0:02:08.99,0:02:09.59,CapTop,,0,0,0,,That took just under a {\c&H7BEAA6&}minute.{\c&HFFFFFF&}
+Dialogue: 0,0:02:09.12,0:02:09.42,CapTop,,0,0,0,,{\c&H7BEAA6&}Then{\c&HFFFFFF&} the very first start.
+Dialogue: 0,0:02:09.42,0:02:09.72,CapTop,,0,0,0,,Then {\c&H7BEAA6&}the{\c&HFFFFFF&} very first start.
+Dialogue: 0,0:02:09.72,0:02:10.02,CapTop,,0,0,0,,Then the {\c&H7BEAA6&}very{\c&HFFFFFF&} first start.
+Dialogue: 0,0:02:10.02,0:02:10.32,CapTop,,0,0,0,,Then the very {\c&H7BEAA6&}first{\c&HFFFFFF&} start.
+Dialogue: 0,0:02:10.32,0:02:10.62,CapTop,,0,0,0,,Then the very first {\c&H7BEAA6&}start.{\c&HFFFFFF&}
+Dialogue: 0,0:02:10.62,0:02:10.92,CapTop,,0,0,0,,{\c&H7BEAA6&}Minecraft{\c&HFFFFFF&} has to generate a brand
+Dialogue: 0,0:02:10.92,0:02:11.22,CapTop,,0,0,0,,Minecraft {\c&H7BEAA6&}has{\c&HFFFFFF&} to generate a brand
+Dialogue: 0,0:02:11.22,0:02:11.52,CapTop,,0,0,0,,Minecraft has {\c&H7BEAA6&}to{\c&HFFFFFF&} generate a brand
+Dialogue: 0,0:02:11.52,0:02:11.82,CapTop,,0,0,0,,Minecraft has to {\c&H7BEAA6&}generate{\c&HFFFFFF&} a brand
+Dialogue: 0,0:02:11.82,0:02:12.12,CapTop,,0,0,0,,Minecraft has to generate {\c&H7BEAA6&}a{\c&HFFFFFF&} brand
+Dialogue: 0,0:02:12.12,0:02:12.42,CapTop,,0,0,0,,Minecraft has to generate a {\c&H7BEAA6&}brand{\c&HFFFFFF&}
+Dialogue: 0,0:02:12.42,0:02:12.72,CapTop,,0,0,0,,{\c&H7BEAA6&}new{\c&HFFFFFF&} world,
+Dialogue: 0,0:02:12.72,0:02:13.02,CapTop,,0,0,0,,new {\c&H7BEAA6&}world,{\c&HFFFFFF&}
+Dialogue: 0,0:02:13.02,0:02:13.32,CapTop,,0,0,0,,{\c&H7BEAA6&}and{\c&HFFFFFF&} on this ten year old
+Dialogue: 0,0:02:13.32,0:02:13.62,CapTop,,0,0,0,,and {\c&H7BEAA6&}on{\c&HFFFFFF&} this ten year old
+Dialogue: 0,0:02:13.62,0:02:13.92,CapTop,,0,0,0,,and on {\c&H7BEAA6&}this{\c&HFFFFFF&} ten year old
+Dialogue: 0,0:02:13.92,0:02:14.22,CapTop,,0,0,0,,and on this {\c&H7BEAA6&}ten{\c&HFFFFFF&} year old
+Dialogue: 0,0:02:14.22,0:02:14.52,CapTop,,0,0,0,,and on this ten {\c&H7BEAA6&}year{\c&HFFFFFF&} old
+Dialogue: 0,0:02:14.52,0:02:14.82,CapTop,,0,0,0,,and on this ten year {\c&H7BEAA6&}old{\c&HFFFFFF&}
+Dialogue: 0,0:02:14.82,0:02:15.12,CapTop,,0,0,0,,{\c&H7BEAA6&}PC,{\c&HFFFFFF&}
+Dialogue: 0,0:02:15.12,0:02:15.42,CapTop,,0,0,0,,{\c&H7BEAA6&}that{\c&HFFFFFF&} took about two minutes.
+Dialogue: 0,0:02:15.42,0:02:15.72,CapTop,,0,0,0,,that {\c&H7BEAA6&}took{\c&HFFFFFF&} about two minutes.
+Dialogue: 0,0:02:15.72,0:02:16.02,CapTop,,0,0,0,,that took {\c&H7BEAA6&}about{\c&HFFFFFF&} two minutes.
+Dialogue: 0,0:02:16.02,0:02:16.32,CapTop,,0,0,0,,that took about {\c&H7BEAA6&}two{\c&HFFFFFF&} minutes.
+Dialogue: 0,0:02:16.32,0:02:16.62,CapTop,,0,0,0,,that took about two {\c&H7BEAA6&}minutes.{\c&HFFFFFF&}
+Dialogue: 0,0:02:16.62,0:02:16.92,CapTop,,0,0,0,,{\c&H7BEAA6&}You{\c&HFFFFFF&} can watch it count up
+Dialogue: 0,0:02:16.92,0:02:17.22,CapTop,,0,0,0,,You {\c&H7BEAA6&}can{\c&HFFFFFF&} watch it count up
+Dialogue: 0,0:02:17.22,0:02:17.52,CapTop,,0,0,0,,You can {\c&H7BEAA6&}watch{\c&HFFFFFF&} it count up
+Dialogue: 0,0:02:17.52,0:02:17.82,CapTop,,0,0,0,,You can watch {\c&H7BEAA6&}it{\c&HFFFFFF&} count up
+Dialogue: 0,0:02:17.82,0:02:18.12,CapTop,,0,0,0,,You can watch it {\c&H7BEAA6&}count{\c&HFFFFFF&} up
+Dialogue: 0,0:02:18.12,0:02:18.42,CapTop,,0,0,0,,You can watch it count {\c&H7BEAA6&}up{\c&HFFFFFF&}
+Dialogue: 0,0:02:18.42,0:02:18.72,CapTop,,0,0,0,,{\c&H7BEAA6&}in{\c&HFFFFFF&} the console.
+Dialogue: 0,0:02:18.72,0:02:19.02,CapTop,,0,0,0,,in {\c&H7BEAA6&}the{\c&HFFFFFF&} console.
+Dialogue: 0,0:02:19.02,0:02:19.62,CapTop,,0,0,0,,in the {\c&H7BEAA6&}console.{\c&HFFFFFF&}
+Dialogue: 0,0:02:18.81,0:02:19.11,CapTop,,0,0,0,,{\c&H7BEAA6&}Three{\c&HFFFFFF&} minutes and six seconds after
+Dialogue: 0,0:02:19.11,0:02:19.41,CapTop,,0,0,0,,Three {\c&H7BEAA6&}minutes{\c&HFFFFFF&} and six seconds after
+Dialogue: 0,0:02:19.41,0:02:19.71,CapTop,,0,0,0,,Three minutes {\c&H7BEAA6&}and{\c&HFFFFFF&} six seconds after
+Dialogue: 0,0:02:19.71,0:02:20.01,CapTop,,0,0,0,,Three minutes and {\c&H7BEAA6&}six{\c&HFFFFFF&} seconds after
+Dialogue: 0,0:02:20.01,0:02:20.31,CapTop,,0,0,0,,Three minutes and six {\c&H7BEAA6&}seconds{\c&HFFFFFF&} after
+Dialogue: 0,0:02:20.31,0:02:20.61,CapTop,,0,0,0,,Three minutes and six seconds {\c&H7BEAA6&}after{\c&HFFFFFF&}
+Dialogue: 0,0:02:20.61,0:02:20.91,CapTop,,0,0,0,,{\c&H7BEAA6&}clicking{\c&HFFFFFF&} create,
+Dialogue: 0,0:02:20.91,0:02:21.21,CapTop,,0,0,0,,clicking {\c&H7BEAA6&}create,{\c&HFFFFFF&}
+Dialogue: 0,0:02:21.21,0:02:21.51,CapTop,,0,0,0,,{\c&H7BEAA6&}the{\c&HFFFFFF&} server is up,
+Dialogue: 0,0:02:21.51,0:02:21.81,CapTop,,0,0,0,,the {\c&H7BEAA6&}server{\c&HFFFFFF&} is up,
+Dialogue: 0,0:02:21.81,0:02:22.11,CapTop,,0,0,0,,the server {\c&H7BEAA6&}is{\c&HFFFFFF&} up,
+Dialogue: 0,0:02:22.11,0:02:22.41,CapTop,,0,0,0,,the server is {\c&H7BEAA6&}up,{\c&HFFFFFF&}
+Dialogue: 0,0:02:22.41,0:02:22.71,CapTop,,0,0,0,,{\c&H7BEAA6&}and{\c&HFFFFFF&} my simulated player is in.
+Dialogue: 0,0:02:22.71,0:02:23.01,CapTop,,0,0,0,,and {\c&H7BEAA6&}my{\c&HFFFFFF&} simulated player is in.
+Dialogue: 0,0:02:23.01,0:02:23.31,CapTop,,0,0,0,,and my {\c&H7BEAA6&}simulated{\c&HFFFFFF&} player is in.
+Dialogue: 0,0:02:23.31,0:02:23.61,CapTop,,0,0,0,,and my simulated {\c&H7BEAA6&}player{\c&HFFFFFF&} is in.
+Dialogue: 0,0:02:23.61,0:02:23.91,CapTop,,0,0,0,,and my simulated player {\c&H7BEAA6&}is{\c&HFFFFFF&} in.
+Dialogue: 0,0:02:23.91,0:02:24.21,CapTop,,0,0,0,,and my simulated player is {\c&H7BEAA6&}in.{\c&HFFFFFF&}
+Dialogue: 0,0:02:24.21,0:02:24.51,CapTop,,0,0,0,,{\c&H7BEAA6&}You{\c&HFFFFFF&} can see it join,
+Dialogue: 0,0:02:24.51,0:02:24.81,CapTop,,0,0,0,,You {\c&H7BEAA6&}can{\c&HFFFFFF&} see it join,
+Dialogue: 0,0:02:24.81,0:02:25.11,CapTop,,0,0,0,,You can {\c&H7BEAA6&}see{\c&HFFFFFF&} it join,
+Dialogue: 0,0:02:25.11,0:02:25.41,CapTop,,0,0,0,,You can see {\c&H7BEAA6&}it{\c&HFFFFFF&} join,
+Dialogue: 0,0:02:25.41,0:02:25.71,CapTop,,0,0,0,,You can see it {\c&H7BEAA6&}join,{\c&HFFFFFF&}
+Dialogue: 0,0:02:25.71,0:02:26.01,CapTop,,0,0,0,,{\c&H7BEAA6&}right{\c&HFFFFFF&} there in the console.
+Dialogue: 0,0:02:26.01,0:02:26.31,CapTop,,0,0,0,,right {\c&H7BEAA6&}there{\c&HFFFFFF&} in the console.
+Dialogue: 0,0:02:26.31,0:02:26.61,CapTop,,0,0,0,,right there {\c&H7BEAA6&}in{\c&HFFFFFF&} the console.
+Dialogue: 0,0:02:26.61,0:02:26.91,CapTop,,0,0,0,,right there in {\c&H7BEAA6&}the{\c&HFFFFFF&} console.
+Dialogue: 0,0:02:26.91,0:02:27.51,CapTop,,0,0,0,,right there in the {\c&H7BEAA6&}console.{\c&HFFFFFF&}
+Dialogue: 0,0:02:26.84,0:02:27.14,CapTop,,0,0,0,,{\c&H7BEAA6&}Now,{\c&HFFFFFF&}
+Dialogue: 0,0:02:27.14,0:02:27.44,CapTop,,0,0,0,,{\c&H7BEAA6&}a{\c&HFFFFFF&} restart.
+Dialogue: 0,0:02:27.44,0:02:27.74,CapTop,,0,0,0,,a {\c&H7BEAA6&}restart.{\c&HFFFFFF&}
+Dialogue: 0,0:02:27.74,0:02:28.04,CapTop,,0,0,0,,{\c&H7BEAA6&}Tree{\c&HFFFFFF&} Host stops the server safely,
+Dialogue: 0,0:02:28.04,0:02:28.34,CapTop,,0,0,0,,Tree {\c&H7BEAA6&}Host{\c&HFFFFFF&} stops the server safely,
+Dialogue: 0,0:02:28.34,0:02:28.64,CapTop,,0,0,0,,Tree Host {\c&H7BEAA6&}stops{\c&HFFFFFF&} the server safely,
+Dialogue: 0,0:02:28.64,0:02:28.94,CapTop,,0,0,0,,Tree Host stops {\c&H7BEAA6&}the{\c&HFFFFFF&} server safely,
+Dialogue: 0,0:02:28.94,0:02:29.24,CapTop,,0,0,0,,Tree Host stops the {\c&H7BEAA6&}server{\c&HFFFFFF&} safely,
+Dialogue: 0,0:02:29.24,0:02:29.54,CapTop,,0,0,0,,Tree Host stops the server {\c&H7BEAA6&}safely,{\c&HFFFFFF&}
+Dialogue: 0,0:02:29.54,0:02:29.84,CapTop,,0,0,0,,{\c&H7BEAA6&}saving{\c&HFFFFFF&} the world first,
+Dialogue: 0,0:02:29.84,0:02:30.14,CapTop,,0,0,0,,saving {\c&H7BEAA6&}the{\c&HFFFFFF&} world first,
+Dialogue: 0,0:02:30.14,0:02:30.44,CapTop,,0,0,0,,saving the {\c&H7BEAA6&}world{\c&HFFFFFF&} first,
+Dialogue: 0,0:02:30.44,0:02:30.74,CapTop,,0,0,0,,saving the world {\c&H7BEAA6&}first,{\c&HFFFFFF&}
+Dialogue: 0,0:02:30.74,0:02:31.04,CapTop,,0,0,0,,{\c&H7BEAA6&}and{\c&HFFFFFF&} starts it again.
+Dialogue: 0,0:02:31.04,0:02:31.34,CapTop,,0,0,0,,and {\c&H7BEAA6&}starts{\c&HFFFFFF&} it again.
+Dialogue: 0,0:02:31.34,0:02:31.64,CapTop,,0,0,0,,and starts {\c&H7BEAA6&}it{\c&HFFFFFF&} again.
+Dialogue: 0,0:02:31.64,0:02:31.94,CapTop,,0,0,0,,and starts it {\c&H7BEAA6&}again.{\c&HFFFFFF&}
+Dialogue: 0,0:02:31.94,0:02:32.24,CapTop,,0,0,0,,{\c&H7BEAA6&}Stopping{\c&HFFFFFF&} took about seventeen seconds,
+Dialogue: 0,0:02:32.24,0:02:32.54,CapTop,,0,0,0,,Stopping {\c&H7BEAA6&}took{\c&HFFFFFF&} about seventeen seconds,
+Dialogue: 0,0:02:32.54,0:02:32.84,CapTop,,0,0,0,,Stopping took {\c&H7BEAA6&}about{\c&HFFFFFF&} seventeen seconds,
+Dialogue: 0,0:02:32.84,0:02:33.14,CapTop,,0,0,0,,Stopping took about {\c&H7BEAA6&}seventeen{\c&HFFFFFF&} seconds,
+Dialogue: 0,0:02:33.14,0:02:33.44,CapTop,,0,0,0,,Stopping took about seventeen {\c&H7BEAA6&}seconds,{\c&HFFFFFF&}
+Dialogue: 0,0:02:33.44,0:02:33.74,CapTop,,0,0,0,,{\c&H7BEAA6&}starting{\c&HFFFFFF&} took about a minute,
+Dialogue: 0,0:02:33.74,0:02:34.04,CapTop,,0,0,0,,starting {\c&H7BEAA6&}took{\c&HFFFFFF&} about a minute,
+Dialogue: 0,0:02:34.04,0:02:34.34,CapTop,,0,0,0,,starting took {\c&H7BEAA6&}about{\c&HFFFFFF&} a minute,
+Dialogue: 0,0:02:34.34,0:02:34.64,CapTop,,0,0,0,,starting took about {\c&H7BEAA6&}a{\c&HFFFFFF&} minute,
+Dialogue: 0,0:02:34.64,0:02:34.94,CapTop,,0,0,0,,starting took about a {\c&H7BEAA6&}minute,{\c&HFFFFFF&}
+Dialogue: 0,0:02:34.94,0:02:35.24,CapTop,,0,0,0,,{\c&H7BEAA6&}and{\c&HFFFFFF&} the player was back in
+Dialogue: 0,0:02:35.24,0:02:35.54,CapTop,,0,0,0,,and {\c&H7BEAA6&}the{\c&HFFFFFF&} player was back in
+Dialogue: 0,0:02:35.54,0:02:35.84,CapTop,,0,0,0,,and the {\c&H7BEAA6&}player{\c&HFFFFFF&} was back in
+Dialogue: 0,0:02:35.84,0:02:36.14,CapTop,,0,0,0,,and the player {\c&H7BEAA6&}was{\c&HFFFFFF&} back in
+Dialogue: 0,0:02:36.14,0:02:36.44,CapTop,,0,0,0,,and the player was {\c&H7BEAA6&}back{\c&HFFFFFF&} in
+Dialogue: 0,0:02:36.44,0:02:36.74,CapTop,,0,0,0,,and the player was back {\c&H7BEAA6&}in{\c&HFFFFFF&}
+Dialogue: 0,0:02:36.74,0:02:37.04,CapTop,,0,0,0,,{\c&H7BEAA6&}after{\c&HFFFFFF&} one minute and twenty seconds.
+Dialogue: 0,0:02:37.04,0:02:37.34,CapTop,,0,0,0,,after {\c&H7BEAA6&}one{\c&HFFFFFF&} minute and twenty seconds.
+Dialogue: 0,0:02:37.34,0:02:37.64,CapTop,,0,0,0,,after one {\c&H7BEAA6&}minute{\c&HFFFFFF&} and twenty seconds.
+Dialogue: 0,0:02:37.64,0:02:37.94,CapTop,,0,0,0,,after one minute {\c&H7BEAA6&}and{\c&HFFFFFF&} twenty seconds.
+Dialogue: 0,0:02:37.94,0:02:38.24,CapTop,,0,0,0,,after one minute and {\c&H7BEAA6&}twenty{\c&HFFFFFF&} seconds.
+Dialogue: 0,0:02:38.24,0:02:38.84,CapTop,,0,0,0,,after one minute and twenty {\c&H7BEAA6&}seconds.{\c&HFFFFFF&}
+Dialogue: 0,0:02:37.92,0:02:38.22,CapTop,,0,0,0,,{\c&H7BEAA6&}Both{\c&HFFFFFF&} of those should be a
+Dialogue: 0,0:02:38.22,0:02:38.52,CapTop,,0,0,0,,Both {\c&H7BEAA6&}of{\c&HFFFFFF&} those should be a
+Dialogue: 0,0:02:38.52,0:02:38.82,CapTop,,0,0,0,,Both of {\c&H7BEAA6&}those{\c&HFFFFFF&} should be a
+Dialogue: 0,0:02:38.82,0:02:39.12,CapTop,,0,0,0,,Both of those {\c&H7BEAA6&}should{\c&HFFFFFF&} be a
+Dialogue: 0,0:02:39.12,0:02:39.42,CapTop,,0,0,0,,Both of those should {\c&H7BEAA6&}be{\c&HFFFFFF&} a
+Dialogue: 0,0:02:39.42,0:02:39.72,CapTop,,0,0,0,,Both of those should be {\c&H7BEAA6&}a{\c&HFFFFFF&}
+Dialogue: 0,0:02:39.72,0:02:40.02,CapTop,,0,0,0,,{\c&H7BEAA6&}lot{\c&HFFFFFF&} faster on a modern server.
+Dialogue: 0,0:02:40.02,0:02:40.32,CapTop,,0,0,0,,lot {\c&H7BEAA6&}faster{\c&HFFFFFF&} on a modern server.
+Dialogue: 0,0:02:40.32,0:02:40.62,CapTop,,0,0,0,,lot faster {\c&H7BEAA6&}on{\c&HFFFFFF&} a modern server.
+Dialogue: 0,0:02:40.62,0:02:40.92,CapTop,,0,0,0,,lot faster on {\c&H7BEAA6&}a{\c&HFFFFFF&} modern server.
+Dialogue: 0,0:02:40.92,0:02:41.22,CapTop,,0,0,0,,lot faster on a {\c&H7BEAA6&}modern{\c&HFFFFFF&} server.
+Dialogue: 0,0:02:41.22,0:02:41.52,CapTop,,0,0,0,,lot faster on a modern {\c&H7BEAA6&}server.{\c&HFFFFFF&}
+Dialogue: 0,0:02:41.52,0:02:41.82,CapTop,,0,0,0,,{\c&H7BEAA6&}But{\c&HFFFFFF&} these are the real numbers
+Dialogue: 0,0:02:41.82,0:02:42.12,CapTop,,0,0,0,,But {\c&H7BEAA6&}these{\c&HFFFFFF&} are the real numbers
+Dialogue: 0,0:02:42.12,0:02:42.42,CapTop,,0,0,0,,But these {\c&H7BEAA6&}are{\c&HFFFFFF&} the real numbers
+Dialogue: 0,0:02:42.42,0:02:42.72,CapTop,,0,0,0,,But these are {\c&H7BEAA6&}the{\c&HFFFFFF&} real numbers
+Dialogue: 0,0:02:42.72,0:02:43.02,CapTop,,0,0,0,,But these are the {\c&H7BEAA6&}real{\c&HFFFFFF&} numbers
+Dialogue: 0,0:02:43.02,0:02:43.32,CapTop,,0,0,0,,But these are the real {\c&H7BEAA6&}numbers{\c&HFFFFFF&}
+Dialogue: 0,0:02:43.32,0:02:43.62,CapTop,,0,0,0,,{\c&H7BEAA6&}from{\c&HFFFFFF&} this machine,
+Dialogue: 0,0:02:43.62,0:02:43.92,CapTop,,0,0,0,,from {\c&H7BEAA6&}this{\c&HFFFFFF&} machine,
+Dialogue: 0,0:02:43.92,0:02:44.22,CapTop,,0,0,0,,from this {\c&H7BEAA6&}machine,{\c&HFFFFFF&}
+Dialogue: 0,0:02:44.22,0:02:44.52,CapTop,,0,0,0,,{\c&H7BEAA6&}and{\c&HFFFFFF&} now there's a baseline to
+Dialogue: 0,0:02:44.52,0:02:44.82,CapTop,,0,0,0,,and {\c&H7BEAA6&}now{\c&HFFFFFF&} there's a baseline to
+Dialogue: 0,0:02:44.82,0:02:45.12,CapTop,,0,0,0,,and now {\c&H7BEAA6&}there's{\c&HFFFFFF&} a baseline to
+Dialogue: 0,0:02:45.12,0:02:45.42,CapTop,,0,0,0,,and now there's {\c&H7BEAA6&}a{\c&HFFFFFF&} baseline to
+Dialogue: 0,0:02:45.42,0:02:45.72,CapTop,,0,0,0,,and now there's a {\c&H7BEAA6&}baseline{\c&HFFFFFF&} to
+Dialogue: 0,0:02:45.72,0:02:46.02,CapTop,,0,0,0,,and now there's a baseline {\c&H7BEAA6&}to{\c&HFFFFFF&}
+Dialogue: 0,0:02:46.02,0:02:46.32,CapTop,,0,0,0,,{\c&H7BEAA6&}beat.{\c&HFFFFFF&}
+Dialogue: 0,0:02:46.32,0:02:46.62,CapTop,,0,0,0,,{\c&H7BEAA6&}The{\c&HFFFFFF&} whole time,
+Dialogue: 0,0:02:46.62,0:02:46.92,CapTop,,0,0,0,,The {\c&H7BEAA6&}whole{\c&HFFFFFF&} time,
+Dialogue: 0,0:02:46.92,0:02:47.22,CapTop,,0,0,0,,The whole {\c&H7BEAA6&}time,{\c&HFFFFFF&}
+Dialogue: 0,0:02:47.22,0:02:47.52,CapTop,,0,0,0,,{\c&H7BEAA6&}the{\c&HFFFFFF&} server ran in its own
+Dialogue: 0,0:02:47.52,0:02:47.82,CapTop,,0,0,0,,the {\c&H7BEAA6&}server{\c&HFFFFFF&} ran in its own
+Dialogue: 0,0:02:47.82,0:02:48.12,CapTop,,0,0,0,,the server {\c&H7BEAA6&}ran{\c&HFFFFFF&} in its own
+Dialogue: 0,0:02:48.12,0:02:48.42,CapTop,,0,0,0,,the server ran {\c&H7BEAA6&}in{\c&HFFFFFF&} its own
+Dialogue: 0,0:02:48.42,0:02:48.72,CapTop,,0,0,0,,the server ran in {\c&H7BEAA6&}its{\c&HFFFFFF&} own
+Dialogue: 0,0:02:48.72,0:02:49.02,CapTop,,0,0,0,,the server ran in its {\c&H7BEAA6&}own{\c&HFFFFFF&}
+Dialogue: 0,0:02:49.02,0:02:49.32,CapTop,,0,0,0,,{\c&H7BEAA6&}container,{\c&HFFFFFF&}
+Dialogue: 0,0:02:49.32,0:02:49.62,CapTop,,0,0,0,,{\c&H7BEAA6&}and{\c&HFFFFFF&} everything you saw,
+Dialogue: 0,0:02:49.62,0:02:49.92,CapTop,,0,0,0,,and {\c&H7BEAA6&}everything{\c&HFFFFFF&} you saw,
+Dialogue: 0,0:02:49.92,0:02:50.22,CapTop,,0,0,0,,and everything {\c&H7BEAA6&}you{\c&HFFFFFF&} saw,
+Dialogue: 0,0:02:50.22,0:02:50.52,CapTop,,0,0,0,,and everything you {\c&H7BEAA6&}saw,{\c&HFFFFFF&}
+Dialogue: 0,0:02:50.52,0:02:50.82,CapTop,,0,0,0,,{\c&H7BEAA6&}the{\c&HFFFFFF&} console,
+Dialogue: 0,0:02:50.82,0:02:51.12,CapTop,,0,0,0,,the {\c&H7BEAA6&}console,{\c&HFFFFFF&}
+Dialogue: 0,0:02:51.12,0:02:51.42,CapTop,,0,0,0,,{\c&H7BEAA6&}the{\c&HFFFFFF&} restart button,
+Dialogue: 0,0:02:51.42,0:02:51.72,CapTop,,0,0,0,,the {\c&H7BEAA6&}restart{\c&HFFFFFF&} button,
+Dialogue: 0,0:02:51.72,0:02:52.02,CapTop,,0,0,0,,the restart {\c&H7BEAA6&}button,{\c&HFFFFFF&}
+Dialogue: 0,0:02:52.02,0:02:52.32,CapTop,,0,0,0,,{\c&H7BEAA6&}the{\c&HFFFFFF&} live status,
+Dialogue: 0,0:02:52.32,0:02:52.62,CapTop,,0,0,0,,the {\c&H7BEAA6&}live{\c&HFFFFFF&} status,
+Dialogue: 0,0:02:52.62,0:02:52.92,CapTop,,0,0,0,,the live {\c&H7BEAA6&}status,{\c&HFFFFFF&}
+Dialogue: 0,0:02:52.92,0:02:53.22,CapTop,,0,0,0,,{\c&H7BEAA6&}is{\c&HFFFFFF&} the same dashboard customers use.
+Dialogue: 0,0:02:53.22,0:02:53.52,CapTop,,0,0,0,,is {\c&H7BEAA6&}the{\c&HFFFFFF&} same dashboard customers use.
+Dialogue: 0,0:02:53.52,0:02:53.82,CapTop,,0,0,0,,is the {\c&H7BEAA6&}same{\c&HFFFFFF&} dashboard customers use.
+Dialogue: 0,0:02:53.82,0:02:54.12,Cap,,0,0,0,,is the same {\c&H7BEAA6&}dashboard{\c&HFFFFFF&} customers use.
+Dialogue: 0,0:02:54.12,0:02:54.42,Cap,,0,0,0,,is the same dashboard {\c&H7BEAA6&}customers{\c&HFFFFFF&} use.
+Dialogue: 0,0:02:54.42,0:02:55.02,Cap,,0,0,0,,is the same dashboard customers {\c&H7BEAA6&}use.{\c&HFFFFFF&}
+Dialogue: 0,0:02:53.73,0:02:54.03,Cap,,0,0,0,,{\c&H7BEAA6&}So{\c&HFFFFFF&} what does that setup cost
+Dialogue: 0,0:02:54.03,0:02:54.33,Cap,,0,0,0,,So {\c&H7BEAA6&}what{\c&HFFFFFF&} does that setup cost
+Dialogue: 0,0:02:54.33,0:02:54.63,Cap,,0,0,0,,So what {\c&H7BEAA6&}does{\c&HFFFFFF&} that setup cost
+Dialogue: 0,0:02:54.63,0:02:54.93,Cap,,0,0,0,,So what does {\c&H7BEAA6&}that{\c&HFFFFFF&} setup cost
+Dialogue: 0,0:02:54.93,0:02:55.23,Cap,,0,0,0,,So what does that {\c&H7BEAA6&}setup{\c&HFFFFFF&} cost
+Dialogue: 0,0:02:55.23,0:02:55.53,Cap,,0,0,0,,So what does that setup {\c&H7BEAA6&}cost{\c&HFFFFFF&}
+Dialogue: 0,0:02:55.53,0:02:55.83,Cap,,0,0,0,,{\c&H7BEAA6&}to{\c&HFFFFFF&} run?
+Dialogue: 0,0:02:55.83,0:02:56.13,Cap,,0,0,0,,to {\c&H7BEAA6&}run?{\c&HFFFFFF&}
+Dialogue: 0,0:02:56.13,0:02:56.43,Cap,,0,0,0,,{\c&H7BEAA6&}The{\c&HFFFFFF&} Sapling plan is five dollars
+Dialogue: 0,0:02:56.43,0:02:56.73,Cap,,0,0,0,,The {\c&H7BEAA6&}Sapling{\c&HFFFFFF&} plan is five dollars
+Dialogue: 0,0:02:56.73,0:02:57.03,Cap,,0,0,0,,The Sapling {\c&H7BEAA6&}plan{\c&HFFFFFF&} is five dollars
+Dialogue: 0,0:02:57.03,0:02:57.33,Cap,,0,0,0,,The Sapling plan {\c&H7BEAA6&}is{\c&HFFFFFF&} five dollars
+Dialogue: 0,0:02:57.33,0:02:57.63,Cap,,0,0,0,,The Sapling plan is {\c&H7BEAA6&}five{\c&HFFFFFF&} dollars
+Dialogue: 0,0:02:57.63,0:02:57.93,Cap,,0,0,0,,The Sapling plan is five {\c&H7BEAA6&}dollars{\c&HFFFFFF&}
+Dialogue: 0,0:02:57.93,0:02:58.23,Cap,,0,0,0,,{\c&H7BEAA6&}a{\c&HFFFFFF&} month.
+Dialogue: 0,0:02:58.23,0:02:58.53,Cap,,0,0,0,,a {\c&H7BEAA6&}month.{\c&HFFFFFF&}
+Dialogue: 0,0:02:58.53,0:02:58.83,Cap,,0,0,0,,{\c&H7BEAA6&}And{\c&HFFFFFF&} the dedicated server we plan
+Dialogue: 0,0:02:58.83,0:02:59.13,Cap,,0,0,0,,And {\c&H7BEAA6&}the{\c&HFFFFFF&} dedicated server we plan
+Dialogue: 0,0:02:59.13,0:02:59.43,Cap,,0,0,0,,And the {\c&H7BEAA6&}dedicated{\c&HFFFFFF&} server we plan
+Dialogue: 0,0:02:59.43,0:02:59.73,Cap,,0,0,0,,And the dedicated {\c&H7BEAA6&}server{\c&HFFFFFF&} we plan
+Dialogue: 0,0:02:59.73,0:03:00.03,Cap,,0,0,0,,And the dedicated server {\c&H7BEAA6&}we{\c&HFFFFFF&} plan
+Dialogue: 0,0:03:00.03,0:03:00.33,Cap,,0,0,0,,And the dedicated server we {\c&H7BEAA6&}plan{\c&HFFFFFF&}
+Dialogue: 0,0:03:00.33,0:03:00.63,Cap,,0,0,0,,{\c&H7BEAA6&}to{\c&HFFFFFF&} launch on costs seventy seven
+Dialogue: 0,0:03:00.63,0:03:00.93,Cap,,0,0,0,,to {\c&H7BEAA6&}launch{\c&HFFFFFF&} on costs seventy seven
+Dialogue: 0,0:03:00.93,0:03:01.23,Cap,,0,0,0,,to launch {\c&H7BEAA6&}on{\c&HFFFFFF&} costs seventy seven
+Dialogue: 0,0:03:01.23,0:03:01.53,Cap,,0,0,0,,to launch on {\c&H7BEAA6&}costs{\c&HFFFFFF&} seventy seven
+Dialogue: 0,0:03:01.53,0:03:01.83,Cap,,0,0,0,,to launch on costs {\c&H7BEAA6&}seventy{\c&HFFFFFF&} seven
+Dialogue: 0,0:03:01.83,0:03:02.13,Cap,,0,0,0,,to launch on costs seventy {\c&H7BEAA6&}seven{\c&HFFFFFF&}
+Dialogue: 0,0:03:02.13,0:03:02.43,Cap,,0,0,0,,{\c&H7BEAA6&}dollars{\c&HFFFFFF&} a month,
+Dialogue: 0,0:03:02.43,0:03:02.73,Cap,,0,0,0,,dollars {\c&H7BEAA6&}a{\c&HFFFFFF&} month,
+Dialogue: 0,0:03:02.73,0:03:03.03,Cap,,0,0,0,,dollars a {\c&H7BEAA6&}month,{\c&HFFFFFF&}
+Dialogue: 0,0:03:03.03,0:03:03.33,Cap,,0,0,0,,{\c&H7BEAA6&}with{\c&HFFFFFF&} an eight core Ryzen processor
+Dialogue: 0,0:03:03.33,0:03:03.63,Cap,,0,0,0,,with {\c&H7BEAA6&}an{\c&HFFFFFF&} eight core Ryzen processor
+Dialogue: 0,0:03:03.63,0:03:03.93,Cap,,0,0,0,,with an {\c&H7BEAA6&}eight{\c&HFFFFFF&} core Ryzen processor
+Dialogue: 0,0:03:03.93,0:03:04.23,Cap,,0,0,0,,with an eight {\c&H7BEAA6&}core{\c&HFFFFFF&} Ryzen processor
+Dialogue: 0,0:03:04.23,0:03:04.53,Cap,,0,0,0,,with an eight core {\c&H7BEAA6&}Ryzen{\c&HFFFFFF&} processor
+Dialogue: 0,0:03:04.53,0:03:04.83,Cap,,0,0,0,,with an eight core Ryzen {\c&H7BEAA6&}processor{\c&HFFFFFF&}
+Dialogue: 0,0:03:04.83,0:03:05.13,Cap,,0,0,0,,{\c&H7BEAA6&}and{\c&HFFFFFF&} sixty four gigabytes of memory.
+Dialogue: 0,0:03:05.13,0:03:05.43,Cap,,0,0,0,,and {\c&H7BEAA6&}sixty{\c&HFFFFFF&} four gigabytes of memory.
+Dialogue: 0,0:03:05.43,0:03:05.73,Cap,,0,0,0,,and sixty {\c&H7BEAA6&}four{\c&HFFFFFF&} gigabytes of memory.
+Dialogue: 0,0:03:05.73,0:03:06.03,Cap,,0,0,0,,and sixty four {\c&H7BEAA6&}gigabytes{\c&HFFFFFF&} of memory.
+Dialogue: 0,0:03:06.03,0:03:06.33,Cap,,0,0,0,,and sixty four gigabytes {\c&H7BEAA6&}of{\c&HFFFFFF&} memory.
+Dialogue: 0,0:03:06.33,0:03:06.63,Cap,,0,0,0,,and sixty four gigabytes of {\c&H7BEAA6&}memory.{\c&HFFFFFF&}
+Dialogue: 0,0:03:06.63,0:03:06.93,Cap,,0,0,0,,{\c&H7BEAA6&}That{\c&HFFFFFF&} machine is what the launch
+Dialogue: 0,0:03:06.93,0:03:07.23,Cap,,0,0,0,,That {\c&H7BEAA6&}machine{\c&HFFFFFF&} is what the launch
+Dialogue: 0,0:03:07.23,0:03:07.53,Cap,,0,0,0,,That machine {\c&H7BEAA6&}is{\c&HFFFFFF&} what the launch
+Dialogue: 0,0:03:07.53,0:03:07.83,Cap,,0,0,0,,That machine is {\c&H7BEAA6&}what{\c&HFFFFFF&} the launch
+Dialogue: 0,0:03:07.83,0:03:08.13,Cap,,0,0,0,,That machine is what {\c&H7BEAA6&}the{\c&HFFFFFF&} launch
+Dialogue: 0,0:03:08.13,0:03:08.43,Cap,,0,0,0,,That machine is what the {\c&H7BEAA6&}launch{\c&HFFFFFF&}
+Dialogue: 0,0:03:08.43,0:03:08.73,Cap,,0,0,0,,{\c&H7BEAA6&}fund{\c&HFFFFFF&} is for.
+Dialogue: 0,0:03:08.73,0:03:09.03,Cap,,0,0,0,,fund {\c&H7BEAA6&}is{\c&HFFFFFF&} for.
+Dialogue: 0,0:03:09.03,0:03:09.63,Cap,,0,0,0,,fund is {\c&H7BEAA6&}for.{\c&HFFFFFF&}

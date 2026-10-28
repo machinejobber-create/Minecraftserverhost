@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Invest in Tree Host</title>
+  <meta name="description" content="Tree Host is Minecraft server hosting built on sleep-when-empty economics: higher hardware utilization, structurally lower prices. The one-page investment story and the $2,000 launch fund.">
+  <link rel="icon" href="/brand/tree-host-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+  <style>
+    .inv-model { display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px; align-items: start; }
+    .inv-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
+    table.inv { width: 100%; border-collapse: collapse; min-width: 560px; }
+    .inv th, .inv td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14.5px; }
+    .inv tr:last-child td { border-bottom: 0; }
+    .inv thead th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); background: var(--bg2); }
+    .inv td.us { background: rgba(70, 195, 123, .07); font-weight: 700; color: var(--accent2); white-space: nowrap; }
+    .inv td small { display: block; color: var(--muted); font-weight: 400; }
+    .inv-side { display: flex; flex-direction: column; gap: 14px; }
+    .inv-point { display: flex; gap: 12px; align-items: flex-start; }
+    .inv-point .ic { width: 22px; height: 22px; color: var(--accent2); flex: none; margin-top: 3px; }
+    .inv-point p { margin: 0; color: var(--muted); font-size: 15px; }
+    .inv-point b { color: var(--text); }
+    .inv-math { background: var(--panel2); border: 1px dashed var(--border); border-radius: var(--radius); padding: 16px 18px; font-size: 14px; color: var(--muted); }
+    .inv-math b { color: var(--accent2); }
+    @media (max-width: 960px) { .inv-model { grid-template-columns: 1fr; } .inv-model > * { min-width: 0; } }
+  </style>
+</head>
+<body data-page="investors">
+  <header id="site-header"></header>
+
+  <div class="page-hero">
+    <div class="wrap">
+      <h1 class="reveal d1">Investing in Tree Host</h1>
+      <p class="reveal d2">Tree Host is independent Minecraft server hosting, built by a small team with no outside funding.
+        The software is built; the first machine isn't rented yet. Everything below is checked against the code and the live site.</p>
+    </div>
+  </div>
+
+  <section style="padding-top:12px">
+    <div class="wrap">
+      <div class="section-head reveal"><h2>Traction</h2>
+        <p>Tree Host's own counters, as the site reports them (rounded, no cookies). Before launch these are small, and they're shown as they are.</p></div>
+      <div class="social-strip reveal" style="max-width:860px">
+        <div class="social-strip-inner">
+          <div class="social-stat"><span class="social-num" data-inv="signupsThisWeek">0</span><span class="social-label">signups this week</span></div>
+          <div class="social-stat"><span class="social-num" data-inv="serversLaunched">0</span><span class="social-label">servers launched</span></div>
+          <div class="social-stat"><span class="social-num" data-inv="supporters">0</span><span class="social-label">supporters</span></div>
+          <div class="social-stat"><span class="social-num" data-inv="foundingUnitsLeft">25</span><span class="social-label">founding spots left</span></div>
+        </div>
+        <p class="social-footnote">Live from <b>/api/metrics/social</b>, the same numbers as the homepage. Founding spots sold through the Stripe payment link during pre-launch are not counted here until staff add them.</p>
+      </div>
+      <p class="muted small reveal" style="text-align:center;max-width:640px;margin:18px auto 0">
+        To look at the product, sign up and open the <a href="/dashboard?signup&demo=1" data-signed-in-href="/dashboard?demo=1">demo server</a>:
+        the real dashboard on a simulated Paper server (no real Minecraft runs, so you can't join it).</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal"><h2>The model</h2>
+        <p>Plans are priced below several well-known hosts for the same memory. Servers sleep when nobody is online, which
+          frees memory on the machine for other servers.</p></div>
+      <div class="inv-model">
+        <div class="reveal">
+          <div class="inv-table-wrap">
+            <table class="inv">
+              <thead><tr><th>Plan</th><th>What you get</th><th>Tree Host</th><th>Other hosts, same memory</th></tr></thead>
+              <tbody>
+                <tr><td><b>Sapling</b></td><td>2 GB RAM, 1 CPU</td><td class="us">$5/mo</td><td>$5.18 – $7.99/mo</td></tr>
+                <tr><td><b>Oak</b></td><td>4 GB RAM, 2 CPUs</td><td class="us">$9/mo</td><td>$10.36 – $14.99/mo</td></tr>
+                <tr><td><b>Redwood</b></td><td>8 GB RAM, 3 CPUs</td><td class="us">$16/mo</td><td>$20.72 – $27.99/mo</td></tr>
+                <tr><td><b>Lifetime</b></td><td>4 servers (4 GB each) + 2 proxies</td><td class="us">$750 once</td><td>–</td></tr>
+                <tr><td><b>Founding Lifetime</b></td><td>The same, first 25 buyers only</td><td class="us">$199 once</td><td>–</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted small" style="margin-top:12px">Other hosts: Sparked Host, Shockbyte (with its lasting 30% discount) and Apex Hosting,
+            as listed on the <a href="/why">Why page</a> with sources, checked October 27, 2026.</p>
+        </div>
+        <div class="inv-side reveal d2">
+          <div class="inv-point"><svg class="ic" aria-hidden="true"><use href="/icons.svg#moon"/></svg>
+            <p><b>Sleeping servers.</b> After 15 minutes with nobody online, a server saves and stops, and uses no memory or CPU.
+              The first player to join starts it again; they can join about 30 seconds later.</p></div>
+          <div class="inv-point"><svg class="ic" aria-hidden="true"><use href="/icons.svg#cpu"/></svg>
+            <p><b>No overselling today.</b> Tree Host sells no more memory than the machine has: every monthly plan reserves
+              memory for one running server. Memory freed by sleeping servers lets customers run extra servers on the same plan.
+              Selling more memory than the machine has, counting on sleep, is an option for later, not something it does now.</p></div>
+          <div class="inv-point"><svg class="ic" aria-hidden="true"><use href="/icons.svg#infinity"/></svg>
+            <p><b>One-time revenue.</b> Lifetime ($750) and the $199 Founding pre-sale bring money in before launch.</p></div>
+          <div class="inv-math">One launch machine (Ryzen 7 9700X, 64 GB, about $77 a month) can sell about 57 GB.
+            At 2 GB plus 384 MB overhead per Sapling server, that's <b>24 Sapling plans</b>, about <b>$120 a month</b>.
+            It covers its monthly cost at <b>16 Sapling plans</b>.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal"><h2>What's built</h2></div>
+      <div class="grid">
+        <div class="card reveal d1"><h3>Crash doctor</h3><p>When a server crashes, Tree Host reads the log and says what went wrong in plain words and how to fix it. Servers can restart by themselves after a crash.</p></div>
+        <div class="card reveal d2"><h3>Lag doctor</h3><p>Checks a running server's TPS, tick times and entities on demand, then names the likely cause.</p></div>
+        <div class="card reveal d3"><h3>Staff badges</h3><p>On servers that run plugins, Tree Host staff wear a gold STAFF badge in chat, so players can tell real staff from people pretending.</p></div>
+        <div class="card reveal d1"><h3>Public server list</h3><p>Customers can list their server on the Tree Host server list, with its icon, description and player count.</p></div>
+        <div class="card reveal d2"><h3>Modrinth</h3><p>Plugins, mods and Fabric modpacks install from the dashboard. Only versions that fit the server are offered, and downloads are checked.</p></div>
+        <div class="card reveal d3"><h3>The rest</h3><p>Accounts, Stripe billing, the staff console, moderation with appeals, backups, Bedrock crossplay, templates and a status page.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal"><h2>Next</h2></div>
+      <div class="steps">
+        <div class="step reveal d1"><div class="step-num">1</div><h3>Launch</h3><p>Raise the $2,000 launch fund, rent the first machine, switch payments on and take the first paying customer.</p></div>
+        <div class="step reveal d2"><div class="step-num">2</div><h3>Grow on one machine</h3><p>Up to about 24 Sapling-size customers, or fewer bigger plans, on the first machine.</p></div>
+        <div class="step reveal d3"><div class="step-num">3</div><h3>More machines</h3><p>Run customer servers on more than one machine when the first is full. Planned, not built yet.</p></div>
+      </div>
+      <p style="text-align:center;margin-top:26px" class="reveal"><a href="/docs/roadmap.md" style="text-decoration:underline">Read the roadmap</a></p>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap reveal">
+      <h2>$2,000 to put the first machine online</h2>
+      <p>The launch fund pays for the first dedicated server (a Ryzen 7 9700X with 64 GB, about $77 a month plus a $77 setup fee)
+        and its first year: about $1,007 in all, plus the launch costs listed on the contribute page. Founding Lifetime
+        pre-sales ($199, first 25 only) also help pay for it.</p>
+      <div class="cta-row">
+        <a href="/contribute" class="btn-cta">Back the launch fund</a>
+        <a href="/investor-onepager.pdf" class="btn-ghost" download>Download the one-pager (PDF)</a>
+      </div>
+      <p class="muted small" style="margin-top:18px">Every cost is listed, with what's paid and what isn't, on the <a href="/contribute">contribute page</a>.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:60px">
+    <div class="wrap">
+      <div class="section-head reveal"><h2>Questions</h2>
+        <p>Ask about the model, the numbers or the fund.</p></div>
+      <div class="contact-cards">
+        <div class="card reveal d1" data-discord-wrap hidden><h3>Discord</h3><p>Where Tree Host is built in the open.</p>
+          <p style="margin-top:14px"><a data-discord href="#" target="_blank" rel="noopener" class="btn-ghost btn-sm">Join our Discord</a></p></div>
+        <div class="card reveal d2"><h3>Email</h3><p>Write to the support address.</p>
+          <p style="margin-top:14px"><a data-email href="#" class="btn-ghost btn-sm">Email support</a></p></div>
+        <div class="card reveal d3"><h3>Where the money goes</h3><p>Every running cost, and how far contributions have got.</p>
+          <p style="margin-top:14px"><a href="/contribute#costs" class="btn-ghost btn-sm">See the costs</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+  <script src="/icons.js"></script>
+  <script src="/site.js"></script>
+  <script>
+  (() => {
+    // Traction counters: the same live /api/metrics/social numbers as the homepage strip,
+    // counted up on first view. On any failure the "0" placeholders stay. Honest beats
+    // impressive, and nothing here is invented.
+    const els = [...document.querySelectorAll('[data-inv]')];
+    const set = (el, v) => {
+      const fmt = (x) => String(x);
+      if (window.TH_COUNT_UP) window.TH_COUNT_UP(el, v, fmt);
+      else el.textContent = fmt(v);
+    };
+    fetch('/api/metrics/social')
+      .then((r) => { if (!r.ok) throw new Error('social ' + r.status); return r.json(); })
+      .then((m) => {
+        if (!m || typeof m !== 'object') return;
+        for (const el of els) {
+          const k = el.dataset.inv;
+          let v = typeof m[k] === 'number' && Number.isFinite(m[k]) ? m[k] : k === 'foundingUnitsLeft' ? 25 : 0;
+          set(el, v);
+        }
+        const strip = document.querySelector('.social-strip');
+        if (strip) requestAnimationFrame(() => strip.classList.add('in'));
+      })
+      .catch(() => {});
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>Tree Host creator card</title>
+  <link rel="stylesheet" href="/overlay/overlay.css">
+</head>
+<body>
+  <!-- OBS browser source for creators: /overlay/creator.html?code=YOURCODE, transparent. ?layout= picks the shape
+       (and the source size): card 1000 x 300 (default), bar 1000 x 100, compact 520 x 160, tall 340 x 520.
+       Works from the public site (no Tree Host PC needed). ?qr=0 hides the QR codes.
+       Before launch it flips every 10 seconds between the creator's link and "Tree Host isn't live yet" with the
+       launch fund's QR code (?every=SECONDS changes the time; ?flip=0 keeps it on the link). -->
+  <div class="ccard glass hidden" id="card">
+    <div class="ccard-face" id="face-link">
+      <div class="ccard-brand"><span data-logo></span><div>Tree Host<small>Minecraft server hosting</small></div></div>
+      <div class="ccard-main">
+        <div class="ccard-cta">Get your own Minecraft server</div>
+        <div class="ccard-link" id="link"></div>
+        <div class="ccard-deal" id="deal"></div>
+        <div class="ccard-fine" id="fine"></div>
+      </div>
+      <div class="ccard-qr" data-qr-wrap><div class="qr" id="qr"></div><div class="qr-cap">Scan me</div></div>
+    </div>
+    <div class="ccard-face off" id="face-fund" aria-hidden="true">
+      <div class="ccard-brand"><span data-logo></span><div>Tree Host<small>Launching soon</small></div></div>
+      <div class="ccard-main">
+        <div class="ccard-cta ccard-notlive">Tree Host isn't live yet</div>
+        <div class="ccard-fund-t">Servers and plans open at launch</div>
+        <div class="ccard-deal">Help it launch: <b>scan to chip in</b></div>
+        <div class="ccard-fund-bar hidden" id="fund-bar"><i id="fund-fill"></i><span id="fund-text"></span></div>
+      </div>
+      <div class="ccard-qr" data-qr-wrap><div class="qr" id="fund-qr"></div><div class="qr-cap">Launch fund</div></div>
+    </div>
+  </div>
+  <script src="/qr.js"></script>
+  <script src="/overlay/creator.js"></script>
+</body>
+</html>

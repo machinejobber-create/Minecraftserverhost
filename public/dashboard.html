@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tree Host</title>
+  <link rel="icon" href="brand/tree-host-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="tour.css">
+</head>
+<body>
+  <aside id="dashboard-protection-announcement" class="dashboard-protection-announcement"><div><b>Tree Host customer protection</b><span>Outside requests are reviewed. See our privacy commitments, appeals and transparency report.</span></div><a href="/customer-protection" target="_blank" rel="noopener">Learn more →</a><button type="button" aria-label="Dismiss">×</button></aside>
+  <div id="offline" class="offline hidden">Lost connection to the manager. Is the Tree Host window still open? Reconnecting...</div>
+  <aside id="dashboard-sponsored" aria-label="Sponsored advertisement" hidden></aside>
+  <div class="app">
+    <aside class="sidebar">
+      <a href="/" class="brand" style="text-decoration:none;color:inherit">
+        <div class="logo"></div>
+        <div>
+          <div class="brand-name">Tree Host</div>
+          <div class="brand-sub">Minecraft server hosting</div>
+        </div>
+      </a>
+      <div id="space-switch" class="space-switch hidden"></div>
+      <button id="btn-new" class="btn primary block">+ New server</button>
+      <nav id="server-list" class="server-list"></nav>
+      <details class="sidebar-disclosure updates-disclosure">
+        <summary><svg class="ic" aria-hidden="true"><use href="/icons.svg#bell"></use></svg> Updates</summary>
+        <div class="sidebar-disclosure-body">
+          <a id="notif-link" class="help-link" href="#"><svg class="ic" aria-hidden="true"><use href="/icons.svg#bell"></use></svg> Notifications <span id="notif-count" class="badge red hidden"></span></a>
+          <a id="inbox-link" class="help-link hidden" href="#"><svg class="ic" aria-hidden="true"><use href="/icons.svg#inbox"></use></svg> Inbox <span id="inbox-count" class="badge red hidden"></span></a>
+          <a id="activity-link" class="help-link" href="#"><svg class="ic" aria-hidden="true"><use href="/icons.svg#activity"></use></svg> Activity</a>
+        </div>
+      </details>
+      <details class="sidebar-disclosure">
+        <summary><svg class="ic" aria-hidden="true"><use href="/icons.svg#blocks"></use></svg> Programs &amp; resources</summary>
+        <div class="sidebar-disclosure-body">
+          <a id="creator-link" class="help-link hidden" href="#"><svg class="ic" aria-hidden="true"><use href="/icons.svg#star"></use></svg> Creator earnings</a>
+          <a id="referral-link" class="help-link hidden" href="#"><svg class="ic" aria-hidden="true"><use href="/icons.svg#users"></use></svg> Refer a friend</a>
+          <a href="/customer-protection" target="_blank" class="help-link"><svg class="ic" aria-hidden="true"><use href="/icons.svg#shield"></use></svg> Customer protection</a>
+          <a href="help.html" target="_blank" class="help-link"><svg class="ic" aria-hidden="true"><use href="/icons.svg#book"></use></svg> Help &amp; guides</a>
+        </div>
+      </details>
+      <details class="sidebar-system">
+        <summary><svg class="ic" aria-hidden="true"><use href="/icons.svg#activity"></use></svg> System health</summary>
+        <div id="sys-info" class="sys-info"></div>
+      </details>
+      <div id="user-box" class="user-box hidden"></div>
+    </aside>
+    <main id="main" class="main"></main>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toasts" class="toasts"></div>
+  <script src="streamer.js"></script>
+  <script src="icons.js"></script>
+  <script src="qr.js"></script>
+  <script src="team.js"></script>
+  <script src="creators.js"></script>
+  <script src="creator-event.js"></script>
+  <script src="extras.js"></script>
+  <script src="support-replies.js"></script>
+  <script src="chat.js"></script>
+  <script src="mail.js"></script>
+  <script src="mail-live.js"></script>
+  <script src="console.js"></script>
+  <script src="features.js"></script>
+  <script src="jobs-admin.js"></script>
+  <script src="waitlist-admin.js"></script>
+  <script src="account-requests-admin.js"></script>
+  <script src="infra-admin.js"></script>
+  <script src="moderation.js"></script>
+  <script src="app.js"></script>
+  <script src="protection-announcement.js" defer></script>
+  <script src="tour.js"></script>
+  <script src="dashboard-ads.js" defer></script>
+  <script src="/staging.js" defer></script>
+</body>
+</html>

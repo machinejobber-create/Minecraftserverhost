@@ -1,0 +1,94 @@
+{
+  "slug": "how-to-whitelist-a-minecraft-server",
+  "title": "How to Whitelist a Minecraft Server (Java and Bedrock)",
+  "description": "Turn on the whitelist, add and remove players by name, and fix the 'You are not white-listed on this server' error on Paper, Fabric and Vanilla servers.",
+  "keywords": ["how to whitelist a minecraft server", "minecraft whitelist command", "minecraft server whitelist.json", "you are not white-listed on this server", "bedrock allowlist"],
+  "published": "2026-11-05",
+  "updated": "2026-11-05",
+  "faq": [
+    { "q": "What is the command to whitelist someone on a Minecraft server?", "a": "On Java Edition, run `/whitelist add PlayerName` from the console or as an operator. Then run `/whitelist on` to switch the whitelist on. To remove someone, use `/whitelist remove PlayerName`." },
+    { "q": "Does the whitelist work for Bedrock players?", "a": "Yes, but the commands differ. A standalone Bedrock Dedicated Server calls it the allowlist: `allowlist on` and `allowlist add Name`. Bedrock players who join a Java server through Geyser and Floodgate are added with Floodgate's `/fwhitelist add` command." },
+    { "q": "Where is the whitelist stored?", "a": "In a file called `whitelist.json` in your server folder (Bedrock Dedicated Server uses `allowlist.json`). It holds each player's name and UUID. You can edit it by hand, then run `/whitelist reload`." },
+    { "q": "Why does my friend get 'You are not white-listed on this server'?", "a": "Their name is not in `whitelist.json`, or it is spelled differently. Add the exact name with `/whitelist add`. On an offline-mode server, the name's capital letters also matter, because the UUID is made from the exact name." },
+    { "q": "Does turning the whitelist on kick the players who are online?", "a": "Not by default. Players who are already connected stay on until they leave. Set `enforce-whitelist=true` in `server.properties` and run `/whitelist reload` to kick everyone who is not on the list." },
+    { "q": "Can I whitelist a player who has never joined the server?", "a": "Yes, on an online-mode Java server. The server looks the name up and stores the real UUID. The name has to belong to a real Minecraft Java account." }
+  ],
+  "body": [
+    { "p": "To whitelist a Minecraft Java server, open the console and run `/whitelist add PlayerName` for each player, then `/whitelist on`. Only people on the list can join. Remove someone with `/whitelist remove PlayerName`. You need operator rights, or you can type the commands in the server console." },
+    { "p": "This guide covers Minecraft Java Edition 1.21 and newer on Vanilla, Paper, Purpur and Fabric, plus a short section on Bedrock. If you are still setting up your first world, start with [how to make a Minecraft server for friends](/blog/how-to-make-a-minecraft-server-for-friends)." },
+    { "h2": "What a whitelist does" },
+    { "p": "A whitelist is a list of players who are allowed to join. When it is on, everyone else sees a message and cannot connect, even if they know your server address. It is the simplest way to keep a private server private." },
+    { "p": "It is a good fit for a server with friends, family, a school club or a small SMP. It will not help a public server, because there you want strangers to be able to join. For those, look at a ban list, a permissions plugin and anti-grief tools instead." },
+    { "h2": "1. Turn the whitelist on" },
+    { "p": "There are two ways. Pick one." },
+    { "list": [
+      "In the console (or in-game as an operator), type `/whitelist on`. The server says the whitelist is turned on.",
+      "Or open `server.properties`, set `white-list=true`, save the file and restart the server.",
+      "To turn it off again, type `/whitelist off` or set `white-list=false`."
+    ] },
+    { "p": "Turning it on does not kick anyone who is already online. We cover that in step 5." },
+    { "h2": "2. Add players to the whitelist" },
+    { "list": [
+      "Ask each player for their exact Minecraft Java username.",
+      "Type `/whitelist add PlayerName` in the console. The server replies that it added the player.",
+      "Repeat for every player. There is no limit on the size of the list.",
+      "Check the result with `/whitelist list`. It prints every name."
+    ] },
+    { "p": "You can use a selector instead of a name when the player is online, for example `/whitelist add @a` adds everyone currently connected. This is a quick way to whitelist your group before you switch the whitelist on." },
+    { "h2": "3. Remove a player" },
+    { "p": "Type `/whitelist remove PlayerName`. The player stays connected until they leave, but they cannot come back. If you want them out right away, kick them with `/kick PlayerName` as well, or use step 5." },
+    { "h2": "All the whitelist commands" },
+    { "table": { "head": ["Command", "What it does"], "rows": [
+      ["`/whitelist on`", "Turns the whitelist on"],
+      ["`/whitelist off`", "Turns the whitelist off"],
+      ["`/whitelist add <name>`", "Adds a player"],
+      ["`/whitelist remove <name>`", "Removes a player"],
+      ["`/whitelist list`", "Shows everyone on the list"],
+      ["`/whitelist reload`", "Reads `whitelist.json` again after you edit it by hand"]
+    ] } },
+    { "p": "These commands need operator permission level 3 or higher. If you are not an operator yet, run them from the server console, which always has full rights. To make yourself an operator, run `op YourName` in the console." },
+    { "h2": "4. Edit whitelist.json by hand" },
+    { "p": "The list lives in `whitelist.json` in your server folder. Each entry has a name and a UUID, like this:" },
+    { "list": [
+      "`[ { \"uuid\": \"069a79f4-44e9-4726-a5be-fca90e38aaf5\", \"name\": \"Notch\" } ]`",
+      "Save the file, then run `/whitelist reload` so the server reads it. No restart is needed.",
+      "Keep the JSON valid: commas between entries, and straight quotes. One missing comma and the server ignores the file."
+    ] },
+    { "p": "Editing by hand is useful when you move a server. Copy `whitelist.json` from your old server to the new one and the whole list comes with you. See [how to move your server to Tree Host](/blog/how-to-move-your-server-to-tree-host) for the other files worth copying." },
+    { "h2": "5. Kick players who are not on the list" },
+    { "p": "By default, the server only checks the whitelist when someone tries to join. Set `enforce-whitelist=true` in `server.properties` and the server also removes anyone who is not on the list when you run `/whitelist reload` or restart. Use it when you turn the whitelist on for a server that already has visitors." },
+    { "list": [
+      "Set `white-list=true` and `enforce-whitelist=true` in `server.properties`.",
+      "Add everyone you want to keep with `/whitelist add`.",
+      "Run `/whitelist reload`. Players not on the list are kicked."
+    ] },
+    { "h2": "6. Fix 'You are not white-listed on this server'" },
+    { "p": "This is the message a blocked player sees. Check these causes in order:" },
+    { "list": [
+      "**The name is missing.** Run `/whitelist list` and look for it.",
+      "**A typo.** Remove the wrong entry and add the right name. Ask the player to copy their name from the Minecraft launcher.",
+      "**Offline mode.** If `online-mode=false`, the UUID comes from the exact spelling of the name, so `Steve` and `steve` are two different players. Match the capital letters. Offline mode is also a security risk, so only use it behind a proxy that checks accounts.",
+      "**You edited the file but did not reload.** Run `/whitelist reload`.",
+      "**The player changed their Minecraft name.** The UUID stays the same, but the stored name is old. Remove the entry and add the new name."
+    ] },
+    { "p": "More join problems, such as a wrong port or a version mismatch, are in the [troubleshooting guide](/help/troubleshooting)." },
+    { "h2": "Whitelist on Bedrock" },
+    { "p": "Bedrock uses different words and files. How you do it depends on how your Bedrock players connect." },
+    { "table": { "head": ["Setup", "Turn it on", "Add a player"], "rows": [
+      ["Bedrock Dedicated Server", "`allow-list=true` in `server.properties`, or `allowlist on`", "`allowlist add Name`"],
+      ["Java server with Geyser and Floodgate", "The normal Java whitelist (`/whitelist on`)", "`/fwhitelist add Name` for Bedrock players"]
+    ] } },
+    { "p": "The Bedrock Dedicated Server stores its list in `allowlist.json`. With Floodgate, Bedrock names get a prefix (a dot by default) so they do not clash with Java names, so ask Bedrock players to join once or check the prefix in your Floodgate config before you add them. Crossplay needs plugins, and our guide on [adding plugins to a Minecraft server](/blog/how-to-add-plugins-to-a-minecraft-server) shows how to install them." },
+    { "h2": "Whitelist on Tree Host" },
+    { "p": "You do not need to remember any of these commands on Tree Host. Set your Minecraft name in **Account**, open the **Console** tab and click **Whitelist me**. The **OP me** button whitelists you and gives you operator rights in one click. The whitelist switch also sits in **Settings**, under game settings. The [servers guide](/help/servers) shows where each button is." },
+    { "p": "Tree Host has not launched yet. Anyone who is signed in can try the shared demo server now, and creating your own server opens at launch. See [what Tree Host offers](/features) in the meantime." },
+    { "h2": "Keep your list tidy" },
+    { "list": [
+      "Whitelist by name only after you have checked the spelling with the player.",
+      "Review the list once a month with `/whitelist list` and remove people who left.",
+      "Keep a backup copy of `whitelist.json` next to your world backup.",
+      "If you run Paper, Purpur or Fabric, the commands are the same as Vanilla. See [Paper vs Purpur vs Fabric](/blog/paper-vs-purpur-vs-fabric) if you are choosing a server type."
+    ] },
+    { "cta": { "text": "Tree Host gives you a console with one-click Whitelist me and OP me buttons, so friends can join and strangers cannot. Check the plans or try the demo server.", "primary": "See plans", "demo": "Try the demo server" } }
+  ]
+}

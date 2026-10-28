@@ -1,0 +1,217 @@
+TREE HOST — FOUNDER TALK: THE RUN SHEET
+Prompts, not a script. Say it your way. Skip anything that doesn't feel true.
+Matches the 10 segments in agenda.txt, in order.
+
+HOW TO USE THIS
+• ~90 minutes with Q&A. Timings are a guide — chat always wins over the plan.
+• Each segment starts with a COLD OPEN LINE. Say it almost word for word, after a 2-second pause.
+  That sentence is what turns the segment into a standalone clip later, even if nobody watches live.
+• ▶ = do this on screen.  Press the matching segment on the control page as you go.
+• Talk to the person who finds the replay in six months. They searched "how do I start a hosting
+  company" or "is it worth building your own Minecraft host". You are the answer to that search.
+• Numbers checked 11 Nov 2026. Re-check before quoting if you stream later (commands in stream-info.txt).
+
+THE NUMBERS, ON A CARD
+  First commit 29 September 2026 · 44 days · 404 commits · 72 merged PRs
+  61 modules · 54 test files · 0 npm dependencies · not launched yet
+
+THE ONE THING TO GET ACROSS
+  "One person, 44 days, 404 commits, zero dependencies, and it still isn't launched — here's why
+   that's the point."
+
+────────────────────────────────────────────────────────────────────────
+1. INTRODUCTION                                              (0:00–0:08)
+   Meet the founder and discover what Tree Host is
+────────────────────────────────────────────────────────────────────────
+COLD OPEN LINE: "I'm building a Minecraft server host, and today I'll show you the whole thing."
+
+• Who you are, and what you'd call yourself (developer? founder? someone who got annoyed at a bill?)
+• Tree Host in one sentence: Minecraft servers that sleep when nobody's playing, so they cost less
+• The honest disclaimer up front: it is NOT launched. Nothing to buy today. That's deliberate.
+• Why live instead of an edited video
+• Who this is for: people who run a server, want to start one, or want to build something like this
+• What's coming in the next 90 minutes, so a replay viewer can jump around
+• ▶ Put demo.treehost.online on screen: "You can click the real dashboard while I talk."
+• Ask chat: "What's your server situation — running one, paying for one, or thinking about it?"
+
+────────────────────────────────────────────────────────────────────────
+2. THE STORY BEHIND TREE HOST                                (0:08–0:20)
+   From Honey Host to building something of our own
+────────────────────────────────────────────────────────────────────────
+COLD OPEN LINE: "Tree Host didn't start as Tree Host. It started as Honey Host."
+
+• ▶ Show it: the first commit, 29 September 2026 —
+     "Honey Host: Minecraft test servers for Honey Pixel Studios"
+     git log --reverse --format='%ad %s' --date=short | head -1
+• It began as internal test servers for Honey Pixel Studios, not a product at all
+• The moment it stopped being a tool and became a company in your head
+• Where the name Tree Host came from, and why you dropped the old one
+• Your own first Minecraft server: where it ran, what it cost, what went wrong
+• The hosts you used before, and the specific thing that annoyed you enough to do this
+• THE IDEA, slowly — this is the most clippable minute of the stream:
+    nobody online for 15 minutes -> it saves and stops. Someone joins -> it starts again.
+    Most small servers are empty most of the day. You're paying for empty.
+    That's why plans can start at $5/month.
+    The honest trade-off: the first join after a sleep takes a few seconds. Say so out loud.
+• Ask chat: "What's the worst thing a host has done to you? Lost a world? Lag? Silence from support?"
+
+────────────────────────────────────────────────────────────────────────
+3. SITE TOUR                                                 (0:20–0:32)
+   A walkthrough of demo.treehost.online
+────────────────────────────────────────────────────────────────────────
+COLD OPEN LINE: "Let me walk you through the actual site, page by page."
+
+• ▶ Home: the sleeping-server animation (Playing / Everyone left / Asleep / Someone joins)
+• ▶ Features and Pricing: what's in each plan, and why the prices look like that
+• ▶ /help: the guides — Getting started, Your server, modpacks, Velocity networks,
+     and the newest one, Connect with FileZilla (SFTP)
+• ▶ /updates: every week of changes, written in plain words
+• ▶ /blog and /status
+• ▶ Creators: how the creator program pages look from the outside
+• The pre-launch promise on the pricing page: every pre-launch payment refunded 100% if you fail
+  to launch. Explain WHY you wrote it — it's a promise to people taking a risk on one developer.
+• Point out what ISN'T there yet. Being straight about gaps is why people trust a pre-launch product.
+
+────────────────────────────────────────────────────────────────────────
+4. THE DEMO SERVER                                           (0:32–0:44)
+   See how server creation works and try it yourself
+────────────────────────────────────────────────────────────────────────
+COLD OPEN LINE: "Let me just make a server, live, and you can make one too while I do it."
+
+• ▶ Make a server on stream. Talk through every click. Say what you're clicking.
+• ▶ The console, Files, Plugins, Backups, Settings tabs
+• Any version, any type: Paper, Purpur, Fabric, Vanilla, Forge, NeoForge, and proxies
+• Bedrock players join the same address (Geyser) — crossplay without a Java account
+• ▶ The newest feature: SFTP. Host, port 2022, username, one password, FileZilla.
+• The crash doctor and the Lag Doctor: it reads the crash and tells you what broke, in plain words
+• The importer: bring a server from another host with its world, plugins and settings
+• Say clearly: the public demo is SIMULATED — you can't join it in Minecraft. It's there so people
+  can click a real dashboard without signing up.
+• Ask chat: "Tell me a server type and version and I'll make it right now."
+
+────────────────────────────────────────────────────────────────────────
+5. BEHIND THE SCENES                                         (0:44–0:54)
+   How our team plans, develops and builds Tree Host
+────────────────────────────────────────────────────────────────────────
+COLD OPEN LINE: "Here's how the work actually gets planned and shipped."
+
+• ▶ The task board: how a job goes Not started -> In progress -> In review -> Done
+• ▶ GitHub: a pull request, what the description looks like, how it gets reviewed
+• ▶ Render: the deploy list — push, auto-deploy, live in about 45 seconds
+• The loop in one line: task board -> branch -> PR -> merge -> auto-deploy -> /updates
+• Who's helped and what they did — say thank you properly, on camera
+• How you work with people when you can't pay them properly yet
+• Where AI fits honestly: what it's genuinely good at here, and where it wasted your time
+• Why you write tests for a product nobody's paying for yet
+• (Heads up: the Staff Console pages that list customers — People, Action logs, account pages,
+  suspension emails — have real usernames and their suspension and under-18 flags on them. If you'd
+  rather not put those on a public stream, stay on Overview, Roles, Settings or Managed Plugins.)
+
+────────────────────────────────────────────────────────────────────────
+6. 404 COMMITS IN 44 DAYS                                    (0:54–1:06)
+   The development journey, challenges and fixes
+────────────────────────────────────────────────────────────────────────
+COLD OPEN LINE: "404 commits in 44 days. That's about nine a day, every single day."
+
+• ▶ Show it live, don't quote it:  git rev-list --count HEAD
+• 61 modules, 54 test files, 72 merged pull requests
+• **Zero npm dependencies in the main app.** Why that's deliberate: no supply-chain risk, nothing
+  breaks under you, you understand every line you ship
+• What a normal day looks like. The unglamorous version.
+• The scariest bug so far, and what it would have cost if it had reached a customer
+• A security thing you found and fixed — and why you'd rather say it out loud than hide it
+• Something you shipped and had to undo
+• The thing that still isn't right and bugs you
+• What you're bad at and have had to learn (design? billing? writing? saying no?)
+• The loneliness bit. The true version, not the LinkedIn version.
+• Ask chat: "What's the worst bug you've ever shipped? I'll go first."
+
+────────────────────────────────────────────────────────────────────────
+7. WHAT'S NEW                                                (1:06–1:14)
+   The latest changes to the website and dashboard
+────────────────────────────────────────────────────────────────────────
+COLD OPEN LINE: "Here's everything that changed in the last week or so."
+
+• ▶ Open /updates and read this week out loud — the fixes ARE the story
+• SFTP access: connect FileZilla, WinSCP or VS Code and move a whole world at once
+• The help guide that came with it, and why a feature isn't done until it's documented
+• Security work: the things you tightened and why
+• Stream overlays run on Tree Host's own code — the thing you're watching right now
+• ▶ Scroll back week by week and show how much the site has changed since September
+• Ask chat: "Anything here you'd actually use? What's missing?"
+
+────────────────────────────────────────────────────────────────────────
+8. COMING NEXT                                               (1:14–1:22)
+   What we're building before launch
+────────────────────────────────────────────────────────────────────────
+COLD OPEN LINE: "Here's what has to happen before Tree Host actually launches."
+
+• The honest remaining list before launch
+• The next feature you're genuinely excited about
+• What "launch" means to you, and what has to be true before you'll take real money
+• What you want Tree Host to be in a year — and the version of that you'd be happy with
+• What would make you stop
+• The thing you won't do to make money (say it plainly — it dates well)
+• Ask chat: "What would make you switch hosts? That's my roadmap."
+
+────────────────────────────────────────────────────────────────────────
+9. LAUNCH FUND                                               (1:22–1:28)
+   Help us launch: demo.treehost.online/contribute
+────────────────────────────────────────────────────────────────────────
+COLD OPEN LINE: "If you want to help this actually launch, here's how that works."
+
+• ▶ Open demo.treehost.online/contribute and walk through it
+• The tiers: Supporter, Founder, Legend — and what backers actually get
+• What the money pays for: the machine, the domain, the tools. Be specific.
+• Say the refund promise again, plainly: if it doesn't launch, every pre-launch payment comes back 100%
+• Don't oversell. One honest ask, then move on — and say that's all you'll say about it
+• The free ways to help too: try the demo, tell a friend, join the Discord, follow the channel
+• The Creator Program: creators get a code, a page and a commission on people they bring in
+• Ask chat: "Anyone here make Minecraft content? Say the channel and I'll look after the stream."
+
+────────────────────────────────────────────────────────────────────────
+10. Q&A                                                      (1:28–end)
+    Ask anything about Tree Host in chat
+────────────────────────────────────────────────────────────────────────
+COLD OPEN LINE: "Right — anything you want to ask me. Nothing's off limits."
+
+• Read each question OUT LOUD before answering (the clip needs the question in it)
+• If chat is quiet, answer these yourself — they're real questions people ask:
+    - "Why would I use you instead of a host that's been around for years?"
+    - "What happens to my world if you shut down?"
+    - "Isn't sleeping servers just a worse product?"
+    - "How do you compete on price without being bad?"
+    - "Are you going to get bought / quit / run out of money?"
+    - "Can I run a modpack with 200 mods on $5?"
+    - "What stops someone crypto-mining on your servers?"
+    - "Why build your own panel instead of using Pterodactyl?"
+    - "How do I start something like this myself?"
+• End properly: thank people by name, say when you're next live, point at the demo once more.
+
+────────────────────────────────────────────────────────────────────────
+IF IT GOES QUIET
+────────────────────────────────────────────────────────────────────────
+• Go back to segment 4 and build another server, a different type. Always watchable.
+• Open the task board and talk through what you're doing tomorrow.
+• Read a real support question and answer it as if the person were there.
+• Never apologise for quiet chat. The replay doesn't know.
+
+────────────────────────────────────────────────────────────────────────
+MAKING THE CLIPS WORK (you're recording this)
+────────────────────────────────────────────────────────────────────────
+• Start every segment with its cold open line, after a clean 2-second pause.
+• Pause 2 seconds at the end too. Clean silence = a clean cut point.
+• Say numbers in full sentences: "404 commits in 44 days", not "yeah it's 404 now".
+• If you fumble, say the sentence again properly. The second take is the one that gets clipped.
+
+What each segment becomes:
+  1  Introduction        -> channel trailer / "about me" short
+  2  The story           -> the best Short + TikTok: "my host started as Honey Host"
+  3  Site tour           -> product clips for the site and /features
+  4  The demo server     -> "make a Minecraft server in 60 seconds" — the most reusable clip
+  5  Behind the scenes   -> dev-audience clip, LinkedIn / X
+  6  404 commits         -> "things that broke" Short, very clippable
+  7  What's new          -> a changelog Short you can repeat every week
+  8  Coming next         -> roadmap clip, pin on the channel
+  9  Launch fund         -> the one clip you can pin when someone asks how to help
+  10 Q&A                 -> one clip per good question (best value per minute)

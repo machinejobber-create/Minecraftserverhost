@@ -1,0 +1,258 @@
+{
+  "slug": "how-to-read-a-minecraft-server-crash-report",
+  "title": "How to Read a Minecraft Server Crash Report",
+  "description": "Find your crash report, read the error and the plugin name, and fix the usual causes: Java version, missing dependencies, ticking entities, memory and mods.",
+  "keywords": [
+    "how to read a minecraft server crash report",
+    "minecraft server crash report",
+    "minecraft crash-reports folder",
+    "exception in server tick loop",
+    "ticking entity crash"
+  ],
+  "published": "2026-11-21",
+  "updated": "2026-11-21",
+  "faq": [
+    {
+      "q": "Where is the crash report on a Minecraft server?",
+      "a": "In the `crash-reports` folder in your server's main folder. Files are named with the date and time, like `crash-2026-11-21_09.30.12-server.txt`. The log is in `logs/latest.log`."
+    },
+    {
+      "q": "Why is there no crash report?",
+      "a": "Many problems never create one. A plugin that fails to load, a server killed for freezing, or an out of memory stop may only show in `logs/latest.log`. Open that file and read the last red lines."
+    },
+    {
+      "q": "What does Exception in server tick loop mean?",
+      "a": "It means an error happened while the server was running its normal 20 ticks per second. It is a general message. The real cause is the Java error under it, and the first plugin or mod name in the stack trace."
+    },
+    {
+      "q": "How do I find which plugin crashed my server?",
+      "a": "Look at the lines that start with `at` in the stack trace. The first package name that is not `net.minecraft`, `org.bukkit`, `io.papermc` or `java.` belongs to the plugin. You can also remove the newest plugin and see if the crash stops."
+    },
+    {
+      "q": "What does UnsupportedClassVersionError mean?",
+      "a": "A plugin or mod was built for a newer Java than your server uses. Class file version 61 means Java 17 and 65 means Java 21. Change the server Java version or use a plugin build for your Java."
+    },
+    {
+      "q": "Is it safe to delete crash reports?",
+      "a": "Yes, once the problem is fixed. They only take space. Keep the newest one until the server runs well, in case you need to ask someone for help."
+    },
+    {
+      "q": "Can a corrupt world cause crashes?",
+      "a": "Yes. If a report says `Ticking entity` or `Ticking block entity` and the crash repeats at the same coordinates, one entity or block is corrupt. Remove it or restore a backup from before it appeared."
+    }
+  ],
+  "body": [
+    {
+      "p": "To read a Minecraft server crash report, open the newest file in the `crash-reports` folder and find the line that starts with `Description:`. Then read the first Java error under it. It usually names the plugin, mod or version that failed. If the server stopped without a report, check `logs/latest.log` and read the last red lines instead."
+    },
+    {
+      "h2": "What a crash report is"
+    },
+    {
+      "p": "When a Minecraft server hits an error it cannot recover from, it writes a text file and shuts down. That file is the **crash report**. It is long and looks scary, but you only need three small parts of it. The rest is system details that help developers."
+    },
+    {
+      "p": "Not every stop leaves a crash report. Some problems only show up in the log, and a plugin that fails while loading usually just prints an error and keeps going. So you have two places to look, and it helps to know which one to open first."
+    },
+    {
+      "table": {
+        "head": [
+          "File",
+          "Where",
+          "Use it when"
+        ],
+        "rows": [
+          [
+            "Crash report",
+            "`crash-reports/crash-2026-11-21_09.30.12-server.txt`",
+            "The server crashed and stopped on its own"
+          ],
+          [
+            "Latest log",
+            "`logs/latest.log`",
+            "A plugin failed to load, the server froze, or there is no crash report"
+          ],
+          [
+            "Older logs",
+            "`logs/2026-11-20-1.log.gz`",
+            "You need to see what happened before the last restart"
+          ],
+          [
+            "Watchdog dump",
+            "Inside `latest.log` on Paper and Purpur",
+            "The server stopped responding and was killed"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "The crash report file name has the date and time, so the newest one is the one you want. On a vanilla server, the folder is created the first time the server crashes."
+    },
+    {
+      "h2": "1. Find the right file"
+    },
+    {
+      "list": [
+        "Stop the server if it is still running, or let it finish crashing.",
+        "Open the `crash-reports` folder and pick the file with the newest time.",
+        "If there is no new file, open `logs/latest.log` and scroll to the bottom.",
+        "Do not delete anything yet. You may need the file to ask for help."
+      ]
+    },
+    {
+      "p": "On Tree Host you can open files in the **Files** tab, and the console shows the live log with warnings in yellow and errors in red. The [Your server guide](/help/servers) covers both. For big files, an SFTP app such as FileZilla is easier, and the [SFTP guide](/help/sftp) shows how."
+    },
+    {
+      "h2": "2. Read the top: the description and the error"
+    },
+    {
+      "p": "The top of a crash report looks like this. The details change, but the layout is always the same."
+    },
+    {
+      "p": "`---- Minecraft Crash Report ----`"
+    },
+    {
+      "p": "`Time: 2026-11-21 09:30:12`"
+    },
+    {
+      "p": "`Description: Exception in server tick loop`"
+    },
+    {
+      "p": "`java.lang.NullPointerException: Cannot invoke \"...\" because \"...\" is null`"
+    },
+    {
+      "p": "`    at com.example.shop.ShopListener.onClick(ShopListener.java:88)`"
+    },
+    {
+      "p": "Read it in this order:"
+    },
+    {
+      "list": [
+        "**Description** says what the server was doing: `Exception in server tick loop`, `Ticking entity`, `Ticking block entity` or `Exception ticking world`.",
+        "The first line that starts with `java.lang.` or ends in `Exception` or `Error` is the **error type**. It tells you what went wrong.",
+        "The lines that start with `at` are the **stack trace**. Read from the top down and look for a package name that matches a plugin or mod, such as `com.example.shop`."
+      ]
+    },
+    {
+      "p": "The first package name that is not `net.minecraft`, `org.bukkit`, `io.papermc` or `java.` is your suspect. In the example above, a shop plugin is the cause, so you would update or remove that plugin."
+    },
+    {
+      "h2": "3. Match the error to a fix"
+    },
+    {
+      "p": "Most crashes come from a short list of causes. Find your error here."
+    },
+    {
+      "table": {
+        "head": [
+          "What you see",
+          "What it means",
+          "What to do"
+        ],
+        "rows": [
+          [
+            "`UnsupportedClassVersionError` or `class file version 65.0`",
+            "A plugin or mod needs a newer Java than the server runs. Version 65 is Java 21, 61 is Java 17",
+            "Change the server's Java version, or use a build of the plugin made for your Java"
+          ],
+          [
+            "`InvalidPluginException` or `Could not load 'plugins/X.jar'`",
+            "A plugin file is broken or made for another server type",
+            "Download it again from its official page and check it supports your software and version"
+          ],
+          [
+            "`UnknownDependencyException` or `Unknown/missing dependency`",
+            "A plugin needs another plugin that is not installed",
+            "Install the plugin it names, for example Vault or ProtocolLib"
+          ],
+          [
+            "`Ticking entity` or `Ticking block entity`",
+            "One mob or block is broken. The report shows its type and coordinates",
+            "Remove it with a tool or restore a backup. See below"
+          ],
+          [
+            "`java.lang.OutOfMemoryError: Java heap space`",
+            "The server ran out of memory",
+            "Lower view distance, remove heavy plugins, or move to more RAM"
+          ],
+          [
+            "`Incompatible mod set!` (Fabric)",
+            "Two mods clash, or one needs a version you do not have",
+            "Read which mod needs which version and update or remove it"
+          ],
+          [
+            "`Watching Server` or `The server has stopped responding!`",
+            "One tick took far too long and the watchdog killed the server",
+            "Read the thread dump to see which plugin or task was running"
+          ]
+        ]
+      }
+    },
+    {
+      "h2": "Plugin errors"
+    },
+    {
+      "p": "Plugin errors are the most common cause on Paper and Purpur. The stack trace names the plugin, and Paper often prints a line like `Could not pass event ... to PluginName`. Update that plugin first. If the problem remains, remove its jar from the `plugins` folder and start the server. If it starts, you found the cause. Our guide to [adding plugins to a Minecraft server](/blog/how-to-add-plugins-to-a-minecraft-server) covers picking plugins that match your version."
+    },
+    {
+      "h2": "Java version errors"
+    },
+    {
+      "p": "Minecraft 1.20.5 and newer needs Java 21. Versions from 1.18 to 1.20.4 need Java 17. If you update the game but not Java, or install a plugin built for a newer Java, the log shows `UnsupportedClassVersionError`. The numbers in the message are the class file version: 61 means Java 17 and 65 means Java 21. If you changed the game version recently, see [how to change the Minecraft version of your server](/blog/how-to-change-the-minecraft-version-of-your-server)."
+    },
+    {
+      "h2": "Ticking entity and ticking block entity"
+    },
+    {
+      "p": "These mean one thing in the world is corrupt, and the server crashes each time it loads that chunk. The report has a section called `Entity being ticked` or `Block entity being ticked` with a type and an `x, y, z` position. Write down the coordinates. Fixing it means removing that one thing, or restoring a backup from before it appeared. If you have no backup, read [how to back up a Minecraft server](/blog/how-to-back-up-a-minecraft-server) and set one up straight after the fix."
+    },
+    {
+      "h2": "Out of memory"
+    },
+    {
+      "p": "`OutOfMemoryError: Java heap space` means the server needed more memory than it had. A crash report is not needed to see it, because it is in the log too. For how much memory is right, read [how much RAM a Minecraft server needs](/blog/how-much-ram-does-a-minecraft-server-need). Slow, stuttering servers that have not crashed yet are a different problem: see [how to fix Minecraft server lag](/blog/how-to-fix-minecraft-server-lag)."
+    },
+    {
+      "h2": "Mod errors on Fabric"
+    },
+    {
+      "p": "A Fabric crash report lists every installed mod under `Fabric Mods:`. Startup errors such as `Incompatible mod set!` say which mod needs which version of which other mod. Fabric also tells you when a mod is missing its required library, which is usually Fabric API. The fix is to install or update that file. If you cannot tell which mod is at fault, remove half the mods and test, then repeat with the half that fails."
+    },
+    {
+      "h2": "4. When the report is huge or confusing"
+    },
+    {
+      "list": [
+        "Search the log for the word `Caused by`. The last `Caused by` line in a chain is usually the real reason.",
+        "Ignore the `-- System Details --` section unless someone asks for it. It lists your Java version, memory and operating system.",
+        "Copy only the first 30 to 50 lines when you ask for help, plus the plugin and mod list. Do not post your IP address or a whole log with player names if you want privacy.",
+        "Try the simple fixes first: update, remove the newest plugin or mod, then restart."
+      ]
+    },
+    {
+      "h2": "5. How to stop crashes coming back"
+    },
+    {
+      "list": [
+        "Update plugins and mods when you change the Minecraft version.",
+        "Add one plugin or mod at a time and restart after each, so you know which one caused a crash.",
+        "Keep a recent backup before any big change.",
+        "Turn on automatic restart after a crash so a single failure does not leave the server down. Tree Host has a **Restart after a crash** setting in Settings, and it gives up after 3 crashes in 10 minutes so a broken plugin cannot loop forever.",
+        "Watch memory and TPS in the console so you notice trouble before it turns into a crash."
+      ]
+    },
+    {
+      "h2": "The Tree Host crash doctor"
+    },
+    {
+      "p": "If your server crashes or a plugin breaks while it starts, Tree Host shows a blue box at the top of the server. It explains what happened in plain words, for example that a plugin needs Vault or that something needs a newer Java, and gives buttons to fix it. The [troubleshooting guide](/help/troubleshooting) lists other common errors. Tree Host has not launched yet, so you can try the shared demo server once you sign in, and you can read what the dashboard does on the [features page](/features)."
+    },
+    {
+      "cta": {
+        "text": "Tree Host shows errors in red in a live console and explains crashes in plain words with its crash doctor.",
+        "primary": "See plans",
+        "demo": "Try the demo server"
+      }
+    }
+  ]
+}

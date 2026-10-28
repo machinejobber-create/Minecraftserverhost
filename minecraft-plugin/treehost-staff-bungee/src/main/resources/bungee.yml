@@ -1,0 +1,5 @@
+name: TreeHostStaff
+main: online.treehost.staff.bungee.TreeHostBungeePlugin
+version: ${project_version}
+author: plex4r
+description: Tree Host staff protection, MOTD, maintenance, and proxy staff chat for BungeeCord and Waterfall

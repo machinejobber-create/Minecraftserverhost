@@ -1,0 +1,40 @@
+data/
+team-data/
+team-data-merged-*/
+local-data/
+node_modules/
+*.log
+BuildTools.log.txt
+test-site-data/
+# Firebase service account keys are secret
+*firebase-adminsdk*.json
+tree-host-firebase.json
+/promo/demo/make/tmp/chrome/
+# Headless Chrome profiles made by the promo tools (history, cookies, login databases): never commit
+/promo/*/make/tmp/
+
+# Secrets: any .env file, anywhere (the .env.example templates are safe to commit)
+.env
+*.env
+!*.env.example
+
+# Built staging site (node tools/build-staging.js)
+/staging/
+public/overlay/now-playing.json
+
+# Stream Deck: personal paths and state on this PC
+tools/stream-deck/deck-config.json
+tools/stream-deck/deck-state.json
+
+# Private settings (Stripe test keys, Resend, admin emails). Never commit.
+test-site.env
+__pycache__/
+__pycache__/
+*.pyc
+
+promo/creator-kit/
+tools/stream-overlays/state.json
+# Chat control settings, with the YouTube and Claude API keys
+tools/stream-overlays/chat-config.json
+promo/stream-music/command.txt
+promo/stream-music/site-token.txt

@@ -1,0 +1,62 @@
+TREE HOST: DISBOARD (BUMP BOT) SERVER PROFILE
+Works on other listing sites too (Discadia, Discord.me, top.gg servers): same text and tags.
+
+==================== 1. ADD DISBOARD (once) ====================
+1. Go to https://disboard.org → Login (with Discord) → Dashboard → "Add new server" → pick Tree Host.
+2. Approve the DISBOARD bot (you need Manage Server, which you have).
+3. In Discord, run  /setup  (our bot) so DISBOARD gets access to #⏫・bump.
+4. In #⏫・bump, type  /bump  and pick the one from DISBOARD. That puts Tree Host at the top of the list.
+
+==================== 2. DASHBOARD SETTINGS ====================
+Language:  English
+Public / listed:  ON
+NSFW:  OFF
+Invite link (if it asks):  https://discord.gg/a37pbwajKd   (permanent, made by our bot's setup)
+
+==================== 3. TAGS ====================
+DISBOARD's search only looks at TAGS, not the description, so these matter most.
+Use these 5 first (add the spares if it allows more):
+
+  minecraft
+  minecraft server
+  server hosting
+  community
+  devlog
+
+Spares:  gaming, minecraft-plugins, modded-minecraft, paper, java-edition
+
+Don't add tags that aren't true (e.g. "smp" or "nitro giveaway"): people who join for something
+that isn't there leave right away, and DISBOARD can remove misleading listings.
+
+==================== 4. SHORT DESCRIPTION ====================
+(For any "summary" / short field, and for Discord's own Server Settings → Server Profile description, 120 max)
+
+Minecraft server hosting built from scratch 🌳 Devlogs, Minecraft server help and a chill community.
+
+==================== 5. DESCRIPTION ====================
+(Paste everything between the lines)
+------------------------------------------------------------
+🌳 Tree Host: Minecraft server hosting, built from scratch
+
+We're building our own Minecraft server host, and this server is where it all happens. Hang out, follow the build, and help shape Tree Host before it launches!
+
+⛏️ What you'll find here
+• A friendly Minecraft community: chat, builds and server showcases
+• Help running your own Minecraft server: plugins, mods, versions, setup
+• Devlogs and behind the scenes of building a hosting company
+• First news about Tree Host's launch, plans and features
+
+🌐 What Tree Host does
+Pick any server type (Paper, Purpur, Fabric, Vanilla, Velocity and more) and any version, and your server is running in about a minute, with a live console, one-click plugins and backups.
+
+💬 Also here: support tickets, a suggestions forum, voice channels, and a safe, moderated server.
+
+Everyone's welcome, whether you run a server or just love Minecraft. 🌱
+------------------------------------------------------------
+
+==================== 6. BUMPING RULES ====================
+• You can bump once every 2 hours. The bot posts in #⏫・bump when it's time
+  (pick 🔔 Bump Reminder in #🎭・roles to get pinged).
+• DISBOARD does NOT allow rewards for bumping (roles, giveaways, perks). Our reminder only reminds.
+• Never bump with alt accounts: DISBOARD removes listings for it.
+• Bump when your audience is online (after school/work, weekends) for the most new members.

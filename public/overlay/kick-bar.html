@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tree Host overlay: Kick bar</title>
+  <link rel="stylesheet" href="/overlay/overlay.css">
+</head>
+<body data-theme="kick">
+  <!-- OBS browser source: 1920 x 1080 (the bar sits at the bottom; the "Now: ..." segment box above it).
+       The Kick channel, live viewers, followers and the newest follower, plus the demo link and its QR code.
+       ?goal=500 adds a follower goal bar · ?demo=1 sample numbers while placing it. -->
+  <div class="topic glass" data-o-topic>
+    <span class="topic-now">Now</span>
+    <div><div class="topic-t" data-o="topic"></div><div class="topic-s" data-o="topic-sub"></div></div>
+  </div>
+  <div class="bar kb glass">
+    <div class="kb-follow">
+      <span class="k-chip k-chip-big">KICK</span>
+      <div>
+        <div class="kb-cta">Follow <b id="chan">kick.com/tree-host</b></div>
+        <div class="kb-fine" id="fine">so you know when we're live next</div>
+      </div>
+    </div>
+    <div class="kb-mid">
+      <div class="kb-latest hidden" id="latest">💚 Newest follower <b id="latest-name"></b></div>
+      <div class="kb-goal hidden" id="goal"><div class="kb-goal-t"><span>Follower goal</span><b id="goal-n"></b></div><div class="kb-goal-bar"><i id="goal-fill"></i></div></div>
+    </div>
+    <div class="stats">
+      <div class="stat kb-live" id="live-stat"><div class="n" id="viewers">–</div><div class="l"><span class="kb-dot"></span>watching</div></div>
+      <div class="stat"><div class="n" id="followers">–</div><div class="l">followers</div></div>
+    </div>
+    <div class="kb-join">
+      <div><div class="kb-join-t">Try Tree Host</div><div class="link" data-o="link">demo.treehost.online</div></div>
+      <div class="qr" data-o="qr" data-size="96"></div>
+    </div>
+  </div>
+  <script src="/qr.js"></script>
+  <script src="/overlay/overlay.js"></script>
+  <script src="/overlay/kick.js"></script>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const goal = Math.max(0, Number(Overlay.params.get('goal')) || 0);
+      const fmt = (n) => (n == null ? '–' : n >= 10000 ? `${(n / 1000).toFixed(n >= 100000 ? 0 : 1)}K` : n.toLocaleString('en-US'));
+      KickFeed.onState((d) => {
+        if (d.channel) $('chan').textContent = `kick.com/${d.channel}`;
+        $('viewers').textContent = d.live ? fmt(d.viewers ?? 0) : 'off';
+        $('live-stat').classList.toggle('on', !!d.live);
+        $('followers').textContent = fmt(d.followers);
+        if (goal && d.followers != null) {
+          $('goal').classList.remove('hidden');
+          $('goal-n').textContent = `${fmt(d.followers)} / ${fmt(goal)}`;
+          $('goal-fill').style.width = `${Math.min(100, (d.followers / goal) * 100)}%`;
+        }
+      });
+      KickFeed.onEvent((e) => {
+        if (e.type !== 'follow' || !e.user || !KickFeed.clean(e.user)) return;
+        $('latest-name').textContent = e.user;
+        $('latest').classList.remove('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>

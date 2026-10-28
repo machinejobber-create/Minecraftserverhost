@@ -1,0 +1,407 @@
+[
+ {
+  "id": "o01",
+  "ch": "cold",
+  "text": "Sixty seconds. That's how long my Minecraft server sat frozen, before its own watchdog gave up and shut it down. And I did that on purpose. Well, mostly."
+ },
+ {
+  "id": "o02",
+  "ch": "cold",
+  "text": "I wanted to know how many players my hosting startup could really handle. The target was ten thousand. Spoiler: we got nowhere near it. But what we found was a lot more useful than a big number."
+ },
+ {
+  "id": "o03",
+  "ch": "cold",
+  "text": "So let's rewind, and go through the whole thing. The setup, the tools, every stage of the test, the crash, what I changed, and what it all means for Tree Host."
+ },
+ {
+  "id": "i01",
+  "ch": "intro",
+  "text": "If you're new here, this is Tree Host. It's a Minecraft server host I'm building from scratch. You pick a plan, choose your server type and version, and you're playing in a couple of minutes, with plugins, backups and a live console built in."
+ },
+ {
+  "id": "i02",
+  "ch": "intro",
+  "text": "There's just one problem. Tree Host isn't live yet. To host everyone's servers properly, we need a real dedicated server, and that costs money we don't have yet. So right now, everything runs on my home PC."
+ },
+ {
+  "id": "i03",
+  "ch": "intro",
+  "text": "Before spending money on hardware, I want to test everything I can test right now. How fast it is, where it breaks, and what needs fixing before anyone trusts it with their world."
+ },
+ {
+  "id": "i04",
+  "ch": "intro",
+  "text": "A quick note. The narration is an AI voice, so I can spend my time building instead of recording. Everything on screen is real, and every number comes from the recorded test runs. If you want to hear the real me, I build Tree Host live on Twitch."
+ },
+ {
+  "id": "i05",
+  "ch": "intro",
+  "text": "And to be completely clear: the players in this test are simulated. They're bots, not real people. This is a test of my development setup, not a promise of what a launched server will handle. I'll explain exactly what the bots do, so you can judge the results yourself."
+ },
+ {
+  "id": "i06",
+  "ch": "intro",
+  "text": "Some of the ideas for this video came from a Reddit thread. Someone suggested a timed demo, from creating a server to a player joining, and then a restart. They also asked to see the tick rate, CPU, memory and disconnects, right next to the server specs, and how long each test ran. So that's all in here."
+ },
+ {
+  "id": "t01",
+  "ch": "timed",
+  "text": "Let's start with that timed demo. This is a throwaway copy of Tree Host on my PC. I'm making a Paper server, version one point twenty one point four, with two gigabytes of memory, the same as the Sapling plan. I'm turning online mode off, so my simulated player can join, because bots don't have Minecraft accounts. The clock starts the moment I click create."
+ },
+ {
+  "id": "t02",
+  "ch": "timed",
+  "text": "First, Tree Host downloads Paper, and gets the right version of Java ready. That took just under a minute."
+ },
+ {
+  "id": "t03",
+  "ch": "timed",
+  "text": "Then the very first start. Minecraft has to generate a brand new world, and on this ten year old PC, that took about two minutes. You can watch it count up in the console."
+ },
+ {
+  "id": "t04",
+  "ch": "timed",
+  "text": "Three minutes and six seconds after clicking create, the server is up, and my simulated player is in. You can see it join, right there in the console."
+ },
+ {
+  "id": "t05",
+  "ch": "timed",
+  "text": "Now, a restart. Tree Host stops the server safely, saving the world first, and starts it again. Stopping took about seventeen seconds, starting took about a minute, and the player was back in after one minute and twenty seconds."
+ },
+ {
+  "id": "t05b",
+  "ch": "timed",
+  "text": "Both of those should be a lot faster on a modern server. But these are the real numbers from this machine, and now there's a baseline to beat. The whole time, the server ran in its own container, and everything you saw, the console, the restart button, the live status, is the same dashboard customers use."
+ },
+ {
+  "id": "t06",
+  "ch": "timed",
+  "text": "So what does that setup cost to run? The Sapling plan is five dollars a month. And the dedicated server we plan to launch on costs seventy seven dollars a month, with an eight core Ryzen processor and sixty four gigabytes of memory. That machine is what the launch fund is for."
+ },
+ {
+  "id": "s01",
+  "ch": "setup",
+  "text": "Now, the stress test. First, the machine. It's my home PC, the same one running the Tree Host tester site right now. An Intel i7 sixty seven hundred from twenty fifteen. Four cores, and thirty two gigabytes of memory."
+ },
+ {
+  "id": "s02",
+  "ch": "setup",
+  "text": "That's a ten year old desktop processor. The dedicated server we want to launch on is much newer and much faster per core, which matters a lot for Minecraft. So keep that in mind for every number you're about to see."
+ },
+ {
+  "id": "s03",
+  "ch": "setup",
+  "text": "The Minecraft server is Paper, version one point twenty one point four. It gets eight gigabytes of memory, and the default view distance of ten chunks. No special tuning, no performance mods."
+ },
+ {
+  "id": "s04",
+  "ch": "setup",
+  "text": "Here's what I'm measuring. TPS, the ticks per second. Milliseconds per tick. How much CPU the server uses, and how much the whole PC uses. Memory. How many bots get in, how many fail, and how many get dropped. And the clock, so you can see how long each stage really lasted."
+ },
+ {
+  "id": "s05",
+  "ch": "setup",
+  "text": "TPS is the big one. A Minecraft server runs twenty ticks every second. Every tick, it moves mobs, grows crops, runs redstone, and handles every player. So each tick gets fifty milliseconds."
+ },
+ {
+  "id": "s06",
+  "ch": "setup",
+  "text": "If a tick takes longer than fifty milliseconds, the server can't fit twenty of them into a second, so TPS drops. And when TPS drops, everyone feels it. Mobs freeze, blocks take a moment to break, and the whole world feels like it's moving through syrup."
+ },
+ {
+  "id": "s06b",
+  "ch": "setup",
+  "text": "Why does the speed of each core matter so much? A Minecraft server does almost all of its game work on one main thread. Extra cores help with things like loading chunks and networking, but every tick still runs on one core. So a processor with lots of slow cores can still lag, while fewer, faster cores run smoothly."
+ },
+ {
+  "id": "s07",
+  "ch": "setup",
+  "text": "And some safety rules. I only test my own server, on my own PC. The test climbs in stages, and it stops by itself if TPS stays below ten for twenty seconds, if too many bots fail to join, or if the PC runs low on memory."
+ },
+ {
+  "id": "s07b",
+  "ch": "setup",
+  "text": "To make the test possible, I changed exactly three settings on the test server. Online mode off, because bots don't have Minecraft accounts. The connection throttle off, because every bot connects from the same address. And network compression off, so the bots don't spend the PC's CPU unzipping data. Nothing else was touched."
+ },
+ {
+  "id": "b01",
+  "ch": "bots",
+  "text": "Now, the bots. You can't get hundreds of real people online at the same moment, so I needed simulated players. There are popular bot libraries for Minecraft, but they simulate a lot of the game for every single bot. Run a few hundred of them, and they'd use up the whole PC before the server even broke a sweat."
+ },
+ {
+  "id": "b02",
+  "ch": "bots",
+  "text": "So I wrote my own, as small as possible. Each bot speaks the real Minecraft one point twenty one point four protocol. It connects, says hello like a real client, and logs in with its own name."
+ },
+ {
+  "id": "b03",
+  "ch": "bots",
+  "text": "Then the server treats it exactly like a player. It sends the bot the world around spawn, chunk by chunk, and the bot confirms each batch. It keeps track of the bot, and every so often it asks, are you still there? The bot always answers."
+ },
+ {
+  "id": "b04",
+  "ch": "bots",
+  "text": "Here's what the bots don't do. They don't move, chat, break blocks, or render anything. They all stand still at spawn. So this test measures how many connected players a server can hold, not a busy survival world. Real players running around and loading new chunks are much heavier."
+ },
+ {
+  "id": "b05",
+  "ch": "bots",
+  "text": "And one more thing that matters. The bots run on the same PC as the server. So as the test grows, the bots and the server fight over the same four cores. Remember that when you see the CPU numbers."
+ },
+ {
+  "id": "b06",
+  "ch": "bots",
+  "text": "Here's the plan. Twenty five new players every second, then hold each stage for a full minute, and record everything every five seconds. One hundred, two hundred and fifty, four hundred, five hundred, and up, until something gives."
+ },
+ {
+  "id": "r01",
+  "ch": "run",
+  "text": "Let's go. This is a replay of the recorded data, sped up so it fits. On the left is the real server console. On the right are the numbers. First, the baseline, with nobody online."
+ },
+ {
+  "id": "r02",
+  "ch": "run",
+  "text": "TPS is a perfect twenty. Each tick takes less than half a millisecond, because there's almost nothing to do. The server is using a tenth of one core. The whole PC sits around a quarter busy, mostly from everything else running on it."
+ },
+ {
+  "id": "r03",
+  "ch": "run",
+  "text": "Stage one. One hundred players. Watch the console, they pour in, twenty five a second. All one hundred are in after about six seconds. Not a single failed join."
+ },
+ {
+  "id": "r04",
+  "ch": "run",
+  "text": "TPS stays at a perfect twenty. Ticks now take about ten milliseconds, out of the fifty they're allowed. Memory went up to about three point three gigabytes. Honestly? That's easy for it."
+ },
+ {
+  "id": "r05",
+  "ch": "run",
+  "text": "Stage two. Two hundred and fifty players. Again, every single one gets in. TPS? Still twenty. Ticks are taking about thirty milliseconds now. Still under the limit, but that's more than half the budget gone."
+ },
+ {
+  "id": "r06",
+  "ch": "run",
+  "text": "But look at the whole PC. It peaked at ninety six percent. The server itself is only using a bit more than one core on average, but the bots, the server, and everything else are now filling all four. We're right at the edge."
+ },
+ {
+  "id": "r06b",
+  "ch": "run",
+  "text": "And memory? It's not the problem. Even at five hundred players, this server used about six and a half gigabytes, out of eight. The CPU runs out long before memory does."
+ },
+ {
+  "id": "r07",
+  "ch": "run",
+  "text": "Stage three. Four hundred players. They all connect, and then the console starts printing warnings. Can't keep up. Is the server overloaded?"
+ },
+ {
+  "id": "r07b",
+  "ch": "run",
+  "text": "That message means the server has fallen behind. It wanted to run twenty ticks every second, but it couldn't fit them in, so it gives up on the ticks it missed and carries on. For players, that feels like lag spikes and rubber banding."
+ },
+ {
+  "id": "r08",
+  "ch": "run",
+  "text": "Ticks now take about eighty milliseconds on average. That's longer than the fifty they're allowed, so TPS drops to somewhere between eight and fourteen. Every bot is still connected. Nobody got kicked. But every one of them would feel the lag."
+ },
+ {
+  "id": "r09",
+  "ch": "run",
+  "text": "Stage four. Five hundred players. Ticks take over a hundred milliseconds, sometimes nearly two hundred. TPS falls as low as five. That's a quarter of normal speed."
+ },
+ {
+  "id": "r10",
+  "ch": "run",
+  "text": "TPS stays below ten for more than twenty seconds, so the test stops itself. And this time, the bots leave gradually, fifty a second. I'll explain why in a moment. The whole run took about five minutes, and every stage was held for one full minute."
+ },
+ {
+  "id": "r11",
+  "ch": "run",
+  "text": "So, the summary of run two. Up to two hundred and fifty, a perfect twenty TPS. At four hundred, it lags badly. At five hundred, it's barely playable. And through all of it, zero failed joins and zero dropped players."
+ },
+ {
+  "id": "r11b",
+  "ch": "run",
+  "text": "And since someone asked about test duration: each stage was held for one full minute, and the numbers were recorded every five seconds. That's long enough to see whether a stage settles or keeps getting worse, but it isn't hours. A long soak test, with players connected for an hour or more, is on the list for the real hardware."
+ },
+ {
+  "id": "c01",
+  "ch": "crash",
+  "text": "Now, the crash from the start of the video. That was run one, the first time I ever ran this test. It had a rule to stop if TPS fell too low. But back then, the tool read Paper's one minute TPS average, which reacts slowly. And once the server was overloaded, that number stopped updating at all."
+ },
+ {
+  "id": "c02",
+  "ch": "crash",
+  "text": "So the test kept climbing, past five hundred, aiming for a thousand. The server was already drowning. The console said it was running more than seventy seconds behind. Two hundred and twenty bots never managed to get in, and twenty nine were dropped."
+ },
+ {
+  "id": "c03",
+  "ch": "crash",
+  "text": "At about seven hundred and fifty connected players, that stage ended. And the tool did something that seemed completely harmless. It disconnected all of them at the same moment."
+ },
+ {
+  "id": "c04",
+  "ch": "crash",
+  "text": "Here's the problem. When a player leaves, the server saves their data to disk. Their inventory, their position, their stats. And it does that on the main game thread, the same thread that runs every tick."
+ },
+ {
+  "id": "c05",
+  "ch": "crash",
+  "text": "Seven hundred and fifty saves, one after another, on a server that was already far behind. The game thread got stuck, and stopped ticking."
+ },
+ {
+  "id": "c06",
+  "ch": "crash",
+  "text": "Paper has a watchdog that notices when that happens. Ten seconds in, it printed a warning. Then fifteen. Twenty. Thirty. It kept counting, and the server never recovered."
+ },
+ {
+  "id": "c07",
+  "ch": "crash",
+  "text": "At sixty seconds, the watchdog decided the server had stopped responding, and shut it down. On a real server, that's everyone kicked, and a restart before anyone can play again."
+ },
+ {
+  "id": "c08",
+  "ch": "crash",
+  "text": "The fixes were simple. The tool now lets players leave gradually, fifty a second, instead of all at once. And it now works out TPS from the last five seconds of tick times, so the stop rule reacts in time. The second run ended cleanly."
+ },
+ {
+  "id": "c09",
+  "ch": "crash",
+  "text": "Would seven hundred and fifty real players ever leave in the same second? It's not impossible, a proxy crash or a network drop could do it. And that's exactly why you break things on purpose before launch, instead of finding out on a busy Friday night."
+ },
+ {
+  "id": "v01",
+  "ch": "change",
+  "text": "Next, what I changed. The most common advice for a laggy server is to lower the view distance, so the server has fewer chunks to send and fewer chunks to keep ticking. So I ran the exact same test again, with the view distance and simulation distance turned down from ten to six."
+ },
+ {
+  "id": "v02",
+  "ch": "change",
+  "text": "With the view distance at six, two hundred and fifty players still averaged almost twenty TPS, though it dipped once to sixteen. At four hundred players, ticks took about sixty seven milliseconds instead of eighty one, so TPS averaged about fifteen, instead of thirteen."
+ },
+ {
+  "id": "v03",
+  "ch": "change",
+  "text": "At five hundred, it was still too slow, averaging just under ten TPS. So the lower view distance made the server work roughly fifteen to twenty percent less hard under heavy load. It helped. But it didn't move the line where the server stops being playable."
+ },
+ {
+  "id": "v04",
+  "ch": "change",
+  "text": "That's a useful lesson. Settings can buy you some headroom, but they can't replace a faster processor. And for players, a shorter view distance means seeing less of the world. So it's a trade off, not free performance."
+ },
+ {
+  "id": "p01",
+  "ch": "plans",
+  "text": "But nobody gets eight gigabytes and a whole PC to themselves. On Tree Host, every server runs in its own container, with its plan's limits. So what does a real plan actually hold? I ran the same server, with the same world, inside the exact limits Tree Host gives a customer."
+ },
+ {
+  "id": "p02",
+  "ch": "plans",
+  "text": "First, Sapling. One CPU core and two gigabytes of memory. Up to fifty players, a perfect twenty TPS. At a hundred, it averaged nineteen point eight. At a hundred and fifty, it averaged eighteen, but dipped as low as eleven. And at two hundred and fifty, it fell to around eleven."
+ },
+ {
+  "id": "p03",
+  "ch": "plans",
+  "text": "Then Oak. Two cores and four gigabytes. A perfect twenty TPS, all the way to a hundred and fifty players. At two hundred and fifty, it averaged about seventeen, with dips to eight. And at four hundred, it collapsed to around five."
+ },
+ {
+  "id": "p04",
+  "ch": "plans",
+  "text": "Here's the interesting part. On both plans, memory was nowhere near the limit. Sapling used about one point two gigabytes out of two, and Oak used about two and a half out of four. The CPU limit is what ran out. From a hundred and fifty players on, Sapling sat at exactly one full core, the most it's allowed."
+ },
+ {
+  "id": "p05",
+  "ch": "plans",
+  "text": "So should you put a hundred players on a Sapling server? No. Our plan pages say about one to five players for Sapling, and five to twenty for Oak, and that's on purpose. Real players explore, generate new chunks, build farms, and run plugins. Each of those costs far more than a bot standing still. The plan sizes leave room for all of that."
+ },
+ {
+  "id": "p06",
+  "ch": "plans",
+  "text": "One honest note. My first Oak attempt froze partway through, because the server's main thread got stuck waiting on a network connection. I ran it twice more, and it didn't happen again. But it's on my list to keep an eye on."
+ },
+ {
+  "id": "m01",
+  "ch": "meaning",
+  "text": "So, what does all of this mean? Here's every run side by side. On this PC, one Paper server held two hundred and fifty connected players with a perfect twenty TPS. At four hundred, it lagged. And ten thousand was never close."
+ },
+ {
+  "id": "m01b",
+  "ch": "meaning",
+  "text": "The full server: two hundred and fifty players at a perfect twenty. With a lower view distance: about the same line, with a bit more headroom under heavy load. The Oak plan: a hundred and fifty. Sapling: a hundred. And the crash run showed that how players leave matters just as much as how they join."
+ },
+ {
+  "id": "m02",
+  "ch": "meaning",
+  "text": "Is two hundred and fifty the limit for Tree Host? Not exactly. The bots were using the same CPU as the server. The processor is ten years old. And the bots stand still, which is easier than real players, who explore and load new chunks."
+ },
+ {
+  "id": "m03",
+  "ch": "meaning",
+  "text": "Those things pull in different directions. A faster processor, with the bots on another machine, would hold more. Real players moving around would hold fewer. That's why I'm not going to turn this into a big promise."
+ },
+ {
+  "id": "m04",
+  "ch": "meaning",
+  "text": "What I do have now is a tool, and a method. Same stages, same rules, same measurements. When Tree Host gets its real server, I'll run this exact test again, and we'll compare the numbers. Honestly, I'm curious too."
+ },
+ {
+  "id": "m04b",
+  "ch": "meaning",
+  "text": "And if you run a Minecraft server yourself, here's what this test says. Pick hardware with fast cores, not just lots of them. Pre-generate your world, so the server isn't building new chunks while people play. Lower the view distance if you need a little headroom. And watch the milliseconds per tick, not just TPS, because tick time warns you before TPS starts to drop."
+ },
+ {
+  "id": "m05",
+  "ch": "meaning",
+  "text": "And what about ten thousand? No single Minecraft server handles ten thousand players. The biggest networks spread players across lots of servers, connected by a proxy like Velocity or BungeeCord. Lobby here, survival there, minigames somewhere else."
+ },
+ {
+  "id": "m06",
+  "ch": "meaning",
+  "text": "Tree Host already supports that. You can put a proxy in front of your servers, and build a whole network. So the real question isn't one giant server, it's how many good servers one machine can run. And that's the next test."
+ },
+ {
+  "id": "l01",
+  "ch": "launch",
+  "text": "So where does Tree Host go from here? The path looks like this. Finish development. Get the production server. Run a closed beta with real players. And then, launch."
+ },
+ {
+  "id": "l02",
+  "ch": "launch",
+  "text": "Right now, we're between steps one and two. The software works, as you've seen. What's missing is the hardware to host your servers properly, and not on my home PC."
+ },
+ {
+  "id": "l03",
+  "ch": "launch",
+  "text": "If you want to help get it there, there's a launch fund on the demo site. Everyone who backs it gets a founder badge, on every Tree Host server, forever. It's cosmetic, it just says you were here first."
+ },
+ {
+  "id": "l04",
+  "ch": "launch",
+  "text": "And if you work in hosting or infrastructure, and you'd like to help an early Minecraft host get started, with server credits, a discounted dedicated server, or a partnership, I'd really like to hear from you. Links are in the description."
+ },
+ {
+  "id": "l05",
+  "ch": "launch",
+  "text": "Whatever happens, I'll keep sharing the real numbers as we go, including the bad ones. That's the whole point of building this in the open."
+ },
+ {
+  "id": "e01",
+  "ch": "outro",
+  "text": "And now I want to hear from you. What would you need to see before you'd trust Tree Host with your own server? A longer test? Real players? A test on the real hardware? Tell me in the comments. Your answers decide the next test."
+ },
+ {
+  "id": "e02",
+  "ch": "outro",
+  "text": "You can try the dashboard yourself right now, at demo dot treehost dot online. And if you want to watch the next test live, and suggest what to break, come hang out on Twitch."
+ },
+ {
+  "id": "e02b",
+  "ch": "outro",
+  "text": "Quick recap. Two hundred and fifty connected players on a ten year old home PC, with a perfect tick rate. A hundred and fifty on our Oak plan, and a hundred on Sapling. One crash, found and fixed. And a test I can now run again on real hardware."
+ },
+ {
+  "id": "e03",
+  "ch": "outro",
+  "text": "Thanks for watching. Subscribe if you want to see what happens on real hardware. See you in the next one."
+ }
+]

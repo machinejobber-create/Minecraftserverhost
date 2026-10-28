@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stress test: graphics</title>
+<style>
+  :root { --bg: #0b110d; --panel: #142019; --panel2: #18261d; --border: #23342a; --text: #e8efe9; --muted: #93a398; --accent: #46c37b; --accent2: #7beaa6; --red: #ff7a6b; --warn: #f5b50a;
+    --mono: "Cascadia Mono", Consolas, "JetBrains Mono", ui-monospace, monospace; --sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--text); font-family: var(--sans); }
+  body.alpha { background: transparent; }
+  #stage { position: absolute; inset: 0; }
+  .bg { position: absolute; inset: 0; background:
+      radial-gradient(900px 600px at 18% 12%, rgba(70, 195, 123, .16), transparent 70%),
+      radial-gradient(800px 600px at 85% 90%, rgba(70, 195, 123, .10), transparent 70%),
+      linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px) 0 0 / 64px 64px,
+      linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px) 0 0 / 64px 64px, var(--bg); }
+  .brand { position: absolute; left: 64px; top: 52px; display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 30px; opacity: .9; }
+  .brand img { width: 44px; height: 44px; }
+  .tag { position: absolute; right: 64px; top: 58px; color: var(--muted); font: 600 22px var(--sans); letter-spacing: 3px; text-transform: uppercase; }
+  .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .eyebrow { color: var(--accent); font-weight: 800; letter-spacing: 5px; text-transform: uppercase; font-size: 30px; margin-bottom: 18px; }
+  .huge { font-size: 230px; font-weight: 900; letter-spacing: -8px; line-height: 1; }
+  .big { font-size: 120px; font-weight: 900; letter-spacing: -4px; line-height: 1; }
+  .h1 { font-size: 84px; font-weight: 850; letter-spacing: -2px; line-height: 1.05; }
+  .h2 { font-size: 56px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
+  .sub { font-size: 40px; color: var(--muted); font-weight: 500; line-height: 1.35; }
+  .green { color: var(--accent2); }
+  .red { color: var(--red); }
+  .note { position: absolute; right: 64px; bottom: 44px; color: var(--muted); font-size: 22px; font-style: italic; }
+  /* receipt */
+  .receipt { width: 1000px; background: #f4f1e8; color: #23261f; border-radius: 10px; padding: 52px 60px 70px; font-family: var(--mono); font-size: 36px;
+    box-shadow: 0 50px 120px rgba(0,0,0,.55); text-align: left;
+    -webkit-mask: radial-gradient(circle 12px at 50% 100%, transparent 98%, #000) 0 0 / 30px 100% repeat-x; }
+  .r-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px dashed #b9b5a6; padding-bottom: 22px; margin-bottom: 18px; }
+  .r-head b { font-family: var(--sans); font-size: 40px; display: flex; gap: 12px; align-items: center; }
+  .r-head span { color: #6b6f63; font-size: 22px; text-transform: uppercase; letter-spacing: 1px; text-align: right; }
+  .r-row { display: flex; align-items: baseline; gap: 14px; margin: 18px 0; }
+  .r-row .d { flex: 1; border-bottom: 3px dotted #b9b5a6; transform: translateY(-8px); }
+  .r-row.small { font-size: 28px; color: #6b6f63; margin: 6px 0 18px; }
+  .r-row.total { font-weight: 800; }
+  .r-rule { border-top: 5px double #9a967f; margin: 26px 0; }
+  /* cards and tiles */
+  .card { background: var(--panel); border: 2px solid var(--border); border-radius: 28px; padding: 44px 48px; box-shadow: 0 30px 80px rgba(0,0,0,.4); }
+  .tiles { display: grid; grid-template-columns: repeat(2, 640px); gap: 30px; margin-top: 50px; }
+  .tile { background: var(--panel); border: 2px solid var(--border); border-radius: 24px; padding: 34px 38px; text-align: left; display: flex; gap: 28px; align-items: center; }
+  .tile .ico { width: 92px; height: 92px; border-radius: 22px; background: rgba(70,195,123,.14); display: grid; place-items: center; flex: none; }
+  .tile .ico svg { width: 52px; height: 52px; stroke: var(--accent2); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tile b { display: block; font-size: 40px; }
+  .tile span { color: var(--muted); font-size: 28px; }
+  /* terminal */
+  .term { position: absolute; left: 160px; top: 120px; width: 1600px; height: 860px; background: #0c0f0d; border: 2px solid #26332b; border-radius: 18px; overflow: hidden; box-shadow: 0 50px 120px rgba(0,0,0,.6); }
+  .term-bar { height: 56px; background: #151b17; display: flex; align-items: center; gap: 12px; padding: 0 22px; border-bottom: 2px solid #222c25; }
+  .term-bar i { width: 16px; height: 16px; border-radius: 50%; display: inline-block; }
+  .term-bar span { margin-left: 16px; color: #93a398; font: 600 22px var(--sans); }
+  .term-body { position: absolute; left: 0; right: 0; top: 56px; bottom: 0; padding: 22px 30px; font: 25px/1.55 var(--mono); color: #cfd8d2; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+  .term-body div { white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+  .ts { color: #5f7066; }
+  .ok { color: #7beaa6; font-weight: 700; }
+  .cursor { display: inline-block; width: 14px; height: 28px; background: #7beaa6; vertical-align: -5px; }
+  /* bars */
+  .bar-row { display: grid; grid-template-columns: 380px 1fr; align-items: center; gap: 30px; margin: 34px 0; text-align: left; }
+  .bar-row b { font-size: 38px; }
+  .bar-row small { display: block; color: var(--muted); font-size: 26px; font-weight: 500; margin-top: 4px; }
+  .track { position: relative; height: 84px; }
+  .cap { position: absolute; left: 0; top: -14px; bottom: -14px; border: 3px dashed rgba(232,239,233,.55); border-radius: 12px; }
+  .cap-label { position: absolute; top: -52px; color: var(--muted); font-size: 24px; white-space: nowrap; }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 10px; }
+  .fill span { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-weight: 800; font-size: 32px; color: #05200f; white-space: nowrap; }
+  /* lower thirds (transparent) */
+  .lower { position: absolute; left: 80px; bottom: 90px; display: flex; align-items: center; gap: 26px; background: rgba(11,17,13,.92); border: 2px solid rgba(70,195,123,.6); border-radius: 22px; padding: 26px 38px; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+  .lower img { width: 70px; height: 70px; }
+  .lower b { display: block; font-size: 46px; }
+  .lower span { color: var(--accent2); font-size: 34px; font-weight: 700; font-family: var(--mono); }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+const LOGO = '../../../public/brand/tree-host-icon.svg';
+const $ = (s, r = document) => r.querySelector(s);
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const easeInOut = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+/** 0..1 progress of an animation that starts at `start` seconds and lasts `len`. */
+const k = (t, start, len = .7) => easeOut(clamp((t - start) / len));
+const show = (el, p, dy = 40) => { if (!el) return; el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; };
+const pop = (el, p) => { el.style.opacity = p; el.style.transform = `scale(${.85 + .15 * p})`; };
+const usd = (v, dec = 2) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+const ICON = {
+  cpu: '<svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>',
+  ram: '<svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="10" rx="1.5"/><path d="M6 10v4M10 10v4M14 10v4M18 10v4M5 17v2M19 17v2"/></svg>',
+  disk: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 14h18M7 17h.01M11 17h.01"/></svg>',
+  shield: '<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+  server: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>',
+  globe: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>',
+  scale: '<svg viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3.5 3.5 0 006 0zM19 7l-3 7a3.5 3.5 0 006 0z"/></svg>',
+};
+const frame = (inner, { tag = '', note = '' } = {}) => `<div class="bg"></div><div class="brand"><img src="${LOGO}" alt="">Tree Host</div>${tag ? `<div class="tag">${tag}</div>` : ''}${inner}${note ? `<div class="note">${note}</div>` : ''}`;
+
+// ---------------------------------------------------------------------------------------------------------------
+// Each scene: dur = clip length (seconds), anim = how long it moves (the rest holds still), html, render(t).
+const SCENES = {};
+</script>
+<script src="data.js"></script>
+<script src="stscenes.js"></script>
+<script src="stscenes2.js"></script>
+<script>
+const OVERLAYS = window.ST_OVERLAYS || {};
+
+let current = null;
+window.loadScene = (id) => {
+  const sc = SCENES[id];
+  document.body.classList.remove('alpha');
+  const [w, h] = sc.vertical ? [1080, 1920] : [1920, 1080];
+  for (const el of [document.documentElement, document.body]) { el.style.width = w + 'px'; el.style.height = h + 'px'; }
+  $('#stage').innerHTML = sc.html();
+  if (sc.setup) sc.setup();
+  current = sc;
+  return { dur: sc.dur, anim: sc.anim, vertical: !!sc.vertical };
+};
+window.renderAt = (t) => current.render(t);
+window.loadOverlay = (id) => { document.body.classList.add('alpha'); $('#stage').innerHTML = OVERLAYS[id]; };
+window.SCENE_IDS = Object.keys(SCENES);
+window.OVERLAY_IDS = Object.keys(OVERLAYS);
+</script>
+</body>
+</html>

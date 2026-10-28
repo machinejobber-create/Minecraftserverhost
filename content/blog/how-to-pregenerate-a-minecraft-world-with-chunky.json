@@ -1,0 +1,268 @@
+{
+  "slug": "how-to-pregenerate-a-minecraft-world-with-chunky",
+  "title": "How to Pre-Generate a Minecraft World With Chunky",
+  "description": "Pre-generate your Minecraft world with the Chunky plugin to stop exploration lag. Exact commands, radius sizes, time estimates and fixes for common problems.",
+  "keywords": [
+    "how to pregenerate a minecraft world",
+    "chunky pregenerator",
+    "chunky commands",
+    "/chunky start",
+    "minecraft world border pregeneration"
+  ],
+  "published": "2026-11-19",
+  "updated": "2026-11-19",
+  "faq": [
+    {
+      "q": "What does pre-generating a Minecraft world do?",
+      "a": "It creates and saves chunks ahead of time, so the server reads them from disk instead of building them while a player explores. That removes the lag spikes caused by new terrain."
+    },
+    {
+      "q": "What is the Chunky command to start pre-generation?",
+      "a": "Set the area with `/chunky radius 5000` (or `/chunky worldborder`), then run `/chunky start`. Use `/chunky progress` to check it and `/chunky pause` to stop."
+    },
+    {
+      "q": "How big should I pre-generate?",
+      "a": "For a small survival server, a radius of 2,500 to 5,000 blocks is plenty. A radius of 5,000 is about 390,000 chunks, so check your disk space and time first."
+    },
+    {
+      "q": "Does Chunky work on Fabric, Forge and NeoForge?",
+      "a": "Yes. Chunky has a plugin for Paper, Purpur, Spigot and Folia, and mod versions for Fabric, Forge and NeoForge. The commands are the same."
+    },
+    {
+      "q": "Can I pause Chunky and carry on later?",
+      "a": "Yes. Run `/chunky pause` to stop and save your place. After a pause or a server restart, run `/chunky continue` to resume."
+    },
+    {
+      "q": "Is the vanilla world border radius or diameter?",
+      "a": "Diameter. `/worldborder set 10000` makes a border 10,000 blocks wide, which is a Chunky radius of 5000."
+    },
+    {
+      "q": "Does pre-generating overwrite my builds?",
+      "a": "No. Chunky only creates chunks that do not exist yet. Saved chunks, including your builds, are left alone."
+    }
+  ],
+  "body": [
+    {
+      "p": "To pre-generate a Minecraft world, install the Chunky plugin (or mod), set a world border, then run `/chunky radius 5000` and `/chunky start`. Chunky builds every chunk in that area ahead of time, so players never wait for new terrain and exploring stops causing lag. Pause with `/chunky pause`, resume with `/chunky continue`. Do it before your players arrive."
+    },
+    {
+      "h2": "What pre-generating a world means"
+    },
+    {
+      "p": "A Minecraft world is made of chunks, which are columns 16 by 16 blocks wide. The server only creates a chunk the first time a player gets close to it. Creating terrain, caves, structures and mobs is heavy work, and the server does it in the same loop that handles everything else."
+    },
+    {
+      "p": "That is why a server can feel smooth in your base and then stutter when someone flies over new land with an elytra. Pre-generating moves that work to a time you choose. Chunky walks over the area, loads each chunk, lets the game generate it and saves it. Later, when a player arrives, the server just reads the chunk from disk."
+    },
+    {
+      "p": "If your server already lags for other reasons, start with [how to fix Minecraft server lag](/blog/how-to-fix-minecraft-server-lag) and [what TPS means](/blog/what-is-tps-in-minecraft). Pre-generation fixes one specific cause: chunk generation spikes."
+    },
+    {
+      "h2": "Why it helps"
+    },
+    {
+      "list": [
+        "**Less lag while exploring.** Fast travel (elytra, boats on ice, horses) no longer forces the server to build terrain on the spot.",
+        "**A steady TPS.** Chunk generation is one of the biggest spikes in the tick. With the terrain already saved, the spikes go away.",
+        "**Fewer surprises with a world border.** You pick a size, fill it, and everyone knows how big the world is.",
+        "**Better first impressions.** On launch day, 20 players spreading out in different directions would otherwise all trigger generation at once."
+      ]
+    },
+    {
+      "p": "It does not make the world run faster in other ways. Redstone, mobs and hoppers cost the same as before. See [view distance vs simulation distance](/blog/view-distance-vs-simulation-distance-minecraft-server) for settings that lower that load."
+    },
+    {
+      "h2": "1. Install Chunky"
+    },
+    {
+      "list": [
+        "Chunky is a free plugin for Paper, Purpur, Spigot and Folia. It also has Fabric, Forge and NeoForge mod versions. Pick the one that matches your server software.",
+        "On Tree Host, open your server, go to the **Plugins** tab (**Mods** on Fabric, Forge and NeoForge) and click **Browse plugins**. Search for Chunky. Tree Host searches Modrinth and only shows versions that work on your server.",
+        "Install it and **restart** the server so it loads. You can read more about this in the [servers guide](/help/servers).",
+        "Check it loaded: type `/chunky` in the console. You should see its help text."
+      ]
+    },
+    {
+      "p": "Not sure which software you run? [Paper vs Purpur vs Fabric](/blog/paper-vs-purpur-vs-fabric) explains the choices, and [how to add plugins](/blog/how-to-add-plugins-to-a-minecraft-server) covers installing from a jar file."
+    },
+    {
+      "h2": "2. Set a world border first"
+    },
+    {
+      "p": "Without a limit, players can walk forever and the world file keeps growing. Decide the size now. In the console, or in game as an op, run:"
+    },
+    {
+      "list": [
+        "`/worldborder center 0 0` puts the border in the middle of the world.",
+        "`/worldborder set 10000` makes the border 10,000 blocks wide. That is a radius of 5,000 blocks from the center."
+      ]
+    },
+    {
+      "p": "The vanilla `/worldborder set` command takes a **diameter**. Chunky's `/chunky radius` takes a **radius**. Mixing them up is the most common mistake: a border of 10000 matches a Chunky radius of 5000."
+    },
+    {
+      "h2": "3. Choose the area and start"
+    },
+    {
+      "p": "Run these commands one at a time. You can type them in the Tree Host console without the slash."
+    },
+    {
+      "table": {
+        "head": [
+          "Command",
+          "What it does"
+        ],
+        "rows": [
+          [
+            "`/chunky world world`",
+            "Picks the world to fill. Use `world_nether` or `world_the_end` for the other dimensions on Paper."
+          ],
+          [
+            "`/chunky center 0 0`",
+            "Sets the middle of the area. With no numbers it uses where you stand (in game only)."
+          ],
+          [
+            "`/chunky radius 5000`",
+            "Sets the radius in blocks. `5k` means 5,000, and `300c` means 300 chunks."
+          ],
+          [
+            "`/chunky shape square`",
+            "Square or circle. A square matches the world border exactly."
+          ],
+          [
+            "`/chunky worldborder`",
+            "Copies the center and radius from the world border, so you can skip the three commands above."
+          ],
+          [
+            "`/chunky start`",
+            "Begins generating."
+          ]
+        ]
+      }
+    },
+    {
+      "p": "The easiest route: set your world border, then run `/chunky worldborder` followed by `/chunky start`. That fills exactly what players can reach."
+    },
+    {
+      "h2": "4. Watch progress, pause and resume"
+    },
+    {
+      "table": {
+        "head": [
+          "Command",
+          "What it does"
+        ],
+        "rows": [
+          [
+            "`/chunky progress`",
+            "Shows how far each task has got."
+          ],
+          [
+            "`/chunky pause`",
+            "Stops generating and saves your place."
+          ],
+          [
+            "`/chunky continue`",
+            "Carries on from where it paused or stopped."
+          ],
+          [
+            "`/chunky cancel`",
+            "Stops and forgets the task. Chunks already made are kept."
+          ],
+          [
+            "`/chunky quiet 60`",
+            "Prints a progress message only every 60 seconds."
+          ],
+          [
+            "`/chunky silent`",
+            "Turns the messages off or on."
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Chunky saves its task, so after a restart you run `/chunky continue` to pick it up again. Leave the server running until it prints that the task is finished."
+    },
+    {
+      "h2": "How big an area should you pick?"
+    },
+    {
+      "p": "Chunks are 16 blocks wide, so the number of chunks grows with the square of the radius. A radius of 5,000 blocks is a 10,000 by 10,000 square, about 390,000 chunks. Doubling the radius makes it four times the work."
+    },
+    {
+      "table": {
+        "head": [
+          "Radius (blocks)",
+          "Square size",
+          "Chunks (about)"
+        ],
+        "rows": [
+          [
+            "1,000",
+            "2,000 x 2,000",
+            "15,600"
+          ],
+          [
+            "2,500",
+            "5,000 x 5,000",
+            "98,000"
+          ],
+          [
+            "5,000",
+            "10,000 x 10,000",
+            "390,000"
+          ],
+          [
+            "10,000",
+            "20,000 x 20,000",
+            "1,560,000"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "For a small survival server with friends, a radius of 2,500 to 5,000 is plenty. Most people never see that far. Each step up also takes more disk space and more time, and a bigger world means bigger [backups](/blog/how-to-back-up-a-minecraft-server). The exact size on disk depends on the version and any custom world generation, so check your world folder after a small run before you commit to a large one."
+    },
+    {
+      "h2": "How long does it take?"
+    },
+    {
+      "p": "It depends on the CPU and how much of it the server may use. Speed varies a lot: a fast CPU does far more chunks per second than a busy or shared one. Use `/chunky progress` for a live estimate. A radius of 1,000 often finishes within minutes. A radius of 5,000 can take hours."
+    },
+    {
+      "p": "Chunky uses a lot of CPU while it runs, so players online will feel it. Run it when the server is empty, or at least quiet. If your server is set to sleep when nobody is online, consider turning that off in Settings while the task runs, because the server must stay awake to finish. You can read how that works in [sleep when empty](/blog/minecraft-server-sleep-when-empty)."
+    },
+    {
+      "h2": "Memory and other tips"
+    },
+    {
+      "list": [
+        "**RAM:** give the server enough memory. Generation needs room for the chunks it loads. See [how much RAM a Minecraft server needs](/blog/how-much-ram-does-a-minecraft-server-need).",
+        "**Nether and End:** run the same steps with `/chunky world world_nether` and `/chunky world world_the_end`. The Nether is 8 times smaller in coordinates, so a radius of 625 covers the same area as 5,000 in the Overworld.",
+        "**Do it on a fresh world.** If players have already built things, Chunky only creates chunks that do not exist yet. It never replaces what is saved.",
+        "**Back up afterwards.** A finished pre-generated world is worth saving.",
+        "**Version changes:** terrain generated on one version can look different from new chunks on another. If you plan to change versions, read [how to change your server's version](/blog/how-to-change-the-minecraft-version-of-your-server) first and pre-generate afterward.",
+        "**Resetting:** if you start over, see [how to reset a Minecraft world](/blog/how-to-reset-a-minecraft-world). Pre-generated chunks go with the old world."
+      ]
+    },
+    {
+      "h2": "Common problems"
+    },
+    {
+      "list": [
+        "**Unknown command.** Chunky did not load. Check you restarted the server and that the version matches your software and Minecraft version.",
+        "**It stops after a restart.** Run `/chunky continue`.",
+        "**TPS drops while it runs.** Expected. Lower the load by running when nobody is online, or pause and resume later.",
+        "**World is too big for the disk.** Cancel the task with `/chunky cancel`, lower the radius and run again. Existing chunks stay, so nothing is wasted.",
+        "**Wasted work outside your border.** Match your radius to the border, or use `/chunky worldborder`, so Chunky only builds what players can reach."
+      ]
+    },
+    {
+      "cta": {
+        "text": "Tree Host installs plugins like Chunky from Modrinth in one click and keeps backups of your world. Creating your own server opens at launch, and you can try the demo server now.",
+        "primary": "See plans",
+        "demo": "Try the demo server"
+      }
+    }
+  ]
+}

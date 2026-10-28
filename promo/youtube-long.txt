@@ -1,0 +1,36 @@
+==================== TITLE (pick one) ====================
+I Built a Minecraft Hosting Company… but It's Stuck Offline
+We Built Our Own Minecraft Server Host. Help Us Launch It ($50 Goal)
+Tree Host: The Minecraft Host We Built From Scratch (Help Us Go Live!)
+Our Minecraft Hosting Site Is Done… We Just Need $50 to Launch
+
+==================== DESCRIPTION ====================
+We built Tree Host, a Minecraft server host, from scratch. Now we need your help to put it online 🌳
+
+💚 Support Tree Host (goal: $50): https://buy.stripe.com/00wcN7cfK3Jh9lEgEf0oM00
+
+The software is done:
+✅ Website with plans and pricing
+✅ Customer dashboard: live console, one-click plugins from Modrinth, file manager, backups
+✅ Every server type and version: Paper, Purpur, Folia, Spigot, Vanilla, Fabric, Velocity and more
+✅ Monthly plans with secure Stripe payments
+✅ Every server in its own isolated container
+✅ Our domain: treehost.online (empty for now)
+
+What's missing is a real server to run it all on. $50 gets us started and puts Tree Host online for real.
+Every dollar helps. Thank you! 💚
+
+0:00 Tree Host
+0:06 Our domain
+0:14 The website
+0:21 Server types
+0:32 Pricing
+0:38 The dashboard
+0:53 Backups
+1:02 Our $50 goal
+1:11 How to help
+
+#Minecraft #MinecraftServer #TreeHost #ServerHosting #MinecraftHosting #IndieDev #GameDev #Startup #WebDevelopment #PaperMC #MinecraftPlugins #Devlog
+
+==================== TAGS (YouTube Studio "Tags" box, comma separated) ====================
+tree host, treehost, minecraft server hosting, minecraft hosting, minecraft server, cheap minecraft server, minecraft host, paper server, minecraft plugins, modrinth, server hosting startup, indie dev, devlog, help us launch, building a hosting company

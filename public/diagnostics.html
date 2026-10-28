@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Startup Diagnostics - Tree Host</title>
+  <meta name="description" content="A guided helper for common Minecraft server startup, connection, memory and plugin problems.">
+  <link rel="canonical" href="https://treehost.online/diagnostics">
+  <link rel="icon" href="/brand/tree-host-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+  <style>
+    .diag-wrap{max-width:820px;margin:auto;padding:clamp(32px,6vw,64px) 20px 76px}
+    .diag-panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:clamp(18px,3vw,26px);margin-top:22px}
+    .diag-panel label{display:block;font-weight:700;margin:0 0 9px}
+    .diag-panel select{width:100%;max-width:none;min-height:48px;background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:10px}
+    .diag-result{margin-top:18px;padding:18px;border:1px solid var(--border);border-radius:10px;background:var(--bg2);min-height:90px}
+    .diag-result h2{font-size:20px;margin:0 0 10px}
+    .diag-result ul{padding-left:22px}
+    .diag-result li{margin:8px 0;color:var(--muted)}
+    .diag-note{font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body data-page="diagnostics">
+  <header id="site-header"></header>
+  <main class="diag-wrap">
+    <span class="eyebrow">Self-service support</span>
+    <h1>Let's figure out what's wrong</h1>
+    <p class="lead">Choose what you're seeing and we'll walk through likely causes and safe checks. This helper doesn't access your server, read private logs, or change files.</p>
+    <section class="diag-panel" aria-labelledby="diag-heading">
+      <h2 id="diag-heading">What's happening?</h2>
+      <label for="diag-issue">Choose the closest match</label>
+      <select id="diag-issue">
+        <option value="">Select a problem…</option>
+        <option value="startup">Server crashes or stops while starting</option>
+        <option value="plugin">A plugin or mod won't load</option>
+        <option value="memory">Out of memory or high RAM usage</option>
+        <option value="connect">Players can't connect</option>
+        <option value="disk">Disk is full or server won't start due to storage</option>
+        <option value="lag">Server is online but lagging</option>
+        <option value="billing">Server says payment failed</option>
+      </select>
+      <div id="diag-result" class="diag-result" aria-live="polite">
+        <p class="diag-note">Choose a problem above to see the next steps.</p>
+      </div>
+    </section>
+    <section class="diag-panel">
+      <h2>Before you change anything</h2>
+      <ul>
+        <li>Make a backup first if the server can still create one.</li>
+        <li>Change one thing at a time so you can tell what fixed the issue.</li>
+        <li>Never share passwords, API keys, session cookies or access tokens in a support request.</li>
+        <li>Don't delete unfamiliar files just because an error mentions them.</li>
+      </ul>
+      <p><a href="/help/troubleshooting">Read the full troubleshooting guide</a> · <a href="/status">Check Tree Host system status</a></p>
+    </section>
+    <p class="diag-note" style="margin-top:18px">Still stuck? <a href="mailto:support@treehost.online?subject=Server%20startup%20help">Contact support</a> with your server name, Minecraft version, server software and the first relevant error line. Remove private information first.</p>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="/site.js"></script>
+  <script>
+    (() => {
+      const select = document.getElementById('diag-issue');
+      const output = document.getElementById('diag-result');
+      const guides = {
+        startup: ['Server startup failed', ['Open Console and find the first error above the final shutdown message. The first error is usually more useful than the last line.', 'If the error names a plugin, mod or library, check that it supports your exact Minecraft version and server software.', 'If you recently installed something, disable only that one item and try again.', 'Check that the selected Java version matches the server software requirement.']],
+        plugin: ['Plugin or mod did not load', ['Check whether the server is Paper/Purpur (plugins) or Fabric/Forge/NeoForge (mods). Plugins and mods are not interchangeable.', 'Confirm the download supports your exact Minecraft version and loader.', 'Read the first error mentioning that plugin or mod; update it or temporarily remove it after making a backup.', 'Use the dashboard browser where possible so compatibility filters can help.']],
+        memory: ['Memory limit reached', ['Check the server memory limit and recent usage in the dashboard.', 'Reduce view distance and simulation distance, and remove unused plugins or mods.', 'For modpacks, check the pack’s published memory recommendation before changing plans.', 'A larger plan may be needed if normal player activity consistently uses the full allocation.']],
+        connect: ['Players cannot connect', ['Confirm the server status is Running and copy the address and port from the dashboard again.', 'Make sure Java players use Java Edition and Bedrock players use the configured Bedrock address/port.', 'Check that the player is using a compatible Minecraft version and is not blocked by the whitelist.', 'Check the public status page for a service incident.']],
+        disk: ['Storage limit reached', ['Check disk usage in the dashboard and identify large worlds, old logs or unused files.', 'Create a backup before deleting anything important.', 'Remove only files you recognize and no longer need; old backups can be managed from the Backups tab.', 'If the world itself has grown beyond the plan limit, contact support before attempting a migration.']],
+        lag: ['Server is running but lagging', ['Check CPU and memory usage while players are online, not only while idle.', 'Lower view distance and simulation distance and check whether a particular plugin or mod causes spikes.', 'Use the console TPS indicator if available; sustained TPS below 20 means the server is falling behind.', 'Test with fewer players or disable one recently added plugin at a time to isolate the cause.']],
+        billing: ['Payment needs attention', ['Open Billing → Payment method & invoices and check whether the payment method needs updating.', 'Check your email for a receipt or payment notice from the billing provider.', 'Do not send card numbers or security codes to support.', 'If payment succeeded but the server remains blocked, contact support with the invoice ID only.']]
+      };
+      select.addEventListener('change', () => {
+        const item = guides[select.value];
+        if (!item) { output.innerHTML = '<p class="diag-note">Choose a problem above to see the next steps.</p>'; return; }
+        const [title, steps] = item;
+        const heading = document.createElement('h2'); heading.textContent = title;
+        const list = document.createElement('ol');
+        steps.forEach((step) => { const li = document.createElement('li'); li.textContent = step; list.appendChild(li); });
+        output.replaceChildren(heading, list);
+      });
+    })();
+  </script>
+  <script src="/prelaunch.js" defer></script>
+  <script src="/staging.js" defer></script>
+</body>
+</html>

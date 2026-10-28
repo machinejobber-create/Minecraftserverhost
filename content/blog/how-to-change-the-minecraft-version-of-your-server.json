@@ -1,0 +1,240 @@
+{
+  "slug": "how-to-change-the-minecraft-version-of-your-server",
+  "title": "How to Change the Minecraft Version of Your Server Safely",
+  "description": "Back up, check plugins and Java, swap the server jar and keep your world. Why upgrades are safe, why downgrades are not, and how to recover if it breaks.",
+  "keywords": [
+    "how to change the minecraft version of your server",
+    "update minecraft server version",
+    "downgrade minecraft server",
+    "minecraft server --forceUpgrade",
+    "upgrade minecraft world",
+    "minecraft server java version"
+  ],
+  "published": "2026-11-07",
+  "updated": "2026-11-07",
+  "faq": [
+    {
+      "q": "Can I change my Minecraft server version without losing the world?",
+      "a": "Yes, when you go up a version. Make a backup, stop the server, switch to the newer jar or version setting, and start it. Minecraft converts the world on load. Check that your plugins and mods support the new version first, because they are the usual cause of problems."
+    },
+    {
+      "q": "Can I downgrade a Minecraft server to an older version?",
+      "a": "Not safely with the same world. Mojang does not support loading a world in a version older than the one that last saved it. The server may refuse to start or damage chunks. Restore a backup made before the upgrade, or start a new world on the older version."
+    },
+    {
+      "q": "Will my plugins still work after I update the server?",
+      "a": "Only if their authors have released a build for the new version. Check each plugin's page on Modrinth, Hangar or SpigotMC for supported versions before you update. Replace or remove any plugin that is not updated, because it can stop the server from starting."
+    },
+    {
+      "q": "Do I need to update Java when I change the Minecraft version?",
+      "a": "Sometimes. Java 21 is needed for 1.20.5 to 1.21.x, and Java 25 for 26.1 and newer. Java 17 covers 1.18 to 1.20.4. If your Java is too old, the server stops at startup with an error. Hosts with an automatic Java setting choose the right one for you."
+    },
+    {
+      "q": "Can players on older versions join after I update?",
+      "a": "Not unless you add a compatibility plugin such as ViaVersion. By default, the client and the server must be on the same Minecraft version. Tell your players which version you are moving to before you update, so they can switch their launcher profile."
+    },
+    {
+      "q": "What does --forceUpgrade do?",
+      "a": "It converts every chunk in the world to the new format when the server starts, instead of converting them one by one as players load them. It is optional. Make a backup first, and expect a long start on a big world."
+    }
+  ],
+  "body": [
+    {
+      "p": "To change the Minecraft version of your server without breaking the world, make a backup, stop the server, swap in the new server jar, check that your plugins and mods support the new version, then start it. Going up a version is usually safe. Going down is not, so restore a backup instead."
+    },
+    {
+      "p": "This guide covers Minecraft Java Edition on Vanilla, Paper, Purpur and Fabric, with a short note on Bedrock. If you are still choosing server software, read [Paper vs Purpur vs Fabric](/blog/paper-vs-purpur-vs-fabric) first."
+    },
+    {
+      "h2": "Why a version change can break a world"
+    },
+    {
+      "p": "Every Minecraft version saves its world in a slightly different format. When you load an older world in a newer version, the game runs a built-in converter that rewrites each chunk the first time it is loaded. That is why upgrades normally work."
+    },
+    {
+      "p": "The converter only works in one direction. A newer version can write blocks, biomes, structures or items that an older version does not know about. If you load that world in the older version, the server may refuse to start, or it may load and quietly delete or damage the parts it does not understand. Treat every upgrade as a one-way trip."
+    },
+    {
+      "p": "Plugins and mods are the second risk. A plugin built for one version can crash on another, and a mod almost never works across versions. Check both before you change anything."
+    },
+    {
+      "h2": "1. Make a backup first"
+    },
+    {
+      "p": "A backup is the only real undo button. Do this before every version change, even a small one."
+    },
+    {
+      "list": [
+        "Stop the server, or at least let the world save.",
+        "Copy every world folder to a safe place: `world` by default, plus `world_nether` and `world_the_end` on Paper and Purpur. If you are unsure, copy the whole server folder.",
+        "Copy the `plugins` or `mods` folder and your config files too.",
+        "Download the backup to your own computer. A backup that lives only on the server is gone if the server is."
+      ]
+    },
+    {
+      "p": "If you host with Tree Host, open the **Backups** tab, give the backup a name like *before the update* and click the button. It saves your worlds and your `plugins/` folder, and works while the server is running. The [server guide](/help/servers) lists the backup options and how restore works."
+    },
+    {
+      "h2": "2. Check that everything supports the new version"
+    },
+    {
+      "p": "Write down what you run now: the server software, the Minecraft version, and every plugin or mod. Then check each item."
+    },
+    {
+      "list": [
+        "**Server software:** Paper, Purpur and Fabric usually release a build for a new Minecraft version within days or weeks. Vanilla is ready the day Mojang releases it. Look up the build for the exact version you want before you start.",
+        "**Plugins:** open each plugin's download page on Modrinth, Hangar or SpigotMC and check its supported versions. Replace any plugin that has not been updated. The guide on [how to add plugins to a Minecraft server](/blog/how-to-add-plugins-to-a-minecraft-server) shows where to find them.",
+        "**Mods:** on Fabric, every mod needs a build for the new version, and so does Fabric API. If one mod is missing, the server will not start. Wait for the mod or drop it.",
+        "**Players:** everyone has to join with a matching client, unless you add a compatibility plugin such as ViaVersion."
+      ]
+    },
+    {
+      "h2": "3. Check your Java version"
+    },
+    {
+      "p": "Each Minecraft release needs a minimum Java version. If it is too old, the server stops at startup with an error about the class file version."
+    },
+    {
+      "table": {
+        "head": [
+          "Minecraft version",
+          "Minimum Java"
+        ],
+        "rows": [
+          [
+            "1.16.5 and older",
+            "Java 8"
+          ],
+          [
+            "1.17",
+            "Java 16"
+          ],
+          [
+            "1.18 to 1.20.4",
+            "Java 17"
+          ],
+          [
+            "1.20.5 to 1.21.x",
+            "Java 21"
+          ],
+          [
+            "26.1 and newer",
+            "Java 25"
+          ]
+        ]
+      }
+    },
+    {
+      "p": "Mojang changed its numbering in 2026, so versions after 1.21 are named by year, such as 26.1. The table still applies: always check the release notes for the version you want, because the Java requirement can change between releases. On Tree Host you can leave the Java setting on **Automatic** and it picks the right one for the version."
+    },
+    {
+      "h2": "4. Change the version"
+    },
+    {
+      "p": "The steps depend on where you run the server."
+    },
+    {
+      "list": [
+        "**On a host with a dashboard:** stop the server, open the settings, find the server software or version option, pick the new version and save. On Tree Host this is **Settings, then Server software**. The new jar is downloaded on the next start, and your world and plugins are kept.",
+        "**On your own machine or a VPS:** stop the server, download the new `server.jar` (or Paper or Purpur jar) for the version, and put it in the server folder. Keep the same file name your start script uses, or update the script. Leave the world folders and `server.properties` alone.",
+        "**On Fabric:** download the installer or launcher jar for the new Minecraft version, replace the old one, and replace every mod with the build for that version."
+      ]
+    },
+    {
+      "p": "Only the jar changes. Do not delete the world folder, and do not delete `server.properties`. The new server reads them and upgrades them as needed."
+    },
+    {
+      "h2": "5. Start the server and watch the console"
+    },
+    {
+      "p": "Start the server and keep the console open. A healthy upgrade shows a line like `Done`, followed by the time it took. The first start is slower than normal, because the server converts data as it loads."
+    },
+    {
+      "list": [
+        "Look for red errors that name a plugin or mod, and fix those first.",
+        "Join the server and fly around spawn, a build, a farm and the Nether portal. Check that chests, signs and redstone still work.",
+        "Run `/version` (or `version` in the console) to confirm the server is on the new version.",
+        "Keep the backup for a few days, until you are sure nothing is wrong."
+      ]
+    },
+    {
+      "p": "Tree Host users can also use the quick **Version** button on the Console tab to check this."
+    },
+    {
+      "h2": "Optional: force-upgrade the whole world"
+    },
+    {
+      "p": "By default, chunks are converted only when a player loads them. That is fine for most servers. If you want everything converted at once, start the server once with the `--forceUpgrade` option."
+    },
+    {
+      "list": [
+        "Stop the server and make a backup.",
+        "Start it with `java -jar server.jar --forceUpgrade nogui`, or add the flag to your start script.",
+        "Wait. A big world can take a long time, and the console shows the progress.",
+        "Start the server normally again."
+      ]
+    },
+    {
+      "p": "Most servers do not need this. It helps if you plan to stop using an old version for good, or you want to avoid lag from converting chunks while players explore. Very large worlds can take so long that a hosted server may time out at startup, so try it on a copy first."
+    },
+    {
+      "h2": "What to do if the world broke"
+    },
+    {
+      "p": "Do not try to fix it by hand yet. Go back to the backup."
+    },
+    {
+      "list": [
+        "Stop the server.",
+        "Put the old server jar back, or select the old version in your settings.",
+        "Restore the backup you made in step 1. This replaces the damaged world with the saved copy. It also throws away anything built since the backup, so make a fresh copy of the broken state first if you might want it.",
+        "Start the server and make sure it works on the old version.",
+        "Find out which plugin or mod caused the problem, then try the upgrade again on a copy."
+      ]
+    },
+    {
+      "p": "If the server crashes on startup, the first error in the console is usually the cause. The [troubleshooting guide](/help/troubleshooting) covers the common ones, including the mismatch between your game version and the server version."
+    },
+    {
+      "h2": "Going down a version"
+    },
+    {
+      "p": "Mojang does not support loading a world in an older version than the one that last saved it. If you really need an older version, for example because a modpack requires it, you have two safe choices."
+    },
+    {
+      "list": [
+        "Restore a backup made before you upgraded, then run the old version on it.",
+        "Start a new world on the old version and rebuild or copy over what you can by hand, such as builds saved as schematics."
+      ]
+    },
+    {
+      "p": "Do not just put an older jar on top of a newer world and hope. It might load, and the damage often shows up days later when someone opens a chunk."
+    },
+    {
+      "h2": "Updating a Bedrock server"
+    },
+    {
+      "p": "Bedrock Dedicated Server has its own download. Back up first, stop the server, then replace the program files with the new release. Keep your `worlds` folder, `server.properties`, `allowlist.json` and `permissions.json`. Bedrock clients usually update automatically, so they will often be ahead of your server and unable to join until you update. The same rule applies: do not go backwards."
+    },
+    {
+      "h2": "A safe upgrade checklist"
+    },
+    {
+      "list": [
+        "Back up the worlds and the plugins or mods, and download a copy.",
+        "Check the new version's Java requirement.",
+        "Check that your server software, plugins and mods have a build for it.",
+        "Change the jar or the version setting, and keep the world folders.",
+        "Start it and read the console for errors.",
+        "Test the server for a day before you delete the backup."
+      ]
+    },
+    {
+      "cta": {
+        "text": "Tree Host lets you change the server version from Settings, keeps your world and plugins, and has a Backups tab for the safety copy. Creating your own server opens at launch, and anyone signed in can try the shared demo server now. See the [features](/features) and the [plans](/pricing).",
+        "primary": "See plans",
+        "demo": "Try the demo server"
+      }
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "slug": "how-to-fix-minecraft-server-lag",
+  "title": "How to Fix Minecraft Server Lag: TPS, MSPT and Fixes",
+  "description": "Measure TPS and MSPT, then fix Minecraft server lag with view distance, Chunky pre-generation, entity cleanup and memory checks. Java Edition 1.21 and newer.",
+  "keywords": [
+    "how to fix minecraft server lag",
+    "minecraft server lag",
+    "minecraft server tps",
+    "mspt",
+    "reduce server lag",
+    "view distance"
+  ],
+  "published": "2026-11-16",
+  "updated": "2026-11-16",
+  "faq": [
+    {
+      "q": "What is a good TPS for a Minecraft server?",
+      "a": "20 TPS is perfect, and it is also the maximum. Between 19.5 and 20 is fine. Below 18 players start to notice stutter in blocks and mobs. If your TPS is under 18, measure MSPT and work through view distance, pre-generation, entities and memory."
+    },
+    {
+      "q": "Why does my Minecraft server lag with few players?",
+      "a": "Usually it is not the player count. Common causes are generating new chunks while players explore, a large mob farm or many dropped items, a slow plugin, or a server low on memory. Run `/tps` and `/mspt`, then pre-generate the world and clear dropped items."
+    },
+    {
+      "q": "Does more RAM fix server lag?",
+      "a": "Only if the server is running out of memory. If memory is above about 90 percent, more RAM helps. If the problem is CPU, such as too many entities or chunk generation, more RAM does nothing. Check both the memory and CPU charts before you upgrade."
+    },
+    {
+      "q": "What view distance should I use?",
+      "a": "Use 8 to 10 for `view-distance` and 6 to 8 for `simulation-distance`. Both default to 10. Lowering them cuts the number of loaded chunks per player, which is the most effective single fix for CPU lag."
+    },
+    {
+      "q": "How do I check TPS on a vanilla server?",
+      "a": "On vanilla 1.20.3 and newer, run `/tick query` to see the tick time and rate. The `/tps` command exists on Paper, Purpur and related software, not on plain vanilla servers."
+    },
+    {
+      "q": "Is lag the same as ping?",
+      "a": "No. Server lag means the server is behind on its ticks and affects every player. Ping is the delay between one player and the server. If TPS is 20 and only one player complains, check that player's connection."
+    }
+  ],
+  "body": [
+    {
+      "p": "To fix Minecraft server lag, first measure it. Run `/tps` and `/mspt` on Paper or Purpur. A healthy server holds 20 TPS and each tick takes under 50 ms. If it doesn't, lower `view-distance` to 8 to 10 and `simulation-distance` to 6 to 8, pre-generate the world, clear dropped items and thin out mob farms. Then check memory and plugins."
+    },
+    {
+      "h2": "What server lag actually is"
+    },
+    {
+      "p": "A Minecraft server runs in ticks. It tries to do 20 ticks every second, so each tick has a budget of 50 milliseconds. Everything the world does fits in that budget: mobs moving, crops growing, redstone, hoppers, chunk loading and every plugin that runs code."
+    },
+    {
+      "p": "When one tick takes longer than 50 ms, the server falls behind. Players see blocks that come back after they break them, mobs that jump, and a delay when they open a chest. That is **server lag**. It is not the same as **ping**, which is the delay between a player's computer and the server. Both feel like lag, but they have different fixes."
+    },
+    {
+      "table": {
+        "head": [
+          "Term",
+          "What it means",
+          "Healthy value"
+        ],
+        "rows": [
+          [
+            "TPS",
+            "Ticks per second the server manages",
+            "20"
+          ],
+          [
+            "MSPT",
+            "Milliseconds one tick takes",
+            "Under 50 (aim for under 35)"
+          ],
+          [
+            "Ping",
+            "Round trip from a player to the server",
+            "Under 100 ms for most players"
+          ],
+          [
+            "FPS",
+            "Frames per second on a player's own computer",
+            "Not a server problem"
+          ]
+        ]
+      }
+    },
+    {
+      "h2": "1. Measure before you change anything"
+    },
+    {
+      "p": "Guessing wastes time. Spend two minutes on numbers first. Do this while players are online, because an empty server almost never lags."
+    },
+    {
+      "list": [
+        "On Paper or Purpur, run `/tps`. It prints three numbers for the last 1, 5 and 15 minutes. Anything under 20 means the server is behind.",
+        "Run `/mspt`. It shows how long ticks take. If the average is near or above 50, the server is at its limit.",
+        "On vanilla 1.20.3 and newer, run `/tick query`. It shows the average tick time and the target rate.",
+        "Ask a player who reports lag to press F3 in Java Edition and look at the ping. High ping with good TPS means the problem is their connection, not your server.",
+        "Watch the console for `Can't keep up!` lines. They tell you how many ticks the server fell behind."
+      ]
+    },
+    {
+      "p": "On Tree Host the console has a TPS button, and the Performance tab charts memory, CPU and players over the last hour, 6 hours or 24 hours. A lag doctor on the same tab reads those numbers and explains what it finds in plain words. See the [troubleshooting guide](/help/troubleshooting) for more."
+    },
+    {
+      "h2": "2. Lower view distance and simulation distance"
+    },
+    {
+      "p": "These two settings in `server.properties` are the biggest levers you have. **View distance** is how many chunks around each player are sent to them. **Simulation distance** is how far from a player mobs, crops and redstone keep running. The default for both is 10."
+    },
+    {
+      "p": "The cost grows fast. A radius of 10 chunks means about 441 chunks around each player, and a radius of 8 means about 289. That is roughly a third less work for every player online."
+    },
+    {
+      "list": [
+        "Set `view-distance=8` (or 10 if you have headroom).",
+        "Set `simulation-distance=6` (or 8).",
+        "Restart the server so it reads the file.",
+        "Test again with `/tps` while players are online."
+      ]
+    },
+    {
+      "p": "Players rarely notice 8 instead of 12, but they notice lag. Our guide to [server.properties](/blog/minecraft-server-properties-explained) explains both settings and the others that matter. On Tree Host you can change them in Settings under Game settings, with no file editing."
+    },
+    {
+      "h2": "3. Pre-generate the world"
+    },
+    {
+      "p": "Generating a new chunk is one of the most expensive things a server does. When players explore, the server must build terrain, caves, structures and biomes on the spot. This causes the long spikes where one tick takes 200 ms or more."
+    },
+    {
+      "p": "The fix is to generate the land ahead of time with the free **Chunky** plugin, while nobody is online. It works on Paper, Purpur, Spigot and Folia."
+    },
+    {
+      "list": [
+        "Install Chunky. On Tree Host, open the Plugins tab, click Browse and search for Chunky. Or follow [how to add plugins to a server](/blog/how-to-add-plugins-to-a-minecraft-server).",
+        "Set a border so the server doesn't generate forever: `/worldborder set 10000` makes a 10,000 block wide square.",
+        "Pick the world and radius: `/chunky world world` and `/chunky radius 5000`.",
+        "Start it with `/chunky start`. Check progress with `/chunky progress`.",
+        "Let it finish before players log on. It uses a lot of CPU while it runs, so some lag during the run is normal."
+      ]
+    },
+    {
+      "p": "Generating the Nether and the End needs separate runs: switch with `/chunky world world_nether` and repeat. A 5,000 block radius can take a few gigabytes of disk, so check you have room first."
+    },
+    {
+      "h2": "4. Clear dropped items and thin out mobs"
+    },
+    {
+      "p": "Entities are things that aren't blocks: mobs, dropped items, item frames, minecarts and armor stands. Every loaded entity costs time every tick. Two things pile up the most."
+    },
+    {
+      "list": [
+        "**Dropped items.** Farms that drop items on the floor can leave thousands of them. Clear them now with `/kill @e[type=item]`, then collect farm output with hoppers into chests.",
+        "**Mobs and animals.** Big animal pens and mob farms are a common cause. Keep pens small and breed only what you need. Count entities with `/execute if entity @e` to see the total."
+      ]
+    },
+    {
+      "p": "On Paper you can also lower spawn limits and set an item merge radius in `config/paper-world-defaults.yml`. Change one value at a time and test, so you know what helped. Back up first: see [how to back up a Minecraft server](/blog/how-to-back-up-a-minecraft-server)."
+    },
+    {
+      "h2": "5. Check memory"
+    },
+    {
+      "p": "Java slows down a lot when it runs low on memory, because it spends its time cleaning up instead of running the game. If memory use sits above about 90 percent, you will see stutters and eventually a crash with an out of memory error."
+    },
+    {
+      "p": "Remove heavy plugins or mods, lower view distance, or move to a bigger plan. Our guide on [how much RAM a Minecraft server needs](/blog/how-much-ram-does-a-minecraft-server-need) gives numbers for different player counts and plugin loads. More RAM does not fix a server that is slow because of CPU, so look at the CPU chart too."
+    },
+    {
+      "h2": "6. Find the plugin or mod that is slow"
+    },
+    {
+      "p": "If TPS is low even after the steps above, one plugin or mod may be doing too much work. Remove recently added ones first, then restart and test. Add them back one at a time."
+    },
+    {
+      "list": [
+        "Update every plugin. Old versions are a common cause of heavy ticks.",
+        "Use plugins made for your server software and version. Plugins from Tree Host's Browse list are already filtered for your server.",
+        "Be careful with plugins that scan the whole world or log every block change.",
+        "If you use mods, [Fabric](/blog/paper-vs-purpur-vs-fabric) has performance mods such as Lithium that make the tick faster without changing gameplay."
+      ]
+    },
+    {
+      "p": "The server software matters too. Paper and Purpur include many fixes that vanilla doesn't, and they are the usual choice for a plugin server. See [Paper vs Purpur vs Fabric](/blog/paper-vs-purpur-vs-fabric) for how to pick."
+    },
+    {
+      "h2": "A quick order of attack"
+    },
+    {
+      "list": [
+        "Measure with `/tps` and `/mspt`.",
+        "Lower view and simulation distance.",
+        "Pre-generate the world with Chunky.",
+        "Clear dropped items and thin mob farms.",
+        "Check memory and CPU.",
+        "Test plugins one at a time.",
+        "If it still lags, the plan may be too small for your player count."
+      ]
+    },
+    {
+      "p": "Tree Host is built so the server isn't using the machine while nobody is online: it saves and stops after 15 minutes empty and starts when someone joins. See [why Tree Host](/why) and the [features](/features) for how the plans work."
+    },
+    {
+      "cta": {
+        "text": "Tree Host shows TPS, memory and CPU in the console and runs a lag doctor that explains slow servers in plain words.",
+        "primary": "See plans",
+        "demo": "Try the demo server"
+      }
+    }
+  ]
+}

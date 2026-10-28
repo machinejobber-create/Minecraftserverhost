@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tree Host overlay: challenge</title>
+  <link rel="stylesheet" href="/overlay/overlay.css">
+</head>
+<body class="ch">
+  <!-- A timed challenge ("Beat Minecraft in 2 hours"): the clock, how many goals are done and the list, ticked off live
+       from the control page (Challenge). One OBS browser source, 460 x 620, transparent; put it in a corner over the game.
+       ?compact=1 shows only the clock and the next goal (460 x 150). Still on purpose: only the "goal done" pop moves. -->
+  <div class="ch-card glass hidden" id="card">
+    <div class="ch-head"><span data-logo></span><div><small>Challenge</small><b id="title"></b></div></div>
+    <div class="ch-clock"><span id="clock">0:00:00</span><span class="ch-count" id="count"></span></div>
+    <div class="ch-bar"><i id="bar"></i></div>
+    <div class="ch-state" id="state"></div>
+    <ol class="ch-goals" id="goals"></ol>
+  </div>
+  <div class="ch-pop hidden" id="pop"></div>
+  <script src="/overlay/overlay.js"></script>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const compact = Overlay.params.get('compact') === '1';
+      document.body.classList.toggle('ch-compact', compact);
+      const fmt = (ms) => {
+        const s = Math.max(0, Math.floor(ms / 1000));
+        return `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      };
+      let seen = ''; // the data last drawn (as text: a new poll with the same data draws nothing)
+      let got = { now: 0, at: 0 }; // when the latest data arrived
+      let doneBefore = null; // goals ticked at the last draw, to pop the new ones
+      let popTimer = 0;
+      function pop(text) {
+        $('pop').textContent = text;
+        $('pop').classList.remove('hidden', 'go');
+        void $('pop').offsetWidth;
+        $('pop').classList.add('go');
+        clearTimeout(popTimer);
+        popTimer = setTimeout(() => $('pop').classList.add('hidden'), 4500);
+      }
+      function draw() {
+        const d = Overlay.last();
+        const c = d && d.challenge;
+        if (!c) return;
+        const key = JSON.stringify({ ...c, now: 0, elapsed: 0 });
+        if (c.now !== got.now) got = { now: c.now, at: Date.now() };
+        if (key !== seen) {
+          seen = key;
+          const ticked = c.goals.map((g) => !!g.doneAt);
+          if (doneBefore && doneBefore.length === ticked.length) {
+            const fresh = ticked.findIndex((t, i) => t && !doneBefore[i]);
+            if (fresh >= 0) pop(c.finishedAt ? `🏆 Challenge done in ${fmt(c.finishedAt)}!` : `✓ ${c.goals[fresh].text}`);
+          }
+          doneBefore = ticked;
+          $('card').classList.toggle('hidden', !c.show);
+          $('title').textContent = c.title;
+          $('count').textContent = `${c.done}/${c.goals.length}`;
+          $('bar').style.width = `${c.goals.length ? (c.done / c.goals.length) * 100 : 0}%`;
+          const nextI = c.goals.findIndex((g) => !g.doneAt);
+          $('goals').replaceChildren(...c.goals.map((g, i) => {
+            const li = document.createElement('li');
+            li.className = g.doneAt ? 'done' : i === nextI ? 'next' : '';
+            const t = document.createElement('span');
+            t.textContent = g.text;
+            const at = document.createElement('small');
+            at.textContent = g.doneAt ? fmt(g.doneAt) : i === nextI ? 'now' : '';
+            li.append(t, at);
+            if (compact && i !== nextI) li.hidden = true;
+            return li;
+          }));
+        }
+        // The clock: counts down when there is a time limit, up when there isn't.
+        const ms = c.elapsed + (c.running ? Date.now() - got.at : 0);
+        const limit = c.minutes * 60000;
+        const clockText = c.finishedAt ? fmt(c.finishedAt) : limit ? fmt(limit - ms) : fmt(ms);
+        if ($('clock').textContent !== clockText) $('clock').textContent = clockText;
+        const timeUp = c.timeUp || (limit && !c.finishedAt && ms >= limit);
+        $('card').classList.toggle('ch-up', !!timeUp);
+        $('card').classList.toggle('ch-win', !!c.finishedAt);
+        const stateText = c.finishedAt ? `🏆 Done in ${fmt(c.finishedAt)}` : timeUp ? `⏰ Time's up · ${c.done} of ${c.goals.length}`
+          : !c.startedAt ? 'Starting soon' : c.pausedAt ? 'Paused' : limit ? 'left on the clock' : 'on the clock';
+        // Only touch the page when something changed: every change costs a redraw on the streaming PC.
+        if ($('state').textContent !== stateText) $('state').textContent = stateText;
+      }
+      setInterval(draw, 250);
+    })();
+  </script>
+</body>
+</html>

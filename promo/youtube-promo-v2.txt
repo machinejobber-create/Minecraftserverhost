@@ -1,0 +1,44 @@
+==================== TITLE + THUMBNAIL (pick a pair) ====================
+The title and the thumbnail should add to each other, not say the same thing twice.
+
+★ RECOMMENDED
+  Title:     We Built a Minecraft Server Host… It's Running on Our PC
+  Thumbnail: thumbnails/1-forgot-the-server.jpg   ("WE FORGOT THE SERVER")
+
+  Title:     Our Minecraft Host Is Done. It Just Needs One Thing
+  Thumbnail: thumbnails/2-fifty-to-go-live.jpg   ("$50 TO GO LIVE" + checklist)
+
+  Title:     We Built a Whole Minecraft Host. Here's Our Website:
+  Thumbnail: thumbnails/3-our-website-empty.jpg   (parking page with "EMPTY" stamp)
+
+Tip: YouTube Studio → the video → Thumbnail → "Test & compare" lets you upload all 3.
+YouTube shows each to different viewers and keeps the one that gets watched the most.
+
+==================== DESCRIPTION ====================
+We built Tree Host, a whole Minecraft server host, completely from scratch. It's ready to go. The only problem? It's running on our PC 😅
+
+💚 Help us get a real server ($50 goal): https://buy.stripe.com/00wcN7cfK3Jh9lEgEf0oM00
+
+What you'd get:
+✅ Any server type: Paper, Fabric, Vanilla, Purpur, Velocity and more
+✅ Your server running in about a minute
+✅ Live console right in your browser
+✅ One-click plugins (no more dragging jar files at 2 AM)
+✅ Backups, for when your friend "accidentally" blows up spawn
+✅ Plans from $5/month (about 1.5 fancy coffees)
+
+Even a dollar helps. And if you can't donate, sharing this video helps just as much. Thanks for watching! 🌳
+
+0:00 We built a Minecraft host
+0:17 Console, plugins & backups
+0:30 Pricing & our (very empty) domain
+0:41 The catch & how to help
+
+#Minecraft #MinecraftServer #TreeHost #MinecraftHosting #ServerHosting #IndieDev #Devlog #GameDev #PaperMC #MinecraftPlugins #Startup
+
+==================== TAGS (YouTube Studio, comma separated) ====================
+tree host, treehost, minecraft server hosting, minecraft hosting, minecraft server, cheap minecraft server, minecraft host, minecraft plugins, paper server, fabric server, devlog, indie dev, building a hosting company
+
+==================== AI DISCLOSURE ====================
+The narration is an AI voice. When uploading, answer "Yes" to "Altered or synthetic content".
+Music: made from scratch for this video, no credit needed.

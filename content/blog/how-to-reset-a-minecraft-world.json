@@ -1,0 +1,85 @@
+{
+  "slug": "how-to-reset-a-minecraft-world",
+  "title": "How to Reset a Minecraft World on a Server (Keep Nether or End)",
+  "description": "Regenerate your Minecraft server world safely: back up, stop the server, delete the right folders, pick a new seed, and reset only the Nether or End.",
+  "keywords": ["how to reset a minecraft server world", "regenerate minecraft world", "reset nether minecraft server", "reset the end minecraft server", "level-seed server.properties", "delete world folder minecraft server"],
+  "published": "2026-11-14",
+  "updated": "2026-11-14",
+  "faq": [
+    { "q": "How do I reset my Minecraft server world?", "a": "Make a backup, stop the server, delete the world folders (`world` plus `world_nether` and `world_the_end` on Paper and Spigot), then start the server. It builds a fresh world with a new random seed. Your plugins, `server.properties` and whitelist stay." },
+    { "q": "Will resetting the world delete my plugins and settings?", "a": "No. Plugins, their configs, `server.properties`, `whitelist.json` and `ops.json` live outside the world folders. Plugin data that is stored inside the world folder, such as some claim or map data, does go with it." },
+    { "q": "How do I reset only the Nether or the End?", "a": "Stop the server and delete only that dimension's folder. On Paper and Spigot before 26.1 that is `world_nether` or `world_the_end`. On vanilla servers before 26.1 it is `DIM-1` or `DIM1` inside the world folder. On 26.1 and newer, delete `dimensions/minecraft/the_nether` or `dimensions/minecraft/the_end` inside the world folder." },
+    { "q": "How do I choose the seed of the new world?", "a": "Set `level-seed` in `server.properties` before the first start after the reset. The seed is only used when a world is created, so changing it on an existing world does nothing. Leave it empty for a random seed." },
+    { "q": "Does the Ender Dragon come back when I reset the End?", "a": "Yes. A new End has a new dragon fight and the main island is rebuilt. Players keep their items. Anything built in the old End is gone." },
+    { "q": "Can I get my old world back after a reset?", "a": "Only if you saved a copy first. A deleted world folder cannot be undone, so make a backup or download the world before you delete anything. Restoring that backup brings the old world back." },
+    { "q": "Why did my players lose their inventories?", "a": "Player data (`playerdata`, stats and advancements) is stored inside the world folder, so a full reset wipes it. Resetting only the Nether or the End leaves inventories alone." }
+  ],
+  "body": [
+    { "p": "To reset a Minecraft server world, back it up, stop the server, delete the world folders, and start the server again. It generates a brand new world. Delete only `world_nether` or `world_the_end` to reset one dimension. Set `level-seed` in `server.properties` first if you want a specific seed." },
+    { "h2": "What a reset does and does not remove" },
+    { "p": "A reset deletes the map. It does not touch your server software, so the setup you spent time on survives. Here is the split." },
+    { "table": { "head": ["Item", "Removed by a full reset?"], "rows": [
+      ["Builds, chunks and terrain", "Yes"],
+      ["Player inventories, stats, advancements", "Yes (stored in the world folder)"],
+      ["Plugins and their configs", "No"],
+      ["`server.properties`", "No"],
+      ["`whitelist.json`, `ops.json`, `banned-players.json`", "No"],
+      ["Data a plugin saves inside the world folder", "Yes"]
+    ] } },
+    { "p": "Anything you cannot lose should be saved first. Our guide to [backing up a Minecraft server](/blog/how-to-back-up-a-minecraft-server) shows how, and it takes two minutes." },
+    { "h2": "1. Back up the old world" },
+    { "p": "A deleted world cannot be undone. Even if you are sure you want a fresh start, keep a copy. Players often ask for the old map later, and you may want to copy a build out of it." },
+    { "list": [
+      "Make a named backup, for example *before reset*, or download the world as a zip.",
+      "Check that the file really exists and is not empty.",
+      "Optional: note the old seed with the `/seed` command so you can reuse or avoid it."
+    ] },
+    { "h2": "2. Stop the server" },
+    { "p": "Stop the server cleanly with the stop button or the `stop` command. This saves the world. Never delete a world while the server is running: the server keeps writing files and can recreate half of the old one." },
+    { "h2": "3. Know which folders to delete" },
+    { "p": "The folder names depend on your server software and version. The name of the main folder comes from `level-name` in `server.properties`, which is `world` by default. Our [server.properties guide](/blog/minecraft-server-properties-explained) lists every setting." },
+    { "table": { "head": ["Server and version", "Overworld", "Nether", "End"], "rows": [
+      ["Paper or Spigot, before 26.1", "`world`", "`world_nether`", "`world_the_end`"],
+      ["Vanilla or Fabric, before 26.1", "`world`", "`world/DIM-1`", "`world/DIM1`"],
+      ["Any server on 26.1 or newer", "`world/dimensions/minecraft/overworld`", "`world/dimensions/minecraft/the_nether`", "`world/dimensions/minecraft/the_end`"]
+    ] } },
+    { "p": "Minecraft moved every dimension into one `dimensions` folder in the 26.1 release, and Paper followed. If you are not sure which layout you have, open the world folder and look. If you see a `dimensions` folder, you are on the new layout." },
+    { "h2": "4. Delete the world" },
+    { "p": "**Reset everything (new world)**" },
+    { "list": [
+      "Delete the main world folder (`world`).",
+      "On Paper and Spigot before 26.1, also delete `world_nether` and `world_the_end`.",
+      "Leave `plugins`, `server.properties` and the other files alone."
+    ] },
+    { "p": "On Tree Host, the **Settings** tab has a **Reset worlds** button in the Danger zone. It gives you a fresh world and keeps your plugins and configs. The server must be stopped first, and co-owners cannot use it. See the [server guide](/help/servers) for the other tabs." },
+    { "p": "**Reset only the Nether or the End**" },
+    { "p": "Delete just that dimension's folder from the table above. The Overworld, player data and everything built there stay. This is the usual way to give players a new Nether when the old one is covered in tunnels, or a new Ender Dragon fight." },
+    { "p": "Two warnings. Ask players to leave that dimension before you stop the server. And Nether portals in the Overworld still point at the old coordinates, so the new Nether will have new terrain at those spots. Tell your players before you do it." },
+    { "h2": "5. Pick a new seed (optional)" },
+    { "p": "By default the server picks a random seed. To choose one, open `server.properties` and set `level-seed`, for example `level-seed=-4172144997902289642`. Save the file." },
+    { "p": "The seed is read only when a world is created. Changing it after a world exists changes nothing. That is why you set it after you delete the old world and before you start the server." },
+    { "p": "You can also change the world type with `level-type`. Leave the default for normal terrain." },
+    { "h2": "6. Start the server and check" },
+    { "list": [
+      "Start the server. The first start takes longer because it generates the spawn area.",
+      "Join and run `/seed` to confirm the seed is the one you chose.",
+      "Check the spawn point and the world border if you use one.",
+      "Give yourself back operator rights if you need them: see [how to make yourself op](/blog/how-to-make-yourself-op-on-a-minecraft-server)."
+    ] },
+    { "p": "If the console shows that the server created a world with a name you did not expect, `level-name` does not match the folder you deleted. Fix the name and repeat." },
+    { "h2": "Reset a world on a schedule" },
+    { "p": "Some servers reset the Nether or the End each season, or run a fresh survival map every few months. The steps stay the same: announce the date, make a backup, stop, delete, start. A new world is also a good time to pre-generate the map and to check performance. See [how much RAM a Minecraft server needs](/blog/how-much-ram-does-a-minecraft-server-need) if the new world lags." },
+    { "h2": "Bedrock servers" },
+    { "p": "A Bedrock Dedicated Server keeps its world in the `worlds` folder, named by `level-name`. To reset it, stop the server and delete that world folder. Set `level-seed` in `server.properties` before the next start. The rest works like the Java steps above." },
+    { "h2": "Common problems after a reset" },
+    { "list": [
+      "**The old world came back.** The server was running while you deleted it, or you deleted the wrong folder. Stop it and check `level-name`.",
+      "**The new world is the same.** You kept the same `level-seed`. Clear it for a random seed.",
+      "**Players are stuck or fall into the void.** They logged out in a dimension you reset. Teleport them with `/tp` to spawn.",
+      "**A plugin is missing its data.** It kept data in the world folder. Check its docs, then restore the plugin's folder from your backup.",
+      "**The server refuses to start.** Read the console. If it says the world was saved by a newer version, see [how to change the Minecraft version of your server](/blog/how-to-change-the-minecraft-version-of-your-server)."
+    ] },
+    { "p": "Want to bring a map in instead of deleting one? Read [how to upload your own world to a Minecraft server](/blog/how-to-upload-your-own-world-to-a-minecraft-server)." },
+    { "cta": { "text": "Tree Host servers have a Backups tab and a Reset worlds button, so a fresh start takes a few clicks and your plugins stay put.", "primary": "See plans", "demo": "Try the demo server" } }
+  ]
+}

@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waitlist - Tree Host</title>
+  <meta name="description" content="Tree Host is in pre-launch. Join the waitlist, move up with friend invites, or skip the line.">
+  <link rel="icon" href="/brand/tree-host-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+  <style>
+    body[data-page="waitlist"] .page-hero { background: radial-gradient(720px 320px at 50% -80px, rgba(70, 195, 123, .15), transparent 70%); }
+    .wl-hero-count { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 7px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--panel); font-size: 14px; color: var(--muted); }
+    .wl-hero-count i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+    .wl-hero-count b { color: var(--text); }
+
+    .wl-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; align-items: start; max-width: 980px; }
+    @media (max-width: 900px) { .wl-grid { grid-template-columns: 1fr; } }
+
+    .wl-card-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(70, 195, 123, .12); margin-bottom: 12px; }
+    .wl-card-ico .ic { width: 24px; height: 24px; color: var(--accent2); }
+    .wl-card-ico.dim { background: rgba(147, 163, 152, .12); }
+    .wl-card-ico.dim .ic { color: var(--muted); }
+
+    .wl-badge { display: inline-block; font-size: 11px; font-weight: 900; letter-spacing: .6px; padding: 2px 8px; border-radius: 999px; color: #2a1d00; background: #f5c542; vertical-align: middle; }
+    .wl-badge-creator { background: #8ab4ff; color: #0b1020; }
+    .wl-person-tag { display: inline-block; font-size: 10px; font-weight: 900; letter-spacing: .6px; padding: 1px 6px; border-radius: 999px; color: #0b1020; background: #8ab4ff; vertical-align: middle; }
+
+    /* Your place card */
+    #wl-place { border-color: rgba(70, 195, 123, .4); }
+    .wl-pos-big { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+    .wl-pos-big b { font-size: 52px; font-weight: 800; letter-spacing: -2px; color: var(--accent2); line-height: 1; }
+    .wl-pos-big span { color: var(--muted); font-size: 15px; }
+    .wl-pos-sub, .wl-sub { color: var(--muted); font-size: 14px; }
+    .wl-pos-sub { margin: 0 0 4px; }
+
+    /* The queue bar: the filled part is the crowd ahead of you; the dot is you. Front of the
+       line on the left. Pure CSS position, driven by waitlist.js. */
+    .wl-queue { margin: 14px 0 6px; }
+    .wl-queue-track { position: relative; height: 8px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); overflow: visible; }
+    .wl-queue-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; background: linear-gradient(90deg, rgba(70, 195, 123, .35), var(--accent)); transition: width .6s ease; }
+    .wl-queue-you { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; background: var(--accent2); border: 2px solid var(--dark);
+      box-shadow: 0 0 0 3px rgba(123, 234, 166, .25), 0 0 12px rgba(123, 234, 166, .5); transform: translate(-50%, -50%); transition: left .6s ease; }
+    .wl-queue-labels { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--muted); margin-top: 6px; text-transform: uppercase; letter-spacing: .8px; }
+    .wl-ahead { font-size: 14px; color: var(--muted); margin: 0 0 16px; }
+    .wl-ahead b { color: var(--text); }
+
+    .wl-place-side { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 20px; }
+    @media (max-width: 900px) { .wl-place-side { position: static; } }
+
+    /* How the line works: perk rows with icons, same language as the homepage waitlist. */
+    .wl-how-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 12px; }
+    .wl-how-list li { display: flex; gap: 12px; align-items: flex-start; color: var(--muted); font-size: 15px; }
+    .wl-how-list .ic { width: 20px; height: 20px; flex: none; color: var(--accent2); margin-top: 2px; }
+    .wl-how-list b { color: var(--text); }
+
+    /* Who's in line: supporter-style chips, newest joiners first. */
+    .wl-people { display: flex; flex-wrap: wrap; gap: 10px; }
+    .wl-person { display: inline-flex; align-items: center; gap: 10px; padding: 6px 14px 6px 6px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--panel); font-size: 14px; }
+    .wl-person img, .wl-person .wl-ava { width: 32px; height: 32px; border-radius: 50%; flex: none; }
+    .wl-person .wl-ava { display: grid; place-items: center; background: rgba(70, 195, 123, .15); color: var(--accent2); font-weight: 800; font-size: 14px; }
+    .wl-person b { color: var(--text); font-weight: 700; }
+    .wl-person .muted { font-size: 12.5px; }
+
+    /* Launch band: what happens when the doors open. */
+    .wl-launch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .wl-launch .wl-card-ico { margin-bottom: 10px; }
+    .wl-launch h3 { font-size: 17px; margin-bottom: 4px; }
+    .wl-launch p { color: var(--muted); font-size: 14.5px; margin: 0; }
+    @media (max-width: 760px) { .wl-launch { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-page="waitlist">
+  <header id="site-header"></header>
+
+  <div class="page-hero">
+    <div class="wrap">
+      <h1 class="reveal d1">Join the waitlist</h1>
+      <p class="reveal d2">Tree Host is in pre-launch — production Minecraft hosting isn't open yet. Get in line now and you'll be first through the door when it is.</p>
+      <span class="wl-hero-count reveal d3" id="wl-count" hidden><i></i><span><b id="wl-count-num">0</b> <span id="wl-count-label">people waiting</span></span></span>
+    </div>
+  </div>
+
+  <section id="wl-about">
+    <div class="wrap" style="max-width:980px">
+      <div class="section-head reveal">
+        <h2>What the waitlist is for</h2>
+        <p>Pre-launch is two things at once: a fair way to let people in, and a way to fund opening day.</p>
+      </div>
+      <div class="wl-launch">
+        <div class="card reveal"><div class="wl-card-ico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#sprout"/></svg></div>
+          <h3>The launch line</h3><p>Tree Host isn't open yet. The list decides who gets in first — when we launch, spots are offered starting at the front of the line.</p></div>
+        <div class="card reveal d1"><div class="wl-card-ico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#mail"/></svg></div>
+          <h3>Your email is your spot</h3><p>No account needed. Your place is tied to the email you give us — use "Check my place" anytime to see where you stand.</p></div>
+        <div class="card reveal d2"><div class="wl-card-ico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#bell"/></svg></div>
+          <h3>What to expect</h3><p>Friend invites, creator accounts and paid skips all move you up. Everyone on the list gets the same deal — early access, not a different product.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:8px">
+    <div class="wrap" style="max-width:980px">
+      <div class="wl-grid">
+        <div class="stack-lg">
+          <div class="card reveal" id="wl-thanks" hidden style="border-color:rgba(70,195,123,.45)">
+            <div class="wl-card-ico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#check"/></svg></div>
+            <h3 style="margin-bottom:6px">You're in line.</h3>
+            <p class="muted" style="margin:0">Your skip payment went through — you'll be near the front when Tree Host opens. Check your place below with the email you used.</p>
+          </div>
+          <div class="card reveal" id="wl-join">
+            <div class="wl-card-ico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#user"/></svg></div>
+            <h3 style="margin-bottom:14px">Get in line</h3>
+            <form id="wl-form" class="form-stack">
+              <label class="form-field">Your name <input class="form-input" name="name" maxlength="60" required autocomplete="name" placeholder="Steve"></label>
+              <label class="form-field">Email <input class="form-input" name="email" type="email" maxlength="200" required autocomplete="email" placeholder="you@example.com"></label>
+              <label class="form-field">Minecraft name <span class="form-hint">(optional — for your in-game badge later)</span>
+                <input class="form-input" name="mcName" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Steve"></label>
+              <button class="btn-cta" type="submit" style="align-self:flex-start">Join the waitlist</button>
+              <div class="form-error" id="wl-error" role="alert" hidden></div>
+            </form>
+          </div>
+          <div class="card reveal" id="wl-lookup-card">
+            <div class="wl-card-ico dim"><svg class="ic" aria-hidden="true"><use href="/icons.svg#search"/></svg></div>
+            <h3 style="margin-bottom:14px">Already on the list?</h3>
+            <form id="wl-lookup" class="form-stack">
+              <label class="form-field">Your email
+                <input class="form-input" name="email" type="email" maxlength="200" required autocomplete="email" placeholder="you@example.com"></label>
+              <button class="btn-ghost" type="submit" style="align-self:flex-start">Check my place</button>
+              <div class="form-error" id="wl-lookup-error" role="alert" hidden></div>
+            </form>
+          </div>
+        </div>
+
+        <div class="wl-place-side">
+          <div class="card reveal" id="wl-place" hidden>
+            <div class="wl-card-ico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#clock"/></svg></div>
+            <h3 style="margin-bottom:10px">Your place</h3>
+            <div class="wl-pos-big"><b id="wl-pos-num">–</b><span>in line</span></div>
+            <p class="wl-pos-sub" id="wl-posline"></p>
+            <p class="muted small" id="wl-total" style="margin:0 0 14px"></p>
+            <div class="wl-queue" aria-hidden="true">
+              <div class="wl-queue-track"><span class="wl-queue-fill" id="wl-queue-fill"></span><span class="wl-queue-you" id="wl-queue-you"></span></div>
+              <div class="wl-queue-labels"><span>Front</span><span>Back</span></div>
+            </div>
+            <p class="wl-ahead" id="wl-ahead"></p>
+            <div class="form-field" style="margin-bottom:14px">Your invite link — every signup through it moves you up
+              <div class="row" style="gap:8px;flex-wrap:wrap">
+                <input class="form-input" id="wl-link" readonly style="flex:1;min-width:200px">
+                <button class="btn-ghost btn-sm" type="button" id="wl-copy">Copy</button>
+              </div>
+            </div>
+            <div class="row" style="gap:10px;flex-wrap:wrap;align-items:center">
+              <button class="btn-ghost" type="button" id="wl-skip">Skip the line — <span id="wl-skip-price"></span></button>
+              <span class="muted small" id="wl-paid-note" hidden>You've skipped the line. Thanks!</span>
+            </div>
+            <div class="form-error" id="wl-skip-error" role="alert" hidden style="margin-top:10px"></div>
+            <p class="muted small" style="margin:14px 0 0">Your spot is tied to your email — use "Check my place" on the left to see it again.</p>
+          </div>
+          <div class="card reveal wl-how">
+            <div class="wl-card-ico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#users"/></svg></div>
+            <h3 style="margin-bottom:6px">How the line works</h3>
+            <p class="muted" style="margin:0">Everyone starts at the back in the order they joined. Three things move you up:</p>
+            <ul class="wl-how-list">
+              <li><svg class="ic" aria-hidden="true"><use href="/icons.svg#star"/></svg><span><b>Creator priority.</b> Accounts in the creator program sit ahead of regular signups.</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="/icons.svg#users"/></svg><span><b>Friend invites.</b> Share your personal link — every person who joins through it moves you up the line.</span></li>
+              <li><svg class="ic" aria-hidden="true"><use href="/icons.svg#bolt"/></svg><span><b>Skip the line.</b> One small payment puts you ahead of everyone who hasn't paid.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="card reveal" id="wl-closed" hidden style="max-width:520px;margin:0 auto">
+        <div class="wl-card-ico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#tree"/></svg></div>
+        <h3 style="margin-bottom:6px">The waitlist is closed</h3>
+        <p class="muted" style="margin:0">Tree Host has launched — the line isn't needed anymore. Come make a server instead.</p>
+        <a class="btn-cta" href="/dashboard?signup" style="display:inline-block;margin-top:14px">Create a server</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="wl-people-sec" hidden>
+    <div class="wrap" style="max-width:980px">
+      <div class="section-head reveal">
+        <h2>Who's in line</h2>
+        <p>Real people who already joined — your spot is right behind theirs.</p>
+      </div>
+      <div class="wl-people reveal" id="wl-people"></div>
+    </div>
+  </section>
+
+  <section class="home-band" id="wl-launch-sec">
+    <div class="wrap" style="max-width:980px">
+      <div class="section-head reveal"><h2>When the doors open</h2>
+        <p>What your place on the list actually gets you.</p></div>
+      <div class="wl-launch">
+        <div class="card reveal"><div class="wl-card-ico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#users"/></svg></div>
+          <h3>Invites in line order</h3><p>When Tree Host opens, spots are offered starting at the front of the line.</p></div>
+        <div class="card reveal d1"><div class="wl-card-ico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#gamepad"/></svg></div>
+          <h3>Your badge, in game</h3><p>The Minecraft name you gave us gets its in-game badge on Tree Host servers.</p></div>
+        <div class="card reveal d2"><div class="wl-card-ico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#bolt"/></svg></div>
+          <h3>Skip holders go first</h3><p>Paid skips sit at the front of the line, ahead of everyone who hasn't paid.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+  <script src="/icons.js"></script>
+  <script src="/site.js"></script>
+  <script src="/waitlist.js" defer></script>
+  <script src="/prelaunch.js" defer></script>
+</body>
+</html>

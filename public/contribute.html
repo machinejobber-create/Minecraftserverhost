@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contribute - Tree Host</title>
+  <meta name="description" content="Help fund Tree Host's first production Minecraft server, or claim one of 25 Founding Lifetime offers. See the launch goal, planned costs, and pre-launch refund terms.">
+  <link rel="icon" href="/brand/tree-host-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+<style>
+  .tier-box { border: 1px solid rgba(123, 234, 166, .25); border-radius: 12px; padding: 10px 12px; margin: 4px 0 10px; background: rgba(70, 195, 123, .06); }
+  .tier-now { font-weight: 700; margin-bottom: 6px; min-height: 1.2em; }
+  .tier-list { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .tier-sep { opacity: .4; margin: 0 2px; }
+  .tier-pill { display: inline-block; font-weight: 900; font-size: 12px; letter-spacing: .4px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .tier-pill.tier-supporter { color: #062a33; background: #5ee7ff; }
+  .tier-pill.tier-founder { color: #2a1d00; background: #f5c542; }
+  .tier-pill.tier-legend { color: #fff; background: linear-gradient(90deg, #b06cff, #ff6bd5); }
+  .sup-head { border-radius: 10px; image-rendering: pixelated; object-fit: cover; }
+  .supporter.tier-legend { box-shadow: 0 0 0 1px rgba(176, 108, 255, .55), 0 8px 24px rgba(176, 108, 255, .18); }
+  .supporter.tier-founder { box-shadow: 0 0 0 1px rgba(245, 197, 66, .45); }
+  /* The first goal, right under the title: small and reachable beats "$0 of $2,000". */
+  .hero-goal { max-width: 560px; margin: 22px auto 0; text-align: left; border: 1px solid rgba(123, 234, 166, .3); background: rgba(70, 195, 123, .07); border-radius: 14px; padding: 14px 16px; }
+  .hero-goal .hg-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .hero-goal .hg-top b { font-size: 16px; }
+  .hero-goal .hg-amt { color: var(--accent2); font-weight: 800; white-space: nowrap; }
+  .hero-goal .fund-bar { margin: 10px 0 8px; }
+  .hero-goal p { margin: 0; font-size: 14px; color: #c9d6cd; }
+  .hero-chips { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin: 16px auto 0; }
+  .hero-chips .chip-label { color: var(--muted); font-size: 14px; margin-right: 2px; }
+  .hero-chips button { min-width: 64px; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--accent); background: rgba(70, 195, 123, .14); color: var(--accent2); font: inherit; font-weight: 800; cursor: pointer; }
+  .hero-chips button:hover { background: rgba(70, 195, 123, .26); }
+  .hero-chips .chip-alt { flex-basis: 100%; text-align: center; font-size: 14px; color: var(--muted); }
+  .hero-chips .chip-alt a { color: var(--accent2); }
+  .share-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 6px 0 12px; }
+  /* Phones: the contribute form comes before the $199 card (most people give a few dollars). */
+  @media (max-width: 960px) { #donate-form { order: -1; } }
+</style>
+</head>
+<body data-page="contribute">
+  <header id="site-header"></header>
+
+  <div class="page-hero">
+    <div class="wrap">
+      <h1 class="reveal d1">Help Tree Host launch</h1>
+      <p class="reveal d2">Tree Host is in pre-launch. The website and demo are available, but production Minecraft hosting is not open yet. Contributions help fund the first production machine and launch costs shown below.</p>
+      <div class="hero-goal reveal d2" id="hero-goal" hidden>
+        <div class="hg-top"><b id="hg-name">Next goal: switch on the first game server</b><span class="hg-amt" id="hg-amt"></span></div>
+        <div class="fund-bar" role="progressbar" aria-label="Next goal" aria-valuemin="0" aria-valuemax="100" id="hg-bar"><div class="fund-fill" id="hg-fill"></div></div>
+        <p id="hg-note"></p>
+      </div>
+      <div class="hero-chips reveal d3" id="hero-chips">
+        <span class="chip-label">Chip in:</span>
+        <button type="button" data-chip="300">$3</button><button type="button" data-chip="500">$5</button><button type="button" data-chip="1000">$10</button><button type="button" data-chip="2500">$25</button>
+        <span class="chip-alt">or <a href="/founding-lifetime">learn about Founding Lifetime</a>: $199 once · first 25 spots · 4 servers + 2 proxies</span>
+      </div>
+    </div>
+  </div>
+
+  <section style="padding-top:12px">
+    <div class="wrap donate-layout">
+      <div class="stack-lg">
+        <!-- Founding Lifetime card: state comes from GET /api/plans (the founding row), never /api/donations -->
+        <div class="card fund-card founding-card reveal" id="founding-card" hidden>
+          <span class="founding-tag" id="founding-tag">FOUNDING PRE-SALE</span>
+          <div class="founding-head">
+            <h3>Founding Lifetime</h3>
+            <div class="founding-price"><b data-founding-price>$199</b><span> once</span></div>
+          </div>
+          <p class="muted small" data-founding-lifetime-price style="margin:0 0 10px">Everything in the Lifetime plan, at the founding price. Pay once, keep it forever. Your purchase helps fund the first production server and launch costs (see the budget below).</p>
+          <ul class="founding-perks">
+            <li><b>4 servers</b> of any type and version (4 GB each)</li>
+            <li><b>2 proxies</b> (Velocity, BungeeCord, Waterfall)</li>
+            <li><b>Priority support</b></li>
+            <li><b>FOUNDER</b> in-game badge on Tree Host servers that run plugins</li>
+            <li>Your name on <a href="#wall-section" style="color:inherit">the supporters wall</a>, forever</li>
+          </ul>
+          <div class="fund-bar founding-bar" role="progressbar" aria-label="Founding spots claimed" aria-valuemin="0" aria-valuemax="25" id="founding-bar-wrap"><div class="founding-fill" id="founding-fill"></div></div>
+          <p class="muted small" id="founding-count" style="margin:6px 0 12px"></p>
+          <div class="protect-note" id="founding-protect" hidden>
+            <b>Pre-launch protection:</b> if Tree Host doesn't go live, every pre-launch payment is refunded <b>in full</b> to your card within 14 days. You don't have to ask.
+          </div>
+          <button type="button" class="btn-cta block" id="founding-cta">Get Founding Lifetime. $199</button>
+          <p class="muted small" id="founding-foot" style="margin:10px 0 0" hidden></p>
+        </div>
+
+        <div class="card fund-card reveal" id="fund">
+          <div class="fund-top"><h3 id="fund-title">Launch fund</h3><span class="muted small" id="fund-count"></span></div>
+          <div class="fund-amount"><b id="fund-raised">$0</b><span id="fund-target"></span></div>
+          <div class="fund-bar" role="progressbar" aria-label="Raised so far" aria-valuemin="0" aria-valuemax="100" id="fund-bar-wrap"><div class="fund-fill" id="fund-fill"></div></div>
+          <p class="muted small" id="fund-note" style="margin:10px 0 0"></p>
+        </div>
+
+        <a class="card reveal d1 costs-teaser" href="#costs">
+          <svg class="ic" aria-hidden="true"><use href="/icons.svg#receipt"/></svg>
+          <span><b>See exactly where it goes.</b> The planned launch costs are listed below, receipt-style, with what's paid and how far contributions have got.</span>
+        </a>
+      </div>
+
+      <form class="card donate-form reveal d2" id="donate-form">
+        <div id="thanks" class="thanks" hidden>
+          <div class="thanks-ico"><svg class="ic" aria-hidden="true"><use href="/icons.svg#tree"/></svg></div>
+          <h3>Thank you!</h3>
+          <p id="thanks-text">Your contribution helps Tree Host grow. Stripe emails you a receipt.</p>
+          <p class="small muted" style="margin:0">One more thing that helps a lot: tell a friend.</p>
+          <div class="share-row"><button type="button" class="btn-ghost btn-sm" id="share">Share Tree Host</button>
+            <a class="yt-sub" style="margin-top:0" data-youtube-sub data-youtube-wrap hidden href="#" target="_blank" rel="noopener"><span class="yt-play" aria-hidden="true"></span>Subscribe on YouTube</a></div>
+          <p class="small muted" data-discord-wrap hidden>In our <a data-discord href="#" target="_blank" rel="noopener">Discord</a>? Open a ticket to get the Supporter role.</p>
+          <button type="button" class="btn-ghost" id="again">Contribute again</button>
+        </div>
+        <div id="donate-body">
+          <h3>Contribute</h3>
+          <div class="amounts" id="amounts" role="radiogroup" aria-label="Amount"></div>
+          <label class="d-field" id="custom-wrap" hidden><span>Your amount (USD)</span>
+            <input type="number" id="custom" min="1" max="1000" step="1" inputmode="numeric" placeholder="15"></label>
+          <label class="d-field"><span>Your name <span class="muted">(optional)</span></span>
+            <input type="text" id="d-name" maxlength="40" placeholder="Steve" autocomplete="nickname"></label>
+          <label class="d-field"><span>Message <span class="muted">(optional)</span></span>
+            <input type="text" id="d-message" maxlength="140" placeholder="Keep it up!"></label>
+          <label class="d-field" id="mc-wrap"><span>Your Minecraft name <span class="muted">(optional: for your badge)</span></span>
+            <input type="text" id="d-mc" maxlength="16" placeholder="Steve" autocomplete="off" spellcheck="false" pattern="[A-Za-z0-9_]{3,16}"></label>
+          <div class="tier-box" id="tier-box" hidden>
+            <div class="tier-now" id="tier-now"></div>
+            <div class="tier-list" id="tier-list"></div>
+            <p class="small muted" style="margin:6px 0 0">Your badge shows in chat, the player list and above your head on Tree Host servers that run plugins.
+              It's a thank-you: cosmetic only, never pay-to-win. Gifts add up, so you can move up a tier later.</p>
+          </div>
+          <label class="d-check"><input type="checkbox" id="d-listed" checked> Show my name and message on this page</label>
+          <p class="muted" id="via-link" hidden style="margin:0">Contributions go through Stripe's secure payment page, where you choose the amount.
+            Thank you for helping Tree Host get to launch!</p>
+          <div class="protect-note" id="donate-protect" hidden>
+            <b>Pre-launch protection:</b> if Tree Host doesn't go live, your contribution is refunded <b>in full</b> to your card. You don't have to ask.
+          </div>
+          <div class="d-error" id="d-error" hidden></div>
+          <button class="block" id="d-go">Contribute</button>
+          <p class="small muted d-fine">One payment through Stripe; it doesn't renew. Tree Host is a business, so contributions aren't
+            tax-deductible, and they don't buy a plan. The in-game badge is a cosmetic thank-you. Questions? <a data-email="billing" href="#">Email billing</a>.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section style="padding-top:0" id="costs">
+    <div class="wrap">
+      <div class="section-head reveal"><h2>Planned launch costs</h2>
+        <p>Here are the current budget estimates and unpaid launch items. The game server has not been purchased or rented, and provider prices must be reconfirmed before spending.</p></div>
+      <div class="faq" style="margin-bottom:34px">
+        <details class="reveal" id="protection-faq"><summary>What if Tree Host doesn't launch?</summary>
+          <p><b>Your money is safe.</b> Every payment made before launch, the Founding Lifetime and every contribution, carries a simple promise: if the project doesn't go live, every pre-launch payment is refunded in full to your original payment method within 14 days, without you having to ask. If we fail to launch, we refund everyone who backed us.</p></details>
+        <details class="reveal"><summary>What is the Founding Lifetime?</summary>
+          <p>The first 25 people can buy the whole Lifetime plan, 4 servers of any type and version (4 GB each), 2 proxies and priority support, for <b>$199 once</b> instead of the later Lifetime price. It never renews. You also get the FOUNDER in-game badge on Tree Host servers that run plugins, and your name on the supporters wall below. When all 25 are claimed, the card above shows sold out and Lifetime returns at its regular price.</p></details>
+      </div>
+      <div class="receipt reveal" id="receipt"><p class="muted">Loading...</p></div>
+    </div>
+  </section>
+
+  <section style="padding-top:0" id="wall-section" hidden>
+    <div class="wrap">
+      <div class="section-head reveal"><h2>Our supporters</h2><p>The people helping Tree Host grow. Thank you!</p></div>
+      <div class="supporters" id="wall"></div>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+  <script src="/icons.js"></script>
+  <script src="/site.js"></script>
+  <script src="/prelaunch.js" defer></script>
+  <script>
+  (() => {
+    const $ = (s) => document.querySelector(s);
+    const esc = window.esc || ((v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]));
+    const money = (cents) => `$${(cents / 100).toLocaleString('en-US', { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 })}`;
+    const PRESETS = [300, 500, 1000, 2500, 5000];
+    let amount = 1000;
+    let info = null;
+
+    $('#amounts').innerHTML = PRESETS.map((c) => `<button type="button" class="amount" role="radio" data-c="${c}">${money(c)}</button>`).join('')
+      + '<button type="button" class="amount" role="radio" data-c="custom">Other</button>';
+    const pick = (c) => {
+      document.querySelectorAll('.amount').forEach((b) => {
+        const on = b.dataset.c === String(c);
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-checked', on);
+      });
+      $('#custom-wrap').hidden = c !== 'custom';
+      if (c === 'custom') {
+        $('#custom').focus();
+        amount = Math.round(Number($('#custom').value) * 100) || 0;
+      } else amount = c;
+      label();
+    };
+    const TIER_BADGE = { supporter: '♥ SUPPORTER', founder: '★ FOUNDER', legend: '✦ LEGEND' };
+    let tiers = [];
+    const showTier = () => {
+      const t = tiers.find((x) => amount >= x.minCents);
+      $('#tier-now').innerHTML = t ? `Your badge: <span class="tier-pill tier-${esc(t.id)}">${TIER_BADGE[t.id]}</span>` : '';
+    };
+    const label = () => {
+      $('#d-go').textContent = info && info.mode === 'off' ? 'Contribute with Stripe' : amount >= 100 ? `Contribute ${money(amount)}` : 'Contribute';
+      showTier();
+    };
+    document.querySelectorAll('.amount').forEach((b) => b.addEventListener('click', () => pick(b.dataset.c === 'custom' ? 'custom' : Number(b.dataset.c))));
+    $('#custom').addEventListener('input', () => {
+      amount = Math.round(Number($('#custom').value) * 100) || 0;
+      label();
+    });
+    pick(1000);
+
+    const showError = (msg) => {
+      $('#d-error').textContent = msg;
+      $('#d-error').hidden = !msg;
+    };
+
+    const render = (d) => {
+      info = d;
+      $('#fund-title').textContent = d.title;
+      (window.TH_COUNT_UP || ((el, v, f) => { el.textContent = f(v); }))($('#fund-raised'), d.raisedCents / 100, (v) => money(Math.round(v * 100)));
+      $('#fund-target').textContent = d.targetCents ? ` raised of ${money(d.targetCents)}` : ' raised';
+      const pct = d.targetCents ? Math.min(100, Math.round((d.raisedCents / d.targetCents) * 100)) : 0;
+      $('#fund-bar-wrap').hidden = !d.targetCents;
+      $('#fund-bar-wrap').setAttribute('aria-valuenow', pct);
+      (window.TH_REVEAL_BAR || ((el, set) => requestAnimationFrame(set)))($('#fund-bar-wrap'), () => ($('#fund-fill').style.width = `${Math.max(pct, d.raisedCents ? 2 : 0)}%`));
+      $('#fund-count').textContent = d.count ? `${d.count} supporter${d.count === 1 ? '' : 's'}` : '';
+      $('#fund-note').textContent = d.targetCents && d.raisedCents >= d.targetCents
+        ? 'Goal reached: thank you! Every extra dollar still goes straight into Tree Host.'
+        : !d.count ? 'Nobody has chipped in yet. Be the first: your name goes at the top of the supporters wall.'
+          : d.targetCents ? `${pct}% of the way there.` : '';
+      renderGoal(d);
+      $('#wall-section').hidden = !d.supporters.length;
+      $('#wall').innerHTML = d.supporters.map((s) => `
+        <div class="supporter${s.tier ? ` tier-${esc(s.tier)}` : ''}">
+          ${s.mcName ? `<img class="sup-ava sup-head" src="/api/mc/avatar/${encodeURIComponent(s.mcName)}/96" width="48" height="48" alt="" loading="lazy">`
+            : `<div class="sup-ava">${esc((s.name || '?').trim().charAt(0).toUpperCase())}</div>`}
+          <div><b>${esc(s.name)}</b>${s.tier ? ` <span class="tier-pill tier-${esc(s.tier)}">${TIER_BADGE[s.tier] || ''}</span>` : ''}${s.message ? `<p>${esc(s.message)}</p>` : ''}<span class="small muted">${new Date(s.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</span></div>
+        </div>`).join('');
+      tiers = d.tiers || [];
+      $('#tier-box').hidden = !tiers.length;
+      $('#tier-list').innerHTML = tiers.slice().reverse().map((t) => `<span class="tier-pill tier-${esc(t.id)}">${TIER_BADGE[t.id] || esc(t.label)}</span> <span class="small muted">${money(t.minCents)}+</span>`).join('<span class="tier-sep">·</span>');
+      showTier();
+      label();
+      // Without payments on this site, the button opens the Stripe donation page, where the amount is chosen:
+      // the amount buttons, name and message would be ignored, so they're hidden.
+      const viaLink = !!d.fallbackUrl;
+      ['#amounts', '#custom-wrap', '#d-name', '#d-message', '#d-listed', '#d-mc', '#tier-box'].forEach((sel) => {
+        const el = $(sel).closest('.d-field, .d-check') || $(sel);
+        el.hidden = viaLink || (sel === '#custom-wrap' && el.hidden);
+        if (viaLink) el.style.display = 'none';
+      });
+      $('#via-link').hidden = !viaLink;
+      renderReceipt(d);
+    };
+
+    // ----- the next goal (hero): the first concrete thing the money does -----
+    // Switching on the game server takes its first month plus OVH's setup fee, both from the cost list. Once that's
+    // covered, the goal is the whole launch fund. Small and specific gets people to give; "$0 of $2,000" doesn't.
+    const renderGoal = (d) => {
+      const items = (d.costs && d.costs.items) || [];
+      const first = items.filter((i) => ['server', 'setup'].includes(i.id) && i.status !== 'paid');
+      const firstCents = first.reduce((n, i) => n + (i.cents || 0), 0);
+      const onFirst = firstCents > 0 && d.raisedCents < firstCents;
+      const goal = onFirst ? firstCents : d.targetCents;
+      if (!goal || (!onFirst && d.raisedCents >= goal)) { $('#hero-goal').hidden = true; return; }
+      $('#hero-goal').hidden = false;
+      $('#hg-name').textContent = onFirst ? 'Next goal: switch on the first game server' : 'Next goal: the whole launch fund';
+      $('#hg-amt').textContent = `${money(d.raisedCents)} of ${money(goal)}`;
+      const pct = Math.min(100, Math.round((d.raisedCents / goal) * 100));
+      $('#hg-bar').setAttribute('aria-valuenow', pct);
+      requestAnimationFrame(() => ($('#hg-fill').style.width = `${Math.max(pct, d.raisedCents ? 2 : 0)}%`));
+      const left = money(goal - d.raisedCents);
+      $('#hg-note').textContent = onFirst
+        ? `${left} more pays the machine's first month and its setup fee, and the first Minecraft servers can go live. ${d.count ? `${d.count} ${d.count === 1 ? 'person has' : 'people have'} chipped in.` : 'Be the first to chip in: even $3 moves the bar.'}`
+        : `${left} to go. ${d.count} ${d.count === 1 ? 'person has' : 'people have'} chipped in.`;
+    };
+
+    // Chip in: picks the amount and goes to the form (name and Minecraft name are optional; the button is ready).
+    document.querySelectorAll('[data-chip]').forEach((b) => b.addEventListener('click', () => {
+      pick(Number(b.dataset.chip));
+      const form = $('#donate-form');
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(() => $('#d-go').focus({ preventScroll: true }), 500);
+    }));
+
+    // After paying: share Tree Host (the phone's share sheet, or copy the link).
+    $('#share').addEventListener('click', async () => {
+      const data = { title: 'Tree Host', text: 'I backed Tree Host, Minecraft server hosting that sleeps when nobody is playing. Help it launch:', url: `${location.origin}/contribute` };
+      try {
+        if (navigator.share) await navigator.share(data);
+        else { await navigator.clipboard.writeText(`${data.text} ${data.url}`); $('#share').textContent = 'Link copied'; }
+      } catch {}
+    });
+
+    // ----- the receipt: every cost, the totals, and how far donations go -----
+    const PER = { month: '/mo', year: '/yr', once: '' };
+    const renderReceipt = (d) => {
+      const items = (d.costs && d.costs.items) || [];
+      const box = $('#receipt');
+      if (!items.length) {
+        box.innerHTML = '<p class="muted">The cost list is being written. Check back soon.</p>';
+        return;
+      }
+      const once = items.filter((c) => c.period === 'once');
+      const recurring = items.filter((c) => c.period !== 'once');
+      const onceTotal = once.reduce((n, c) => n + c.cents, 0);
+      const onceDue = once.filter((c) => c.status !== 'paid').reduce((n, c) => n + c.cents, 0);
+      const monthly = recurring.reduce((n, c) => n + (c.period === 'year' ? c.cents / 12 : c.cents), 0);
+      // Break-even: every monthly cost x 12, plus yearly costs; the first year also has the one-time costs.
+      const monthCents = recurring.filter((c) => c.period === 'month').reduce((n, c) => n + c.cents, 0);
+      const yearCents = recurring.filter((c) => c.period === 'year').reduce((n, c) => n + c.cents, 0);
+      const perYear = monthCents * 12 + yearCents;
+      const firstYear = onceTotal + perYear;
+      // Stripe keeps about 2.9% + 30 cents of each card payment made through the website.
+      const fees = Math.round(d.siteCents * 0.029 + d.siteCount * 30);
+      const net = Math.max(0, d.raisedCents - fees);
+      // Donations go to unpaid one-time costs first (in order), then to months of running costs.
+      let pool = net;
+      const covered = (cents) => {
+        const c = Math.min(pool, cents);
+        pool -= c;
+        return c;
+      };
+      const onceCover = once.map((c) => (c.status === 'paid' ? undefined : covered(c.cents)));
+      const months = monthly > 0 ? pool / monthly : 0;
+      const status = (c) => (c.status === 'paid' ? '<span class="r-tag paid">Paid</span>' : '<span class="r-tag">Not paid yet</span>');
+      const line = (c, cover) => `
+        <div class="r-line">
+          <div class="r-row"><span class="r-name">${esc(c.name)}</span><span class="r-dots"></span><span class="r-amt">${money(c.cents)}${PER[c.period]}</span></div>
+          ${c.period === 'month' ? `<div class="r-row r-small r-x12"><span>${money(c.cents)} &times; 12 months</span><span class="r-dots"></span><span>${money(c.cents * 12)}/yr</span></div>` : ''}
+          <div class="r-sub"><span>${esc(c.detail)}</span>${status(c)}</div>
+          ${cover !== undefined ? `<div class="r-cover"><div class="r-cover-bar"><div style="width:${c.cents ? Math.round((cover / c.cents) * 100) : 0}%"></div></div>
+            <span>${cover >= c.cents ? 'Covered by contributions' : `${money(cover)} of ${money(c.cents)} from contributions`}</span></div>` : ''}
+        </div>`;
+      const updated = d.costs.updatedAt ? new Date(d.costs.updatedAt).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }) : '';
+      box.innerHTML = `
+        <div class="r-head"><div class="r-brand"><img src="/brand/tree-host-icon.svg" alt="" width="26" height="26">Tree Host</div>
+          <div class="r-meta">Running costs${updated ? `<br>Updated ${esc(updated)}` : ''}</div></div>
+        ${once.length ? `<div class="r-group">One-time</div>${once.map((c, i) => line(c, onceCover[i])).join('')}` : ''}
+        ${recurring.length ? `<div class="r-group">Ongoing</div>${recurring.map((c) => line(c)).join('')}` : ''}
+        <div class="r-rule"></div>
+        ${once.length ? `<div class="r-row r-total"><span>One-time total</span><span class="r-dots"></span><span>${money(onceTotal)}</span></div>` : ''}
+        ${monthCents ? `<div class="r-row r-small"><span>Monthly costs ${money(monthCents)} &times; 12</span><span class="r-dots"></span><span>${money(monthCents * 12)}</span></div>` : ''}
+        ${yearCents ? `<div class="r-row r-small"><span>Yearly costs</span><span class="r-dots"></span><span>${money(yearCents)}</span></div>` : ''}
+        ${recurring.length ? `<div class="r-row r-total"><span>Running costs per year</span><span class="r-dots"></span><span>${money(perYear)}</span></div>` : ''}
+        ${recurring.length ? `
+        <div class="r-group">To break even</div>
+        ${once.length ? `<div class="r-row r-total"><span>First year (one-time + 12 months)</span><span class="r-dots"></span><span>${money(firstYear)}</span></div>` : ''}
+        <div class="r-row r-total"><span>${once.length ? 'Every year after that' : 'Every year'}</span><span class="r-dots"></span><span>${money(perYear)}</span></div>
+        <div class="r-row r-small"><span>That's at least, every month</span><span class="r-dots"></span><span>${money(Math.ceil(perYear / 12))}/mo</span></div>
+        <div class="r-cover r-break"><div class="r-cover-bar"><div style="width:${Math.min(100, Math.round((net / firstYear) * 100))}%"></div></div>
+          <span>${money(net)} of the ${money(firstYear)} ${once.length ? 'first year' : 'year'} from contributions (${Math.min(100, Math.round((net / firstYear) * 100))}%)</span></div>` : ''}
+        <div class="r-rule double"></div>
+        <div class="r-row"><span>Contributions so far</span><span class="r-dots"></span><span>${money(d.raisedCents)}</span></div>
+        ${fees ? `<div class="r-row r-small"><span>Stripe's card fee (about 2.9% + 30¢ each)</span><span class="r-dots"></span><span>&minus;${money(fees)}</span></div>` : ''}
+        <div class="r-row r-total"><span>Goes to the costs above</span><span class="r-dots"></span><span>${money(net)}</span></div>
+        <div class="r-summary">${
+          !net
+            ? 'No contributions yet. Yours would be the first!'
+            : onceDue && net < onceDue
+              ? `Contributions so far cover <b>${Math.round((net / onceDue) * 100)}%</b> of the one-time costs still to pay. After those, every dollar goes to running costs.`
+              : monthly
+                ? `Contributions so far cover ${onceDue ? 'the one-time costs still to pay and ' : ''}<b>${months >= 1 ? `${months.toFixed(1)} months` : `${Math.round(months * 30)} days`}</b> of running costs.`
+                : 'Contributions so far cover all of the costs above. Thank you!'
+        }</div>
+        <p class="r-foot">Payments for plans also go toward these costs. This list is kept up to date by Tree Host.</p>`;
+    };
+    // ----- the Founding Lifetime card (state from GET /api/plans, never /api/donations) -----
+    // Signed-in visitors get a confirmCheckout-style flow here (same consent checkboxes the
+    // dashboard uses); signed-out visitors go to signup with the founding intent, which the
+    // dashboard picks up after signup. On any plans failure the card simply stays hidden.
+    const FOUNDING = { planId: 'founding-lifetime', plan: null, me: null, barDone: false, mode: null, staging: false, fallback: false, paymentLink: null };
+
+    const recomputeFallback = () => {
+      // The payment link takes over when the in-app checkout can't run: payments off,
+      // a demo/staging preview, or the visitor has no account to attach the purchase to.
+      const staging = FOUNDING.staging;
+      FOUNDING.fallback = (!FOUNDING.me || staging) && (FOUNDING.mode === 'off' || FOUNDING.mode === 'demo' || staging);
+    };
+    // Buyer protection note: shown while the site is pre-launch (TREEHOST_PRELAUNCH=1, TREEHOST_LAUNCHED unset).
+    fetch('/api/site').then((r) => r.json()).then((site) => {
+      const show = !!(site && site.prelaunch && !site.launched);
+      const el = $('#founding-protect');
+      if (el) el.hidden = !show;
+      const dp = $('#donate-protect');
+      if (dp) dp.hidden = !show;
+    }).catch(() => {});
+    fetch('/api/auth/me')
+      .then((r) => r.json())
+      .then((me) => {
+        FOUNDING.me = me.user ? me : null;
+        FOUNDING.staging = !!me.staging;
+        // Recompute: the plans fetch may have finished first (it usually does) and computed
+        // the fallback with me=null, which would send a signed-in visitor to the payment
+        // link instead of their in-app checkout.
+        recomputeFallback();
+        if (FOUNDING.fetched) renderFounding();
+      })
+      .catch(() => {});
+
+    const renderFounding = () => {
+      const p = FOUNDING.plan;
+      if (!p) return;
+      const card = $('#founding-card');
+      const sold = !!p.soldOut;
+      const left = Number(p.unitsLeft) || 0;
+      const cap = Number(p.capTotal) || 25;
+      const claimed = Math.max(0, Math.min(cap, cap - left));
+      const pct = cap ? Math.round((claimed / cap) * 100) : 0;
+      card.classList.toggle('sold-out', sold);
+      $('#founding-tag').textContent = sold ? 'SOLD OUT' : 'FOUNDING PRE-SALE';
+      $('#founding-bar-wrap').setAttribute('aria-valuemax', cap);
+      $('#founding-bar-wrap').setAttribute('aria-valuenow', claimed);
+      $('#founding-count').textContent = sold ? `${cap} of ${cap} claimed` : `${left} of ${cap} left at this price`;
+      if (!sold) (window.TH_COUNT_UP || ((el, v) => { el.textContent = String(v); }))($('#founding-count'), left, (v) => `${v} of ${cap} left at this price`);
+      const go = $('#founding-cta');
+      if (sold) {
+        go.textContent = 'Sold out. All 25 founding spots claimed';
+        go.disabled = true;
+        go.classList.remove('btn-cta');
+        go.classList.add('btn-ghost');
+        const foot = $('#founding-foot');
+        foot.hidden = false;
+        foot.innerHTML = 'All 25 founding spots are gone. Thank you! You can still back the <a href="#fund">launch fund</a> below'
+          + (window.TH_DISCORD ? `, or join the <a data-discord href="${esc(window.TH_DISCORD)}" target="_blank" rel="noopener">Discord</a> to hear when more Lifetime spots open.` : '.');
+      } else {
+        go.textContent = `Get Founding Lifetime. ${money(p.priceCents)}`;
+        go.disabled = false;
+      }
+      // Anchor the deal to the real Lifetime price: the founding card shows what
+      // you save against the plan staff set in the Staff Console (billing → plans).
+      const lp = FOUNDING.lifetime || null;
+      const lpEl = $('[data-founding-lifetime-price]');
+      if (lpEl) {
+        lpEl.innerHTML = lp
+          ? `The ${esc(lp.name)} plan, at the founding price. ${money(lp.priceCents)} later. Pay once, keep it forever.`
+          : 'Everything in the Lifetime plan, at the founding price. Pay once, keep it forever.';
+      }
+      card.hidden = false;
+      card.classList.add('in'); // the scroll-reveal pass already ran by the time the data lands
+      if (!FOUNDING.barDone) {
+        FOUNDING.barDone = true;
+        // Animate when the bar scrolls into view (TH_REVEAL_BAR is reduced-motion aware).
+        (window.TH_REVEAL_BAR || ((el, set) => requestAnimationFrame(set)))($('#founding-bar-wrap'), () => ($('#founding-fill').style.width = `${Math.max(pct, claimed ? 2 : 0)}%`));
+      } else $('#founding-fill').style.width = `${pct}%`;
+    };
+
+    // The card renders when both answers are in; either one failing leaves it hidden.
+    const foundingGo = () => {
+      FOUNDING.fetched = true;
+      renderFounding();
+    };
+    fetch('/api/plans')
+      .then((r) => { if (!r.ok) throw new Error('plans ' + r.status); return r.json(); })
+      .then((data) => {
+        FOUNDING.plan = (data.plans || []).find((p) => p.founding) || null;
+        FOUNDING.lifetime = (data.plans || []).find((p) => p.oneTime && !p.founding) || null;
+        // Fallback checkout (a Stripe payment link) for when the in-app flow can't run:
+        // payments off (mode 'off'/'demo' preview) or the staging site. Signed-out visitors
+        // still go to signup (their purchase completes from the dashboard after they have
+        // an account); the link is for visitors who just want to pay.
+        FOUNDING.paymentLink = data.foundingPaymentLink || null;
+        FOUNDING.mode = data.mode;
+        recomputeFallback();
+        if (!FOUNDING.plan) return;
+        if (data.mode === 'demo') FOUNDING.demo = true;
+        foundingGo();
+      })
+      .catch(() => {}); // card stays hidden; the launch fund and donation form are unaffected
+
+    $('#founding-cta').addEventListener('click', async () => {
+      const p = FOUNDING.plan;
+      if (!p || p.soldOut) return;
+      if (FOUNDING.fallback && FOUNDING.paymentLink) {
+        // In-app checkout can't run here (payments off / staging): the button still works —
+        // it opens the Founding Lifetime Stripe payment link directly.
+        location.href = FOUNDING.paymentLink;
+        return;
+      }
+      if (!FOUNDING.me) {
+        try { sessionStorage.setItem('th_founding_intent', '1'); } catch {}
+        location.href = '/dashboard?signup&plan=founding-lifetime';
+        return;
+      }
+      // Same confirmation the dashboard's checkout uses: one-time terms + the consent checkboxes.
+      const card = $('#founding-card');
+      const modal = document.createElement('div');
+      modal.className = 'vmodal founding-modal';
+      modal.innerHTML = `<div class="founding-check">
+          <h3>${esc(p.name)}</h3>
+          <div class="founding-check-price"><b>${money(p.priceCents)}</b><span> once</span></div>
+          <p class="muted small" style="margin:6px 0 0">A single payment. It never renews and you are never charged again for this plan.</p>
+          ${FOUNDING.demo ? '<p class="muted small" style="margin:6px 0 0">Demo mode: no real payment is taken. The plan activates instantly.</p>' : ''}
+          <form class="stack" id="founding-form" style="margin-top:12px">
+            <label class="founding-agree"><input type="checkbox" name="adult" required> <span>I am 18 or older, or my parent or guardian agrees and is paying.</span></label>
+            <label class="founding-agree"><input type="checkbox" name="withdrawal" required> <span>Start my server right away. If I live in the EU or UK, I understand I lose my 14-day right to cancel once it starts.</span></label>
+            <p class="small muted" style="margin:0">By paying you agree to the <a href="/terms" target="_blank" rel="noopener">Terms of Service</a>, including the <a href="/terms#refunds" target="_blank" rel="noopener">refund policy</a>.</p>
+            <div class="founding-actions"><button type="button" class="btn-ghost" data-cancel>Back</button><button class="btn-cta" id="founding-go">Pay ${money(p.priceCents)}</button></div>
+            <p class="d-error" id="founding-error" hidden></p>
+          </form>
+        </div>`;
+      const close = () => modal.remove();
+      modal.addEventListener('mousedown', (e) => e.target === modal && close());
+      modal.querySelector('[data-cancel]').addEventListener('click', close);
+      document.addEventListener('keydown', function key(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', key); } });
+      document.body.appendChild(modal);
+      const err = (msg) => {
+        const box = modal.querySelector('#founding-error');
+        box.textContent = msg;
+        box.hidden = !msg;
+      };
+      modal.querySelector('#founding-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const go = modal.querySelector('#founding-go');
+        const label = go.textContent;
+        err('');
+        go.disabled = true;
+        go.textContent = 'Opening checkout...';
+        try {
+          const r = await fetch('/api/billing/checkout', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              planId: FOUNDING.planId,
+              consent: { renewal: false, adult: e.target.adult.checked, withdrawal: e.target.withdrawal.checked },
+            }),
+          });
+          const d = await r.json();
+          if (!r.ok) throw new Error(d.message || d.error || 'Something went wrong. Please try again.');
+          close();
+          if (d.demo) {
+            // Demo mode: the plan is active already. Show the buyer's own thank-you on
+            // the card (it flips to sold-out styling, like mockup E but personal) and
+            // refresh the launch fund so the new founder counts toward it.
+            card.classList.add('sold-out');
+            $('#founding-tag').textContent = 'FOUNDER';
+            $('#founding-count').textContent = 'Thank you. You are one of the founding 25!';
+            // The modal is already closed, so its button is detached. Update the card's own CTA.
+            const cta = $('#founding-cta');
+            cta.textContent = 'Sold out. All 25 founding spots claimed';
+            cta.disabled = true;
+            $('#founding-foot').hidden = false;
+            $('#founding-foot').innerHTML = 'Welcome aboard, founder! Your FOUNDER badge is on its way. See your servers in the <a href="/dashboard">dashboard</a>.';
+            load();
+            // Refresh the founding row so the spots bar shows the purchase.
+            fetch('/api/plans').then((r) => r.json()).then((data) => {
+              FOUNDING.plan = (data.plans || []).find((p) => p.founding) || null;
+              if (FOUNDING.plan) renderFounding();
+            }).catch(() => {});
+          } else location.href = d.url;
+        } catch (e2) {
+          err(e2.message);
+          go.disabled = false;
+          go.textContent = label;
+        }
+      });
+    });
+
+    const load = () => fetch('/api/donations').then((r) => r.json()).then(render).catch(() => {});
+
+    $('#donate-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showError('');
+      if (info && info.fallbackUrl) return (location.href = info.fallbackUrl);
+      if (!(amount >= 100)) return showError('Choose an amount of at least $1.');
+      const go = $('#d-go');
+      go.disabled = true;
+      go.textContent = 'Opening checkout...';
+      try {
+        const r = await fetch('/api/donations', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ amountCents: amount, name: $('#d-name').value, message: $('#d-message').value, listed: $('#d-listed').checked, mcName: $('#d-mc').value.trim() }),
+        });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.error || 'Something went wrong. Please try again.');
+        location.href = d.url;
+      } catch (err) {
+        showError(err.message);
+        go.disabled = false;
+        label();
+      }
+    });
+
+    const showThanks = (text) => {
+      $('#donate-body').hidden = true;
+      $('#thanks').hidden = false;
+      if (text) $('#thanks-text').textContent = text;
+    };
+    $('#again').addEventListener('click', () => {
+      $('#thanks').hidden = true;
+      $('#donate-body').hidden = false;
+    });
+
+    const params = new URLSearchParams(location.search);
+    if (params.has('thanks')) {
+      history.replaceState(null, '', '/contribute');
+      const sid = params.get('session_id');
+      showThanks();
+      (sid
+        ? fetch('/api/donations/confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ sessionId: sid }) }).then((r) => r.json())
+        : Promise.resolve({ status: 'paid' })
+      )
+        .then((r) => r.status === 'paid' && r.amountCents ? showThanks(`Your ${money(r.amountCents)} contribution helps Tree Host grow. Stripe emails you a receipt.`) : null)
+        .catch(() => {})
+        .finally(load);
+    } else load();
+  })();
+  </script>
+</body>
+</html>

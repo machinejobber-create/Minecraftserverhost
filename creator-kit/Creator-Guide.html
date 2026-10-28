@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tree Host Creator Guide</title>
+  <style>
+    :root { --bg: #ffffff; --ink: #132018; --muted: #5b6b61; --line: #dfe7e1; --brand: #2f9e5e; --soft: #e9f7ef; --warn: #fff6dd; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0d1510; --ink: #e6efe9; --muted: #9fb0a5; --line: #24332a; --brand: #5fd18f; --soft: #14261b; --warn: #2a2410; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+    .page { max-width: 860px; margin: 0 auto; padding: 36px 20px 64px; }
+    h1 { font-size: 30px; margin: 0; }
+    .sub { color: var(--muted); margin: 4px 0 0; }
+    h2 { font-size: 21px; margin: 34px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+    table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+    th, td { text-align: left; vertical-align: top; padding: 7px 9px; border-bottom: 1px solid var(--line); }
+    code { background: var(--soft); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+    .box { background: var(--soft); border-left: 4px solid var(--brand); padding: 12px 16px; border-radius: 6px; margin: 12px 0; }
+    .warn { background: var(--warn); border-left: 4px solid #e0a800; padding: 12px 16px; border-radius: 6px; margin: 12px 0; }
+    .read { border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+    .read b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 4px; }
+    ul, ol { padding-left: 22px; }
+    @media print { h2 { break-after: avoid; } }
+  </style>
+</head>
+<body>
+<div class="page">
+  <h1>Tree Host Creator Guide</h1>
+  <p class="sub">How the creator program works, what's in this kit, and what you can say. Updated 28 October 2026.</p>
+
+  <h2>1. How you earn</h2>
+  <ul>
+    <li>Your link is <code>demo.treehost.online/YOURCODE</code>. It's on your creator dashboard with a copy button.</li>
+    <li>When someone signs up through your link and makes their <b>first payment</b>, you earn a share of that payment:
+      <b>10%</b> at Bronze, <b>15%</b> at Silver (from 5 paying referrals), <b>20%</b> at Gold (from 25).</li>
+    <li>It's paid <b>once per player</b>, on their first payment. Renewals don't earn again.</li>
+    <li>The <b>Founding Lifetime</b> pre-sale earns no commission. If that player later buys another plan, that one does.</li>
+    <li>If you have a viewer discount code, anyone who signs up through your link gets it filled in at checkout automatically.
+      It only applies to their first payment, and your share is worked out on the discounted price.</li>
+    <li>If a first payment is refunded, the commission for it is taken back.</li>
+    <li>Connect a payout account on your dashboard (PayPal, Venmo, bank transfer or Stripe are paid automatically; Cash App, Ko-fi or Buy Me a Coffee within 3 days)
+      and pick a minimum between $5 and $500. When your balance reaches it, you're paid without asking.</li>
+  </ul>
+  <div class="warn"><b>Tree Host hasn't launched yet.</b> People can sign up through your link now; plans open at launch, and the
+    discount waits on their account until their first payment. Say "launching soon", not "available now".</div>
+
+  <h2>2. What's in the kit</h2>
+  <table>
+    <tr><th>Folder</th><th>What it is</th></tr>
+    <tr><td><code>broll/16x9/</code></td><td>1080p footage for normal videos: creating a server, the live console, one-click plugins, backups, the website, pricing</td></tr>
+    <tr><td><code>broll/9x16/</code></td><td>The same footage, vertical, for Shorts, TikTok and Reels</td></tr>
+    <tr><td><code>broll/00-full-dashboard-tour-original.mp4</code></td><td>The full dashboard tour, uncut</td></tr>
+    <tr><td><code>overlays/</code></td><td>A "Tree Host" lower third and a logo sting: transparent <code>.mov</code> (Premiere, DaVinci, Final Cut) and green screen <code>.mp4</code> (CapCut, phone editors)</td></tr>
+    <tr><td><code>cards/</code></td><td>End cards (16:9 and vertical) that say "Link in the description"; the <b>QR end screen</b> (<code>qr-end-screen-*</code>, a 6-second video and a still, 16:9 and vertical) whose QR code opens the launch fund; and a Discord QR code</td></tr>
+    <tr><td><code>logos/</code></td><td>App icon, transparent tree, wordmark for dark and light backgrounds</td></tr>
+    <tr><td><code>music/</code></td><td>Ten original Tree Host tracks (lo-fi, chill, jazzy, upbeat, ambient, focus), free in any of your videos and streams. Credit "Music: Tree Host (treehost.online)"; terms in MUSIC-LICENSE.txt and at treehost.online/music-license</td></tr>
+    <tr><td><code>screenshots/</code></td><td>Dashboard and website stills</td></tr>
+  </table>
+  <p>Also on your dashboard: a <b>stream card</b> for OBS with your link, discount and a QR code, and a <b>video description</b> with your link, ready to paste.</p>
+
+  <h2>3. What the Creator Agreement asks of every stream and video</h2>
+  <p>You agreed to these in the <a href="https://treehost.online/creator-agreement">Creator Agreement</a>. Missing one? You get 7 days to fix it.</p>
+  <table>
+    <tr><th>Where</th><th>What to do</th></tr>
+    <tr><td>Every live stream</td><td>Add your stream card to OBS (a Browser source) on <b>every scene</b>, for the <b>whole stream</b>, not covered or cropped. Pick the layout that fits around your webcam or VTuber model and chat (the links are on your dashboard): card 1000 × 300, bar 1000 × 100, compact 520 × 160 or tall 340 × 520. Put your link in the stream description or a chat command.</td></tr>
+    <tr><td>Every video</td><td>Paste the video description from your dashboard (keep the last line), and include an ad spot of <b>at least 30 seconds</b> in the first half of the video (or its first 5 minutes): read the 30- or 60-second script below over the <code>broll/16x9</code> clips, add the lower third, end on the end card or the QR end screen.</td></tr>
+    <tr><td>A Short (60 s or less)</td><td>No 30-second spot needed: mention Tree Host out loud or on screen over the <code>broll/9x16</code> clips and finish on the vertical end card. Put the link in the description, bio or a pinned comment, and say "link in my bio".</td></tr>
+  </table>
+
+  <h2>The QR end screen: the last seconds of your ad</h2>
+  <p>The QR code on <code>cards/qr-end-screen-1920x1080.mp4</code> (or <code>-vertical-1080x1920</code> for Shorts) opens <b>demo.treehost.online/contribute</b>, the launch fund. Viewers who want to help Tree Host launch can scan it from their phone.</p>
+  <ul>
+    <li>Put it right after you finish talking about Tree Host, for <b>at least 4 seconds</b>, so people have time to get their phone out.</li>
+    <li>Don't cover the QR code with captions, stickers or your facecam, and don't crop it. Keep the refund line along the bottom.</li>
+    <li>Say it over the screen: "Scan the code on screen to back the launch, or use my link in the description."</li>
+    <li>Your own creator link still goes in the description: the QR end screen is for the launch fund.</li>
+  </ul>
+
+  <h2>4. Scripts (say it your way)</h2>
+  <div class="read"><b>15 seconds: an extra mention only (a video still needs a 30-second spot)</b>
+    Quick shout-out to Tree Host: Minecraft server hosting where your server sleeps when nobody's online, so plans start at five dollars a month.
+    It's launching soon. My link's in the description.</div>
+  <div class="read"><b>30 seconds, over the B-roll</b>
+    [create a server] This video is sponsored through Tree Host's creator program. It's Minecraft server hosting, built by a small independent team.
+    You pick Paper, Purpur, Fabric, Forge, NeoForge or Vanilla, on a supported version, and Tree Host sets it up with the right Java for you.
+    [console, plugins] You get a live console in your browser and one-click plugins from Modrinth.
+    [pricing] When nobody's online for 15 minutes the server sleeps, which keeps plans from five dollars a month.
+    [end card] It's launching soon. Sign up through my link in the description.</div>
+  <div class="read"><b>60 seconds, over the B-roll</b>
+    [lower third] Quick one before we start: I'm part of Tree Host's creator program, so I earn if you sign up through my link.
+    [create a server] Tree Host is Minecraft server hosting built by a small independent team. Pick a server type, Paper, Purpur, Fabric, Forge, NeoForge, Vanilla or a proxy, on a supported version,
+    [console] and you get a live console right in your browser,
+    [plugins] plugins and Fabric modpacks from Modrinth in one click,
+    [backups] and backups for when someone blows up spawn.
+    [pricing] The twist: when nobody's been online for 15 minutes, your server saves and goes to sleep, and it starts again when someone joins. That's how plans start at five dollars a month.
+    [end card] It's launching soon. If you sign up through my link, you get a discount on your first payment. Link's in the description.
+    [QR end screen] And if you want to help it launch, scan the code on screen.</div>
+  <p>Only use the discount line if your dashboard shows a viewer discount code.</p>
+
+  <h2>5. The rules (the full version is the Creator Agreement)</h2>
+  <div class="box"><b>You must tell viewers you earn from the link.</b>
+    <ul>
+      <li>On YouTube, tick "Includes paid promotion" when uploading.</li>
+      <li>Say it out loud, for example "I earn if you sign up through my link."</li>
+      <li>Keep the last line of the description from your dashboard: "I earn a commission if you sign up through my link."</li>
+    </ul></div>
+  <ul>
+    <li>Say "launching soon" until Tree Host launches.</li>
+    <li>Only claim what this guide or the website says. Don't promise uptime numbers or DDoS protection. Forge is supported from Minecraft 1.12.2 and NeoForge from 1.20.2; check current version availability before recording.</li>
+    <li>Your opinion is yours. If you don't like something, you don't have to pretend.</li>
+  </ul>
+
+  <h2>6. Facts you can use</h2>
+  <table>
+    <tr><th>What</th><th>Details</th></tr>
+    <tr><td>Server types</td><td>Paper, Purpur, Folia, Spigot, CraftBukkit, Vanilla, Fabric, Forge (from 1.12.2), NeoForge (from 1.20.2), and Velocity, Waterfall and BungeeCord proxies. Check the current supported version list before publishing</td></tr>
+    <tr><td>Sleep</td><td>After 15 minutes with nobody online the server saves and stops; when someone joins it starts again</td></tr>
+    <tr><td>Dashboard</td><td>Live console, one-click plugins and Fabric modpacks from Modrinth, file manager, game settings, backups and restore, restart after a crash</td></tr>
+    <tr><td>Bedrock players</td><td>Geyser and Floodgate install in one click, so phone and console players can join</td></tr>
+    <tr><td>Plans</td><td>Sapling $5/month (2 GB) · Oak $9/month (4 GB) · Redwood $16/month (8 GB). Check the pricing page before you record: it's the source of truth</td></tr>
+    <tr><td>Who</td><td>Built by a small independent team. Production hosting is still pre-launch</td></tr>
+  </table>
+
+  <h2>7. Questions</h2>
+  <p>Email <b>promotion@treehost.online</b> or ask in the Tree Host Discord (<b>discord.gg/a37pbwajKd</b>). Send us your video when it's up: we'd love to share it.</p>
+</div>
+</body>
+</html>

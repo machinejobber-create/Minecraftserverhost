@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tree Host overlay: Kick hangout</title>
+  <link rel="stylesheet" href="/overlay/overlay.css">
+  <style>
+    /* A whole scene (1920 x 1080) for hanging out with chat on Kick. In OBS: this page at the bottom, your webcam on top at
+       60, 130 sized 1040 x 585. Everything that moves is small (pop-ins, bars, card swaps): the streaming PC has no
+       graphics card, so nothing full-screen animates and nothing is blurred. */
+    body { background: transparent; }
+    .hg { position: absolute; inset: 0; background:
+      linear-gradient(rgba(83, 252, 24, 0.035) 1px, transparent 1px) 0 0 / 60px 60px,
+      linear-gradient(90deg, rgba(83, 252, 24, 0.035) 1px, transparent 1px) 0 0 / 60px 60px,
+      radial-gradient(1000px 650px at 85% 0%, rgba(83, 252, 24, 0.13) 0%, transparent 60%),
+      radial-gradient(800px 600px at 0% 100%, rgba(83, 252, 24, 0.07) 0%, transparent 60%), #0b0e0f; color: #f4f7f5; }
+    .hg-top { position: absolute; left: 60px; right: 60px; top: 34px; height: 64px; display: flex; align-items: center; gap: 16px; font-size: 40px; font-weight: 900; }
+    .hg-top .logo { font-size: 54px; }
+    .hg-top .live-pill { margin-left: 8px; }
+    .hg-follow { margin-left: auto; display: flex; align-items: center; gap: 14px; font-size: 24px; font-weight: 800; }
+    .hg-follow b { color: #53fc18; font-style: italic; }
+    .hg-follow .n { font-size: 30px; font-weight: 950; font-style: italic; color: #f4f7f5; }
+    .hg-cam { position: absolute; left: 56px; top: 126px; width: 1048px; height: 593px; border: 4px solid #53fc18; border-radius: 14px; box-shadow: 0 0 0 2px #000, 0 20px 50px rgba(0, 0, 0, 0.6); }
+    .hg-cam::after { content: "your webcam goes here"; position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255, 255, 255, 0.15); font-size: 26px; font-weight: 800; }
+    .hg-name { position: absolute; left: 58px; top: 727px; display: flex; align-items: center; gap: 12px; font-size: 26px; white-space: nowrap; font-weight: 900; font-style: italic; }
+    .hg-name small { margin-left: 12px; font-size: 15px; color: #53fc18; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 900; }
+    /* the question for chat */
+    .hg-q { position: absolute; left: 56px; top: 772px; width: 1048px; height: 266px; padding: 16px 26px; box-sizing: border-box; background: rgba(11, 14, 15, 0.92);
+      border: 2px solid rgba(83, 252, 24, 0.45); border-radius: 14px; overflow: hidden; }
+    .hg-q-h { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 950; font-style: italic; letter-spacing: 2px; text-transform: uppercase; color: #53fc18; }
+    .hg-q-h .chat-ico { display: inline-block; animation: hg-bob 1.2s ease-in-out infinite alternate; }
+    .hg-q-h .left { margin-left: auto; color: #aab4ae; font-style: normal; letter-spacing: 0.5px; }
+    .hg-q-t { font-size: 34px; font-weight: 950; margin: 4px 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.1; }
+    .hg-opts { display: grid; gap: 8px; }
+    .hg-opt { position: relative; height: 38px; border-radius: 8px; background: rgba(255, 255, 255, 0.06); overflow: hidden; display: flex; align-items: center; padding: 0 14px; font-size: 22px; font-weight: 800; }
+    .hg-opt i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, rgba(83, 252, 24, 0.45), rgba(83, 252, 24, 0.25)); transition: width 0.6s ease; }
+    .hg-opt span, .hg-opt b { position: relative; }
+    .hg-opt .key { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; background: #53fc18; color: #0b0e0f; font-weight: 950; margin-right: 12px; }
+    .hg-opt b { margin-left: auto; font-size: 20px; color: #f4f7f5; font-variant-numeric: tabular-nums; }
+    .hg-q.swap { animation: hg-swap 0.6s ease both; }
+    /* chat */
+    .hg-chat { position: absolute; left: 1140px; top: 126px; width: 724px; height: 593px; box-sizing: border-box; padding: 16px 20px; background: rgba(11, 14, 15, 0.9);
+      border: 2px solid rgba(83, 252, 24, 0.35); border-radius: 14px; display: flex; flex-direction: column; }
+    .hg-chat-h { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 900; font-style: italic; padding-bottom: 10px; border-bottom: 1px solid rgba(83, 252, 24, 0.25); }
+    .hg-chat-h .k-chip { font-size: 15px; }
+    .hg-chat-h small { margin-left: auto; font-size: 16px; font-weight: 700; font-style: normal; color: #aab4ae; }
+    .hg-list { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; overflow: hidden; padding-top: 10px; }
+    .hg-msg { font-size: 25px; line-height: 1.3; overflow-wrap: anywhere; animation: kc-in 0.3s ease-out both; }
+    .hg-msg b { font-weight: 900; margin-right: 8px; }
+    .hg-empty { color: #aab4ae; font-size: 24px; text-align: center; margin: auto 0; }
+    .hg-empty b { color: #53fc18; }
+    /* the rotating card */
+    .hg-card { position: absolute; left: 1140px; top: 746px; width: 724px; height: 288px; box-sizing: border-box; padding: 24px 28px; background: rgba(11, 14, 15, 0.92);
+      border: 2px solid rgba(83, 252, 24, 0.45); border-radius: 14px; display: flex; gap: 24px; align-items: center; overflow: hidden; }
+    .hg-card.swap > * { animation: hg-swap 0.6s ease both; }
+    .hg-card-e { font-size: 84px; line-height: 1; animation: hg-bob 1.4s ease-in-out infinite alternate; }
+    .hg-card-t { font-size: 36px; font-weight: 950; line-height: 1.12; }
+    .hg-card-s { font-size: 22px; color: #aab4ae; margin-top: 8px; }
+    .hg-card-s b { color: #53fc18; }
+    .hg-card .qr { margin-left: auto; padding: 8px; border-radius: 12px; }
+    /* welcome toast */
+    .hg-toast { position: absolute; left: 1160px; top: 186px; width: 684px; display: flex; justify-content: flex-end; pointer-events: none; }
+    .hg-toast div { background: #53fc18; color: #0b0e0f; font-size: 24px; font-weight: 950; font-style: italic; padding: 10px 20px; border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); animation: hg-toast 4.2s ease both; }
+    @keyframes hg-bob { to { transform: translateY(-6px); } }
+    @keyframes hg-swap { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    @keyframes hg-toast { 0% { opacity: 0; transform: translateY(-14px) scale(0.92); } 10%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-10px); } }
+  </style>
+</head>
+<body data-theme="kick">
+  <!-- OBS: 1920 x 1080 at the bottom of the scene; your webcam on top at 60, 130 sized 1040 x 585.
+       ?name=Daniel&role=Building%20Tree%20Host for the name tag · ?every=90 seconds per question · ?demo=1 sample chat. -->
+  <div class="hg">
+    <div class="hg-top"><span data-logo></span> Tree Host <span class="live-pill"><i></i>LIVE ON KICK</span>
+      <span class="viewers-pill" data-o-viewers><span class="vp-eye">👁</span><b data-o="kick-viewers">0</b> watching</span>
+      <div class="hg-follow">Follow <b data-o="kick">kick.com/tree-host</b> <span class="n" data-o="kick-followers"></span><span class="muted" style="font-size:18px;color:#aab4ae">followers</span></div></div>
+    <div class="hg-cam"></div>
+    <div class="hg-name"><span data-logo></span><div><span id="name">Daniel</span><small id="role">Building Tree Host</small></div></div>
+
+    <div class="hg-q" id="q">
+      <div class="hg-q-h"><span class="chat-ico">💬</span> Question for chat <span class="left" id="q-left"></span></div>
+      <div class="hg-q-t" id="q-t"></div>
+      <div class="hg-opts" id="q-opts"></div>
+    </div>
+
+    <div class="hg-chat"><div class="hg-chat-h"><span class="k-chip">KICK</span> Chat <small>say hi, I read everything 👋</small></div>
+      <div class="hg-list" id="list"><div class="hg-empty" id="empty">Chat is quiet… <b>be the first to say hi!</b><br>Type <b>1</b> or <b>2</b> to answer the question 👈</div></div></div>
+
+    <div class="hg-card" id="card"><div class="hg-card-e" id="card-e"></div><div><div class="hg-card-t" id="card-t"></div><div class="hg-card-s" id="card-s"></div></div>
+      <div class="qr" id="card-qr" data-o="qr" data-size="150"></div></div>
+    <div class="hg-toast" id="toast"></div>
+  </div>
+  <script src="/qr.js"></script>
+  <script src="/overlay/overlay.js"></script>
+  <script src="/overlay/kick.js"></script>
+  <script>
+    (() => {
+      const p = Overlay.params;
+      const $ = (id) => document.getElementById(id);
+      $('name').textContent = (p.get('name') || 'Daniel').slice(0, 30);
+      $('role').textContent = (p.get('role') || 'Building Tree Host').slice(0, 40);
+
+      // ---- the question for chat: type 1, 2 or 3 (or the answer itself); one vote per person, the latest counts ----
+      const QUESTIONS = [
+        ['Java or Bedrock?', ['Java', 'Bedrock']],
+        ['Best Minecraft version ever?', ['1.8 (PvP)', '1.12.2 (mods)', '1.20+ (new stuff)']],
+        ['Survival, SMP or minigames?', ['Survival', 'SMP', 'Minigames']],
+        ['Should servers sleep when nobody is playing?', ['Yes, save money', 'No, always on']],
+        ['Worse mob: creeper or enderman?', ['Creeper', 'Enderman']],
+        ['Mods or plugins?', ['Mods', 'Plugins', 'Both']],
+        ['Build or fight?', ['Build', 'Fight']],
+        ['Would you join a Tree Host community SMP?', ['Yes!', 'Maybe', 'No']],
+        ['Diamonds or netherite?', ['Diamonds', 'Netherite']],
+        ['Ever run your own Minecraft server?', ['Yes', 'No', 'Trying to']],
+        ['Day or night in Minecraft?', ['Day', 'Night']],
+        ['Hardest thing about running a server?', ['Cost', 'Lag', 'Griefers']],
+      ];
+      const EVERY = Math.max(30, Math.min(600, Number(p.get('every')) || 90)) * 1000;
+      let qi = Math.floor(Math.random() * QUESTIONS.length);
+      let votes = new Map(); // user -> option index
+      let qAt = Date.now();
+      function drawQuestion(swap) {
+        const [t, opts] = QUESTIONS[qi];
+        $('q-t').textContent = t;
+        $('q-opts').innerHTML = opts.map((o, i) => `<div class="hg-opt"><i></i><span><span class="key">${i + 1}</span></span><span class="o"></span><b>0</b></div>`).join('');
+        $('q-opts').querySelectorAll('.o').forEach((el, i) => (el.textContent = opts[i]));
+        if (swap) { const q = $('q'); q.classList.remove('swap'); void q.offsetWidth; q.classList.add('swap'); }
+        drawVotes();
+      }
+      function drawVotes() {
+        const n = QUESTIONS[qi][1].length;
+        const counts = Array(n).fill(0);
+        for (const v of votes.values()) if (v < n) counts[v]++;
+        const total = counts.reduce((a, b) => a + b, 0);
+        $('q-opts').querySelectorAll('.hg-opt').forEach((row, i) => {
+          row.querySelector('i').style.width = `${total ? (counts[i] / total) * 100 : 0}%`;
+          row.querySelector('b').textContent = counts[i] ? `${counts[i]} vote${counts[i] === 1 ? '' : 's'}` : '';
+        });
+      }
+      function vote(m) {
+        const words = (m.parts || []).map((x) => x.t || '').join('').trim().toLowerCase().replace(/^!/, '');
+        const opts = QUESTIONS[qi][1];
+        let i = /^[1-3]$/.test(words) ? Number(words) - 1 : opts.findIndex((o) => o.toLowerCase().split(' (')[0].replace(/[!,]/g, '') === words.replace(/[!.,]/g, ''));
+        if (i >= 0 && i < opts.length) { votes.set(m.user, i); drawVotes(); }
+      }
+      setInterval(() => {
+        const left = Math.max(0, Math.ceil((qAt + EVERY - Date.now()) / 1000));
+        $('q-left').textContent = `next question in ${left}s · type 1, 2${QUESTIONS[qi][1].length > 2 ? ' or 3' : ''}`;
+        if (left === 0) { qi = (qi + 1) % QUESTIONS.length; votes = new Map(); qAt = Date.now(); drawQuestion(true); }
+      }, 1000);
+      drawQuestion(false);
+
+      // ---- chat, and a welcome for each new chatter ----
+      const seen = new Set();
+      let first = true;
+      KickFeed.onChat((m) => {
+        $('empty')?.remove();
+        const row = document.createElement('div');
+        row.className = 'hg-msg';
+        const who = document.createElement('b');
+        who.textContent = `${m.user}:`;
+        who.style.color = m.color || '#53fc18';
+        row.append(who, KickFeed.parts(m.parts));
+        $('list').append(row);
+        while ($('list').children.length > 14) $('list').firstChild.remove();
+        vote(m);
+        if (!seen.has(m.user)) {
+          seen.add(m.user);
+          if (!first) {
+            const t = document.createElement('div');
+            t.textContent = `👋 Welcome, ${KickFeed.name(m.user, 'friend')}!`;
+            $('toast').replaceChildren(t);
+            setTimeout(() => t.remove(), 4300);
+          }
+        }
+      });
+      setTimeout(() => { first = false; }, 4000); // chat already there when the scene opens isn't "new"
+
+      // ---- the rotating card: why to chat, follow, try it ----
+      const CARDS = [
+        ['👋', 'New here? Say hi!', 'Tell me where you\'re watching from. I read every message.', false],
+        ['🌳', 'Try Tree Host right now', 'Scan or open <b>demo.treehost.online</b>: the real dashboard, free.', true],
+        ['💚', 'Follow on Kick', 'You\'ll know when we\'re live next. We\'re brand new here, every follow counts.', false],
+        ['🎟️', 'Use your channel points', 'Make it night in Minecraft, ask a question on screen, or get a shoutout.', false],
+        ['❓', 'Ask me anything', 'Minecraft servers, hosting, coding, starting a company. Type it in chat.', false],
+        ['🗳️', 'Answer the question 👈', 'Type <b>1</b>, <b>2</b> or <b>3</b> in chat and watch the bars move.', false],
+      ];
+      let ci = 0;
+      function drawCard() {
+        const [e, t, s, qr] = CARDS[ci];
+        $('card-e').textContent = e;
+        $('card-t').textContent = t;
+        $('card-s').innerHTML = s; // fixed text above, never chat
+        $('card-qr').style.display = qr ? '' : 'none';
+        const c = $('card'); c.classList.remove('swap'); void c.offsetWidth; c.classList.add('swap');
+        ci = (ci + 1) % CARDS.length;
+      }
+      drawCard();
+      setInterval(drawCard, 9000);
+    })();
+  </script>
+</body>
+</html>

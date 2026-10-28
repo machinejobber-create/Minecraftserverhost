@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stream control</title>
+  <style>
+    :root { --bg: #0b110d; --panel: #142019; --border: #23342a; --text: #e8efe9; --muted: #93a398; --accent: #46c37b; --accent2: #7beaa6; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, "Segoe UI", sans-serif; padding: 20px; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    p { color: var(--muted); margin: 0 0 16px; }
+    .now { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; }
+    .now small { display: block; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+    .now b { font-size: 22px; color: var(--accent2); }
+    .now span { display: block; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+    button { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; text-align: left; cursor: pointer; }
+    button:hover, button:focus-visible { border-color: var(--accent); outline: none; }
+    button.on { background: rgba(70, 195, 123, .16); border-color: var(--accent); }
+    button b { display: block; } button small { color: var(--muted); }
+    form { display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 8px; margin-top: 16px; }
+    input { font: inherit; color: var(--text); background: #0f1712; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+    form button { text-align: center; background: var(--accent); color: #05200f; font-weight: 700; border: 0; }
+    .clear { margin-top: 10px; }
+    .looks { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .looks small { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+    .seg { display: inline-flex; gap: 6px; }
+    .seg button { padding: 8px 14px; }
+    h2 { font-size: 17px; margin: 28px 0 4px; }
+    .countdown { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+    .countdown small { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+    #countdown-now { color: var(--accent2); font-weight: 700; }
+    .check { display: flex; gap: 8px; align-items: center; color: var(--muted); margin-bottom: 12px; }
+    .scene-row { display: grid; grid-template-columns: 150px 1fr 1.2fr 1.6fr auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .scene-row b { font-size: 14px; }
+    .scene-row button { text-align: center; padding: 10px 14px; }
+    .agenda { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; margin: 4px 0 16px; }
+    .agenda-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .agenda-h b { font-size: 16px; } .agenda-h small { color: var(--muted); }
+    .agenda-h a { color: var(--accent2); font-size: 13px; }
+    #agenda-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; counter-reset: seg; }
+    #agenda-list li { display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; align-items: center; counter-increment: seg; }
+    #agenda-list li::before { content: counter(seg) "."; color: var(--accent2); font-weight: 800; text-align: right; }
+    #agenda-list .tools { display: flex; gap: 4px; }
+    #agenda-list .tools button { padding: 8px 11px; text-align: center; border-radius: 9px; }
+    #agenda-list .tools button:disabled { opacity: .35; cursor: default; border-color: var(--border); }
+    #agenda-list .tools .del:hover { border-color: #e5534b; color: #ff8a80; }
+    .agenda-empty { color: var(--muted); padding: 8px 0 4px; }
+    .agenda form { grid-template-columns: 1fr auto; margin-top: 10px; }
+    .agenda-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+    .agenda-row button { padding: 8px 12px; text-align: center; }
+    #agenda-saved { color: var(--accent2); font-size: 13px; font-weight: 700; }
+    @media (max-width: 760px) { .scene-row { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { form { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <!-- The same page on the hosted site (demo.treehost.online/overlay/control.html: only the owner, signed in
+       in this browser) and on the local overlay server (tools/stream-overlays/serve.js, http://localhost:8770). -->
+  <div id="signin" hidden style="background:#3a2a10;border:1px solid #e8c27a;border-radius:12px;padding:12px 14px;margin-bottom:14px">
+    <b>Sign in to change the stream.</b> Open <a href="/dashboard" target="_blank" rel="noopener" style="color:#7beaa6">the dashboard</a>,
+    sign in with the owner account in this browser, then come back and try again.</div>
+  <script>
+    // A change refused because nobody (or not staff) is signed in: say how to fix it instead of failing quietly.
+    (() => {
+      const plain = window.fetch.bind(window);
+      window.fetch = async (url, opts) => {
+        const r = await plain(url, opts);
+        if (opts && opts.method === 'POST' && (r.status === 401 || r.status === 403)) document.getElementById('signin').hidden = false;
+        return r;
+      };
+    })();
+  </script>
+  <h1>Stream segments</h1>
+  <p>Shows "Now: …" on the bottom bar. Click one when you move to the next part of the stream.</p>
+  <div class="now"><small>On screen now</small><b id="now">Nothing</b><span id="nowSub"></span></div>
+  <div class="looks"><small>Look on every overlay</small><div class="seg" id="looks"><button type="button" data-theme="kick">Kick</button><button type="button" data-theme="default">Tree Host</button><button type="button" data-theme="devlog">Dev log</button></div></div>
+  <div class="grid" id="presets"></div>
+  <form id="custom">
+    <input id="t" maxlength="60" placeholder="Your own segment, e.g. Fixing a bug live">
+    <input id="s" maxlength="90" placeholder="Line under it (optional)">
+    <button>Show</button>
+  </form>
+  <button class="clear" id="clear">Hide the segment</button>
+
+  <h2>Scenes</h2>
+  <p>Starting soon, be right back and stream end (screen.html). Empty boxes use the look's own words.</p>
+  <div class="countdown"><small>Starting soon counts down</small>
+    <div class="seg" id="countdown"><button type="button" data-min="2">2 min</button><button type="button" data-min="5">5 min</button><button type="button" data-min="10">10 min</button><button type="button" data-min="0">Off</button></div>
+    <span id="countdown-now"></span></div>
+  <div class="agenda">
+    <div class="agenda-h"><div><b>On today's stream</b> <small>the list on Starting soon (up to 8; empty hides it)</small></div>
+      <a href="screen.html?mode=starting" target="_blank" rel="noopener">Preview Starting soon ↗</a></div>
+    <ol id="agenda-list"></ol>
+    <div class="agenda-empty" id="agenda-empty" hidden>No segments: Starting soon shows the live numbers instead.</div>
+    <form id="agenda-add"><input id="agenda-new" maxlength="40" placeholder="Add a segment, e.g. Q&amp;A with chat"><button>Add</button></form>
+    <div class="agenda-row"><button type="button" id="agenda-fill">Use this page's segments</button><button type="button" id="agenda-clear">Remove all</button><span id="agenda-saved"></span></div>
+  </div>
+  <div id="scenes"></div>
+  <script>
+    // ?set=devlog: segments for a stream about what building Tree Host is like.
+    const DEVLOG = [
+      ['Who I am', 'Building Minecraft hosting, live'],
+      ['How it started', 'From one test server to a hosting site'],
+      ['How a server runs', 'Sleep, wake, and the sandbox around it'],
+      ['What broke', 'Real bugs, and how we found them'],
+      ['How it gets built', 'Task board, pull requests and reviews'],
+      ['Shipped this week', 'demo.treehost.online/updates'],
+      ['Coming next', 'What we are building before launch'],
+      ['Q&A', 'Ask anything in chat'],
+    ];
+    const SITE = [
+      ['Site tour', 'A walk through demo.treehost.online'],
+      ['The demo server', 'Try it yourself: demo.treehost.online'],
+      ['Behind the scenes', 'How the team plans and builds Tree Host'],
+      ["What's new", 'The latest changes to the site and dashboard'],
+      ['Coming next', 'What we are building before launch'],
+      ['Q&A', 'Ask anything in chat'],
+      ['Launch fund', 'Help us launch: demo.treehost.online/contribute'],
+    ];
+    // ?set=kick: a Kick stream of talking and showing the demo site (the Kick look, Kick words on the scenes).
+    const KICK = [
+      ['Welcome + what Tree Host is', 'Live on Kick · try it at demo.treehost.online'],
+      ['Live tour of the demo site', 'Follow along: demo.treehost.online'],
+      ['Make a server in a minute', 'Pick a type and version, and it is up'],
+      ['Sleeping servers, explained', 'Why servers sleep when nobody plays, and wake up when you join'],
+      ['What we shipped this week', 'demo.treehost.online/updates'],
+      ['What is coming next', 'What we are building before launch'],
+      ['Your questions (Q&A)', 'Ask anything in Kick chat'],
+      ['Launch fund + how to help', 'demo.treehost.online/contribute'],
+    ];
+    // ?set=chat: segments for a stream where chat votes the topics and Claude co-hosts (chat control, below).
+    const CHAT = [
+      ['Chat is in charge', 'Vote !1 !2 !3 · !skip the song · !ask anything'],
+      ['Meet the co-host', 'Claude picks the topics, chat picks the winner'],
+      ["Chat's pick", 'The topic chat just voted for'],
+      ['Your questions', 'Type !ask and a question in chat'],
+      ['How it works', 'The code behind chat control, live'],
+      ['What broke', 'Real Tree Host bugs, and how we found them'],
+      ['Coming next', 'What we are building before launch'],
+      ['What chat decided', "Today's votes, and what happens next"],
+    ];
+    // ?set=minecraft: a Minecraft challenge stream (Beat Minecraft in 2 hours), with the Challenge card below.
+    const MINECRAFT = [
+      ['Spawn', 'Beat Minecraft in 2 hours · the clock is running'],
+      ['Gearing up', 'Wood, stone, iron'],
+      ['Diamond hunt', 'Down to the deep caves'],
+      ['Into the Nether', 'Portal, fortress, blaze rods'],
+      ['Eyes of Ender', 'Pearls, blaze powder, find the stronghold'],
+      ['The End', 'One dragon, one chance'],
+      ['Chat break', 'Ask me anything in chat'],
+      ['How did I do?', 'The final time, and the next challenge'],
+    ];
+    // ?set=plugin: testing the Tree Host staff plugin on a Minecraft server, alone, with the Challenge card as a checklist.
+    const PLUGIN = [
+      ['What the plugin does', 'Staff badges, protection and the /thstaff menu'],
+      ['Joining as staff', 'Through the whitelist, straight in'],
+      ['Badges everywhere', 'Chat, the tab list and above my head'],
+      ["Can't kick the staff", 'Kick and ban from the console: refused'],
+      ['The /thstaff menu', 'Vanish, gamemode, server health, teleport'],
+      ['Staff chat & the log', '/sc, and every command written down'],
+      ['Try to break it', 'Chat, tell me what to try'],
+      ['What broke', 'What gets fixed before launch'],
+    ];
+    // Each set can bring its own words for the full-screen scenes: they go in on first open, unless you typed your own.
+    const SET_SCENES = {
+      kick: {
+        starting: { kicker: 'live on kick', title: 'Tree Host talk + live demo', tag: 'Grab a drink and say hi in chat · try it at demo.treehost.online' },
+        brb: { kicker: 'be right back', title: 'Grabbing a drink', tag: 'Try the demo while you wait: demo.treehost.online' },
+        ending: { kicker: 'that was the stream', title: 'GG thanks for hanging out', tag: 'Follow on Kick so you know when we are live next' },
+      },
+      chat: {
+        starting: { kicker: 'starting soon', title: 'Chat runs this stream', tag: 'You vote the topics · Claude co-hosts' },
+        brb: { kicker: 'be right back', title: 'Chat keeps voting', tag: 'Type !ask and I will answer it when I am back' },
+        ending: { kicker: 'that was chat', title: 'Thanks for running it', tag: 'See what ships next: demo.treehost.online/updates' },
+      },
+      minecraft: {
+        starting: { kicker: 'starting soon', title: 'Beat Minecraft in 2 hours', tag: 'Can I kill the dragon before the clock runs out?' },
+        brb: { kicker: 'be right back', title: 'The clock is paused', tag: 'Back in a minute, still chasing the dragon' },
+        ending: { kicker: 'that was the run', title: 'Thanks for watching', tag: 'Host your own server: demo.treehost.online' },
+      },
+      plugin: {
+        starting: { kicker: 'starting soon', title: 'Testing the Tree Host plugin', tag: 'Staff badges, protection and the /thstaff menu, live' },
+        brb: { kicker: 'be right back', title: 'Fixing what broke', tag: 'Back in a minute, plugin in hand' },
+        ending: { kicker: 'that was the test', title: 'Thanks for testing with me', tag: 'See what ships next: demo.treehost.online/updates' },
+      },
+    };
+    // The look each set picks the first time: the dev-log look for streams about code, Tree Host's own for games.
+    // Every stream is on Kick, so every set uses the Kick look (pick another under "Look on every overlay").
+    const SET_LOOK = { devlog: 'kick', chat: 'kick', minecraft: 'kick', plugin: 'kick', kick: 'kick' };
+    const SET = new URLSearchParams(location.search).get('set');
+    const PRESETS = SET === 'devlog' ? DEVLOG : SET === 'chat' ? CHAT : SET === 'minecraft' ? MINECRAFT : SET === 'plugin' ? PLUGIN : SET === 'kick' ? KICK : SITE;
+    const $ = (id) => document.getElementById(id);
+    let current = { text: '' };
+    const show = (t) => {
+      current = t;
+      $('now').textContent = t.text || 'Nothing';
+      $('nowSub').textContent = t.sub || '';
+      document.querySelectorAll('#presets button').forEach((b) => b.classList.toggle('on', b.dataset.t === t.text));
+    };
+    const set = async (text, sub) => {
+      const r = await fetch('/api/overlay/topic', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, sub }) });
+      if (r.ok) show(await r.json());
+    };
+    $('presets').innerHTML = PRESETS.map(([t, s]) => `<button data-t="${t.replace(/"/g, '&quot;')}" data-s="${s.replace(/"/g, '&quot;')}"><b>${t}</b><small>${s}</small></button>`).join('');
+    // Scenes: each one's words, the countdown, and today's segments.
+    const SCENES = [['starting', 'Starting soon'], ['brb', 'Be right back'], ['ending', 'Stream end']];
+    const post = (path, body) => fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then((r) => r.json());
+    $('scenes').innerHTML = SCENES.map(([mode, label]) => `<form class="scene-row" data-mode="${mode}"><b>${label}</b>
+      <input name="kicker" maxlength="40" placeholder="Small line on top"><input name="title" maxlength="60" placeholder="Big title">
+      <input name="tag" maxlength="90" placeholder="Line under it"><button>Save</button></form>`).join('');
+    document.querySelectorAll('.scene-row').forEach((f) => f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      await post('/api/overlay/scene', { mode: f.dataset.mode, kicker: f.kicker.value, title: f.title.value, tag: f.tag.value });
+      f.querySelector('button').textContent = 'Saved';
+      setTimeout(() => (f.querySelector('button').textContent = 'Save'), 1500);
+    }));
+    let countdownAt = 0;
+    const tickCountdown = () => {
+      const left = countdownAt - Date.now();
+      $('countdown-now').textContent = countdownAt && left > 0 ? `Live in ${Math.floor(left / 60000)}:${String(Math.floor(left / 1000) % 60).padStart(2, '0')}` : '';
+    };
+    setInterval(tickCountdown, 1000);
+    $('countdown').addEventListener('click', async (e) => {
+      const b = e.target.closest('button');
+      if (b) ({ countdownAt } = await post('/api/overlay/countdown', { minutes: Number(b.dataset.min) }));
+      tickCountdown();
+    });
+    // On today's stream: edit, remove, reorder and add segments; every change is saved to the overlay at once.
+    let agenda = [];
+    let savedTimer = 0;
+    const saveAgenda = async () => {
+      agenda = agenda.map((t) => t.trim()).filter(Boolean).slice(0, 8);
+      const r = await post('/api/overlay/agenda', { items: agenda });
+      if (Array.isArray(r.agenda)) agenda = r.agenda;
+      drawAgenda();
+      $('agenda-saved').textContent = 'Saved ✓';
+      clearTimeout(savedTimer);
+      savedTimer = setTimeout(() => ($('agenda-saved').textContent = ''), 1500);
+    };
+    function drawAgenda() {
+      const list = $('agenda-list');
+      list.replaceChildren(...agenda.map((t, i) => {
+        const li = document.createElement('li');
+        const input = Object.assign(document.createElement('input'), { value: t, maxLength: 40, title: 'Edit, then press Enter or click away' });
+        input.addEventListener('change', () => { agenda[i] = input.value; saveAgenda(); });
+        input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); input.blur(); } });
+        const tools = document.createElement('div');
+        tools.className = 'tools';
+        const btn = (label, title, cls, fn, off) => {
+          const b = Object.assign(document.createElement('button'), { type: 'button', textContent: label, title, className: cls, disabled: !!off });
+          b.addEventListener('click', fn);
+          tools.append(b);
+        };
+        btn('↑', 'Move up', '', () => { [agenda[i - 1], agenda[i]] = [agenda[i], agenda[i - 1]]; saveAgenda(); }, i === 0);
+        btn('↓', 'Move down', '', () => { [agenda[i + 1], agenda[i]] = [agenda[i], agenda[i + 1]]; saveAgenda(); }, i === agenda.length - 1);
+        btn('✕', 'Remove', 'del', () => { agenda.splice(i, 1); saveAgenda(); });
+        li.append(input, tools);
+        return li;
+      }));
+      $('agenda-empty').hidden = agenda.length > 0;
+      const full = agenda.length >= 8;
+      $('agenda-new').disabled = full;
+      $('agenda-new').placeholder = full ? 'Up to 8 segments: remove one to add another' : 'Add a segment, e.g. Q&A with chat';
+    }
+    $('agenda-add').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const t = $('agenda-new').value.trim();
+      if (!t || agenda.length >= 8) return;
+      agenda.push(t);
+      $('agenda-new').value = '';
+      saveAgenda();
+    });
+    $('agenda-fill').addEventListener('click', () => { agenda = PRESETS.map(([t]) => t); saveAgenda(); });
+    $('agenda-clear').addEventListener('click', () => { if (!agenda.length || confirm('Remove every segment from Starting soon?')) { agenda = []; saveAgenda(); } });
+    drawAgenda();
+    fetch('/api/overlay').then((r) => r.json()).then((d) => {
+      for (const [mode] of SCENES) {
+        const f = document.querySelector(`.scene-row[data-mode="${mode}"]`);
+        const own = (d.scenes || {})[mode] || {};
+        for (const k of ['kicker', 'title', 'tag']) f[k].value = own[k] || '';
+      }
+      countdownAt = d.countdownAt || 0;
+      tickCountdown();
+      agenda = Array.isArray(d.agenda) ? d.agenda.slice(0, 8) : [];
+      drawAgenda();
+      // A named set (?set=devlog, ?set=chat) puts its segments on Starting soon the first time, replacing another set's.
+      const otherSet = !(d.agenda || []).length || [DEVLOG, SITE, CHAT, MINECRAFT, PLUGIN, KICK].some((list) => list !== PRESETS && list.map(([t]) => t).join() === d.agenda.join());
+      if (SET_LOOK[SET] && otherSet && !sessionStorage.getItem('agenda-picked')) {
+        sessionStorage.setItem('agenda-picked', '1');
+        agenda = PRESETS.map(([t]) => t);
+        saveAgenda();
+      }
+      // ...and its scene words, where a scene's boxes are empty or still hold another set's words.
+      if (SET && !sessionStorage.getItem('scenes-picked')) {
+        sessionStorage.setItem('scenes-picked', '1');
+        const mine = SET_SCENES[SET] || {};
+        for (const [mode] of SCENES) {
+          const own = (d.scenes || {})[mode] || {};
+          const empty = !own.kicker && !own.title && !own.tag;
+          const fromSet = Object.values(SET_SCENES).some((w) => w[mode] && w[mode].title === own.title && w[mode].tag === own.tag);
+          const want = mine[mode] || { kicker: '', title: '', tag: '' };
+          if ((empty || fromSet) && (want.title !== (own.title || '') || want.tag !== (own.tag || ''))) {
+            post('/api/overlay/scene', { mode, ...want });
+            const row = document.querySelector('.scene-row[data-mode="' + mode + '"]');
+            for (const k of ['kicker', 'title', 'tag']) row[k].value = want[k];
+          }
+        }
+      }
+    }).catch(() => {});
+
+    // The look: every overlay follows it within a few seconds. A named set (?set=...) picks its look on first open.
+    const showLook = (t) => document.querySelectorAll('#looks button').forEach((b) => b.classList.toggle('on', b.dataset.theme === t));
+    const setLook = async (t) => {
+      const r = await fetch('/api/overlay/theme', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ theme: t }) });
+      if (r.ok) showLook((await r.json()).theme);
+    };
+    $('looks').addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (b) setLook(b.dataset.theme);
+    });
+    fetch('/api/overlay').then((r) => r.json()).then((d) => {
+      if (SET_LOOK[SET] && d.theme !== SET_LOOK[SET] && !sessionStorage.getItem('look-picked')) {
+        sessionStorage.setItem('look-picked', '1');
+        setLook(SET_LOOK[SET]);
+      } else showLook(d.theme || 'kick');
+    }).catch(() => {});
+    $('presets').addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (b) set(b.dataset.t, b.dataset.s);
+    });
+    $('custom').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if ($('t').value.trim()) set($('t').value.trim(), $('s').value.trim());
+    });
+    $('clear').addEventListener('click', () => set('', ''));
+    fetch('/api/overlay').then((r) => r.json()).then((d) => show(d.topic || {})).catch(() => {});
+  </script>
+  <h2 id="challenge">Challenge</h2>
+  <p>A clock and a list of goals on stream (the "Challenge" browser source, /overlay/challenge.html, 460 x 620). Click a
+    goal when you get it: it pops up on stream with your time. Ticking the first goal starts the clock too.</p>
+  <div class="now" id="ch-now"><small>On the clock</small><b id="ch-clock">0:00:00</b><span id="ch-state"></span></div>
+  <div class="seg" style="flex-wrap:wrap;margin-bottom:12px">
+    <button type="button" data-ch="start" id="ch-start">Start the clock</button><button type="button" data-ch="pause">Pause</button>
+    <button type="button" data-ch="reset">Reset (clock and ticks)</button><button type="button" id="ch-show">Hide the card</button></div>
+  <div class="grid" id="ch-goals"></div>
+  <form id="ch-form" style="grid-template-columns: 1fr 140px; align-items: start">
+    <input name="title" maxlength="50" placeholder="Challenge, e.g. Beat Minecraft in 2 hours">
+    <input name="minutes" type="number" min="0" max="600" placeholder="Minutes (0 = no limit)">
+    <textarea name="goals" rows="8" placeholder="One goal per line" style="grid-column: 1 / -1"></textarea>
+    <button style="grid-column: 1 / -1">Save the challenge (starts it over)</button>
+  </form>
+  <div id="ch-error" style="color:#ff8a80;margin-top:8px"></div>
+  <style>
+    textarea { font: inherit; color: var(--text); background: #0f1712; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; resize: vertical; }
+    #ch-goals button.on small { color: var(--accent2); }
+    #ch-goals button.next { border-color: #f5c542; }
+  </style>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const fmt = (ms) => {
+        const t = Math.max(0, Math.floor(ms / 1000));
+        return `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
+      };
+      let c = null;
+      let got = 0;
+      let formFilled = false;
+      const call = async (body) => {
+        const r = await fetch('/api/overlay/challenge', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const d = await r.json();
+        $('ch-error').textContent = r.ok ? '' : d.error || 'That did not work';
+        if (r.ok) draw(d);
+        return r.ok;
+      };
+      function clock() {
+        if (!c) return;
+        const ms = c.elapsed + (c.running ? Date.now() - got : 0);
+        const limit = c.minutes * 60000;
+        $('ch-clock').textContent = c.finishedAt ? fmt(c.finishedAt) : limit ? `${fmt(limit - ms)} left` : fmt(ms);
+        $('ch-state').textContent = `${c.done} of ${c.goals.length} goals · ${c.finishedAt ? 'done!' : c.timeUp || (limit && ms >= limit) ? "time's up" : !c.startedAt ? 'not started' : c.pausedAt ? 'paused' : 'running'}`
+          + (c.show ? '' : ' · card hidden');
+      }
+      function draw(d) {
+        c = d;
+        got = Date.now();
+        $('ch-start').textContent = c.startedAt && c.pausedAt ? 'Resume' : 'Start the clock';
+        $('ch-show').textContent = c.show ? 'Hide the card' : 'Show the card';
+        const nextI = c.goals.findIndex((g) => !g.doneAt);
+        $('ch-goals').replaceChildren(...c.goals.map((g, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = g.doneAt ? 'on' : i === nextI ? 'next' : '';
+          const t = document.createElement('b');
+          t.textContent = `${g.doneAt ? '✓ ' : ''}${g.text}`;
+          const sm = document.createElement('small');
+          sm.textContent = g.doneAt ? `at ${fmt(g.doneAt)} · click to undo` : 'click when you get it';
+          b.append(t, sm);
+          b.onclick = () => call({ do: 'toggle', i });
+          return b;
+        }));
+        if (!formFilled) {
+          formFilled = true;
+          const f = $('ch-form');
+          f.title.value = c.title;
+          f.minutes.value = c.minutes;
+          f.goals.value = c.goals.map((g) => g.text).join('\n');
+        }
+        clock();
+      }
+      setInterval(clock, 500);
+      const refresh = () => fetch('/api/overlay').then((r) => r.json()).then((d) => d.challenge && draw(d.challenge)).catch(() => {});
+      refresh();
+      setInterval(refresh, 5000);
+      document.querySelectorAll('[data-ch]').forEach((b) => b.addEventListener('click', () => {
+        if (b.dataset.ch === 'reset' && !confirm('Start the challenge over? The clock and every tick are cleared.')) return;
+        call({ do: b.dataset.ch });
+      }));
+      $('ch-show').addEventListener('click', () => c && call({ do: 'show', on: !c.show }));
+      $('ch-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const f = e.target;
+        if (c && c.startedAt && !confirm('Saving starts the challenge over (the clock and ticks are cleared). Go on?')) return;
+        call({ do: 'set', title: f.title.value, minutes: Number(f.minutes.value) || 0, goals: f.goals.value.split('\n') });
+      });
+    })();
+  </script>
+
+  <div id="cc-section">
+  <h2 id="chat-control">Chat runs the stream</h2>
+  <p>Chat votes the next topic (!1 !2 !3), skips songs (!skip) and asks questions (!ask). Claude, as co-host, picks the
+    three talking points for each vote, puts the best question on screen and says a line. Add the "Chat Control" browser
+    source (/overlay/chat.html, 1920 x 1080) above Talk Overlay on Just Talking.</p>
+  <div class="looks"><small>Chat control</small><div class="seg" id="cc-on"><button type="button" data-on="1">On</button><button type="button" data-on="0">Off</button></div>
+    <label class="check" style="margin:0"><input type="checkbox" id="cc-claude"> Claude co-hosts</label>
+    <label class="check" style="margin:0"><input type="checkbox" id="cc-line"> Claude's line on screen</label></div>
+  <div class="now" id="cc-status"></div>
+  <div class="seg" style="flex-wrap:wrap;margin-bottom:12px">
+    <button type="button" data-do="round">New vote now</button><button type="button" data-do="end-vote">End the vote now</button>
+    <button type="button" data-do="hide-question">Hide the question</button><button type="button" data-do="hide-line">Hide Claude's line</button>
+    <button type="button" data-do="reload-points">Reload talking points</button></div>
+  <div id="cc-error" style="color:#ff8a80;margin-bottom:8px"></div>
+  <h2 style="font-size:15px">Questions from !ask</h2>
+  <div id="cc-queue" class="cc-list"></div>
+  <h2 style="font-size:15px">What happened</h2>
+  <div id="cc-feed" class="cc-list"></div>
+  <form id="cc-test" style="grid-template-columns: 160px 1fr auto">
+    <input name="user" maxlength="30" placeholder="Name" value="tester">
+    <input name="text" maxlength="300" placeholder="Test chat: !1, !skip or !ask how do servers sleep?">
+    <button>Send to chat control</button>
+  </form>
+  <h2 style="font-size:15px">Settings</h2>
+  <form id="cc-settings" class="cc-settings">
+    <label>Twitch channel <input name="twitchChannel" maxlength="60" placeholder="your Twitch name"></label>
+    <label>YouTube: live video link or @channel <input name="youtube" maxlength="200" placeholder="@TreeHost"></label>
+    <label>YouTube Data API key <input name="youtubeApiKey" type="password" autocomplete="off" placeholder="only needed for YouTube chat"></label>
+    <label>Claude API key <input name="anthropicApiKey" type="password" autocomplete="off" placeholder="sk-ant-…"></label>
+    <label>New vote every (minutes) <input name="everyMinutes" type="number" min="2" max="30"></label>
+    <label>Vote lasts (seconds) <input name="voteSeconds" type="number" min="30" max="300"></label>
+    <label>!skip votes to skip a song <input name="skipVotes" type="number" min="1" max="20"></label>
+    <button>Save</button>
+  </form>
+  <p style="margin-top:8px">Keys are saved on this PC only (tools/stream-overlays/chat-config.json, not in git). Twitch chat
+    needs no key. Chat can only vote, skip or ask: it never runs anything, and Claude only picks from your talking points
+    and the questions.</p>
+  <style>
+    .cc-list { display: grid; gap: 6px; margin-bottom: 8px; }
+    .cc-list div { display: flex; gap: 10px; align-items: center; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; }
+    .cc-list span { flex: 1; min-width: 0; }
+    .cc-list small { color: var(--muted); }
+    .cc-list button { padding: 6px 10px; }
+    .cc-settings { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); align-items: end; }
+    .cc-settings label { display: grid; gap: 4px; color: var(--muted); font-size: 13px; }
+    #cc-status div { display: flex; gap: 8px; } #cc-status b { font-size: 15px; color: var(--text); min-width: 80px; }
+  </style>
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+      const call = async (path, body) => {
+        const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+        const d = await r.json();
+        $('cc-error').textContent = r.ok ? '' : d.error || 'That did not work';
+        if (r.ok) draw(d);
+      };
+      const row = (text, sub, buttons = []) => {
+        const div = document.createElement('div');
+        const span = document.createElement('span');
+        span.textContent = text;
+        if (sub) { const s = document.createElement('small'); s.textContent = ` ${sub}`; span.appendChild(s); }
+        div.appendChild(span);
+        for (const [label, fn] of buttons) { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = fn; div.appendChild(b); }
+        return div;
+      };
+      let filled = false;
+      function draw(d) {
+        document.querySelectorAll('#cc-on button').forEach((b) => b.classList.toggle('on', (b.dataset.on === '1') === d.config.on));
+        $('cc-claude').checked = d.config.claude;
+        $('cc-line').checked = d.config.showLine;
+        const st = $('cc-status');
+        st.innerHTML = '';
+        const next = d.nextRoundAt && d.config.on ? Math.max(0, Math.round((d.nextRoundAt - Date.now()) / 1000)) : null;
+        const claudeKey = d.config.anthropicApiKey ? 'key saved' : d.config.anthropicFromEnv ? 'key from ANTHROPIC_API_KEY' : 'no key yet: votes are a shuffle';
+        for (const [k, v] of [['Twitch', d.sources.twitch], ['YouTube', d.sources.youtube], ['Claude', `${d.sources.claude} · ${claudeKey}`],
+          ['Vote', d.poll ? (d.poll.done ? `done: ${d.poll.options[d.poll.winner].title}` : d.poll.options.map((o, i) => `!${i + 1} ${o.title} (${o.votes})`).join('  ·  ')) : next !== null ? `next in ${Math.floor(next / 60)}:${String(next % 60).padStart(2, '0')}` : 'off'],
+          ['Topics', `${d.used} of ${d.points} talking points used`]]) {
+          const line = document.createElement('div');
+          const b = document.createElement('b'); b.textContent = k;
+          const s = document.createElement('span'); s.textContent = v;
+          line.append(b, s);
+          st.appendChild(line);
+        }
+        $('cc-queue').replaceChildren(...(d.queue.length ? d.queue.slice().reverse().map((q) => row(q.text, `${q.user} · ${q.platform}`, [
+          ['Show', () => call('/api/overlay/chat/action', { do: 'show-question', id: q.id })], ['Drop', () => call('/api/overlay/chat/action', { do: 'drop-question', id: q.id })]])) : [row('No questions yet', '')]));
+        $('cc-feed').replaceChildren(...(d.feed.length ? d.feed.slice(0, 8).map((f) => row(f.text, new Date(f.at).toLocaleTimeString())) : [row('Nothing yet', '')]));
+        if (!filled) {
+          filled = true;
+          const f = $('cc-settings');
+          for (const k of ['twitchChannel', 'youtube', 'everyMinutes', 'voteSeconds', 'skipVotes']) f[k].value = d.config[k];
+          f.youtubeApiKey.placeholder = d.config.youtubeApiKey || f.youtubeApiKey.placeholder;
+          f.anthropicApiKey.placeholder = d.config.anthropicApiKey || (d.config.anthropicFromEnv ? 'using ANTHROPIC_API_KEY' : f.anthropicApiKey.placeholder);
+        }
+      }
+      // Chat control only runs on the local overlay server: on the hosted site this section hides itself.
+      const refresh = () => fetch('/api/overlay/chat/admin').then((r) => {
+        if (r.status === 404 || r.status === 401) { document.getElementById('cc-section').hidden = true; throw new Error('no chat control here'); }
+        return r.json();
+      }).then(draw).catch(() => {});
+      refresh();
+      setInterval(refresh, 2000);
+      $('cc-on').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) call('/api/overlay/chat/settings', { on: b.dataset.on === '1' }); });
+      $('cc-claude').addEventListener('change', (e) => call('/api/overlay/chat/settings', { claude: e.target.checked }));
+      $('cc-line').addEventListener('change', (e) => call('/api/overlay/chat/settings', { showLine: e.target.checked }));
+      document.querySelectorAll('[data-do]').forEach((b) => b.addEventListener('click', () => call('/api/overlay/chat/action', { do: b.dataset.do })));
+      $('cc-test').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const f = e.target;
+        call('/api/overlay/chat/action', { do: 'test', user: f.user.value, text: f.text.value });
+        f.text.value = '';
+      });
+      $('cc-settings').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const f = e.target;
+        const body = {};
+        for (const k of ['twitchChannel', 'youtube', 'youtubeApiKey', 'anthropicApiKey', 'everyMinutes', 'voteSeconds', 'skipVotes']) body[k] = f[k].value;
+        call('/api/overlay/chat/settings', body).then(() => { f.youtubeApiKey.value = ''; f.anthropicApiKey.value = ''; filled = false; refresh(); });
+      });
+    })();
+  </script>
+  </div>
+</body>
+</html>

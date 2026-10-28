@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tree Host: Minecraft server hosting</title>
+  <meta name="description" content="Minecraft server hosting for every server type and version: Paper, Purpur, Fabric, Vanilla and more. One-click plugins, automatic backups and a live console. Servers sleep when nobody's playing.">
+  <meta property="og:title" content="Tree Host: Minecraft server hosting">
+  <meta property="og:description" content="Minecraft servers that sleep when nobody's playing. Every type and version, one-click plugins, automatic backups.">
+  <meta property="og:image" content="/brand/social-card.png">
+  <link rel="icon" href="/brand/tree-host-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body data-page="home">
+  <header id="site-header"></header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 class="reveal d1">Minecraft servers that sleep when nobody's playing</h1>
+        <p class="lead reveal d2">Want a vanilla world, a plugin-powered SMP or a modded server? Pick your server software and Minecraft version; Tree Host sets it up with the right Java. By default, after 15 minutes with nobody online, your server saves and sleeps. When a player joins, it wakes up again. You can change the sleep delay or turn it off, and idle servers aren't using the machine.</p>
+        <p class="lead-small reveal d2">We're a small independent team. Production hosting is still in pre-launch, but you can explore the dashboard in our demo today.</p>
+        <div class="hero-cta reveal d3">
+          <a href="/dashboard?signup&demo=1" class="btn-cta" data-signed-in-href="/dashboard?demo=1">Try the demo server</a>
+          <a href="/tour" class="text-link" data-tour>or watch the 1-minute tour</a>
+        </div>
+        <p class="lead-small reveal d3">The demo needs a free Tree Host account. It uses a simulated server: try the controls, but you can't join it from Minecraft.</p>
+        <div class="hero-note reveal d4"><span id="hero-price">Monthly plans</span><span>Cancel any time</span><span>Every feature on every plan</span></div>
+        <a class="hero-featured reveal d4" href="https://launchstag.com/p/tool-1793649901692" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="/icons.svg#star"/></svg>Featured on <b>Launchstag</b></a>
+        <div class="hero-launch-badge reveal d4">
+          <a href="https://lift-off.sh/p/tree-host" target="_blank" rel="noopener" title="LiftOff launch badge">
+            <img src="https://lift-off.sh/images/badges/badgeLaunchedDark.webp" alt="Tree Host on LiftOff Badge" width="200">
+          </a>
+        </div>
+        <p class="hero-protect reveal d4" id="hero-protect" hidden><svg class="ic" aria-hidden="true"><use href="/icons.svg#shield"/></svg>
+          <b>Pre-launch protection:</b> every payment refunded <b>in full</b> if we don't launch. <a href="/contribute#protection-faq">How it works</a></p>
+      </div>
+      <!-- Live server list: the visitor names a server and watches it play, fall asleep and wake up (site.js) -->
+      <div class="reveal d2">
+        <div class="mc-live" id="mc-live" data-state="online">
+          <label class="mc-name-field" for="mc-name">Name your server</label>
+          <input id="mc-name" class="mc-name" type="text" maxlength="40" placeholder="Steve's SMP" autocomplete="off" spellcheck="false">
+          <div class="mc-screen">
+            <div class="mc-screen-title">Play Multiplayer</div>
+            <div class="mc-entry">
+              <img class="mc-icon" src="/brand/tree-host-icon.svg" alt="" width="64" height="64">
+              <div class="mc-text">
+                <div class="mc-row"><span class="mc-title" id="mc-title">Steve's SMP</span><span class="mc-count" id="mc-count">3/20</span>
+                  <span class="mc-ping" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+                <div class="mc-motd" id="mc-motd">A Tree Host server</div>
+                <div class="mc-motd mc-motd2" id="mc-motd2">Steve, Alex and Sam are playing</div>
+              </div>
+            </div>
+            <div class="mc-entry mc-ghost" aria-hidden="true"><span class="mc-icon"></span><div class="mc-text"><span></span><span></span></div></div>
+          </div>
+          <ol class="mc-steps" aria-label="What the server is doing">
+            <li><button type="button">Playing</button></li>
+            <li><button type="button">Everyone left</button></li>
+            <li><button type="button">Asleep</button></li>
+            <li><button type="button">Someone joins</button></li>
+          </ol>
+          <div class="mc-use">
+            <span class="mc-use-label">Memory in use on the machine</span>
+            <span class="mc-use-bar"><span id="mc-use-fill"></span></span>
+            <span class="mc-use-val" id="mc-use-val">2.1 GB</span>
+          </div>
+          <p class="mc-caption" id="mc-caption" aria-live="polite">Your friends are online. The server runs normally.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="social-strip stats-band" id="social-strip" hidden>
+    <div class="social-strip-inner">
+      <div class="social-stat"><span class="social-num" data-social="signupsThisWeek"></span><span class="social-label">signups this week</span></div>
+      <div class="social-stat"><span class="social-num" data-social="serversLaunched"></span><span class="social-label">servers launched</span></div>
+      <div class="social-stat"><span class="social-num" data-social="supporters"></span><span class="social-label">supporters</span></div>
+      <div class="social-stat"><span class="social-num" data-social="foundingUnitsLeft"></span><span class="social-label">founding spots left</span></div>
+    </div>
+    <p class="social-footnote">Rounded numbers from Tree Host's own counters (no cookies). Numbers that are still zero aren't shown.</p>
+  </div>
+
+  <section id="waitlist">
+    <div class="wrap wl-grid">
+      <div class="wl-copy reveal">
+        <h2>Get in line before launch</h2>
+        <p>Tree Host is still in pre-launch, so there's a waitlist. Join free with your email — your spot is held until opening day.</p>
+        <ul class="wl-perks">
+          <li>Friend invites move you up the line</li>
+          <li>Creator-program accounts get priority</li>
+          <li>Skip the line with a small one-time payment</li>
+          <li>Your Minecraft name gets an in-game badge later</li>
+        </ul>
+      </div>
+      <div class="card wl-card reveal d2">
+        <p class="wl-count" id="wl-home-count" hidden></p>
+        <a class="btn-cta block" href="/waitlist">Join the waitlist</a>
+        <a class="text-link" href="/waitlist" style="align-self:center;margin-top:12px">Already on the list? Check your place</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="types-line">
+    <div class="wrap"><b>Runs:</b> Paper, Purpur, Folia, Spigot, CraftBukkit, Fabric, Forge, NeoForge, Vanilla, and the Velocity, Waterfall and BungeeCord proxies.
+      Versions 1.8 to the newest, plus snapshots (Forge from 1.12.2, NeoForge from 1.20.2).
+      <span class="muted">New to the names? Paper is for plugins; Fabric, Forge and NeoForge are for mods; Vanilla is the original Minecraft server.</span></div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head reveal"><h2>How it works</h2></div>
+      <ol class="plain-steps reveal">
+        <li><b>Pick a plan</b> for the amount of memory you need. It's monthly and you can cancel any time.</li>
+        <li><b>Pick the server type and version.</b> Tree Host downloads it, and the right Java version, for you.</li>
+        <li><b>Copy the address into Minecraft</b> and send it to your friends.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="section-head reveal"><h2>What's in the panel</h2></div>
+      <dl class="feature-list reveal">
+        <div><dt>Plugins and mods</dt><dd>Search Modrinth from the dashboard. Only plugins that work on your server's type and version are listed. You can also drag in your own jars.</dd></div>
+        <div><dt>Backups</dt><dd>One click, or automatic every 6 hours, 12 hours or day. Restore any of them.</dd></div>
+        <div><dt>Console</dt><dd>The live log, a command box with history, and buttons for the usual commands like OP and whitelist.</dd></div>
+        <div><dt>Files</dt><dd>Edit configs in the browser. Common game settings have their own form.</dd></div>
+        <div><dt>Crash restarts</dt><dd>If a plugin crashes the server, it restarts on its own and the error is shown in the console.</dd></div>
+        <div><dt>Bedrock crossplay</dt><dd>Geyser and Floodgate are set up for you, so phone and console players join on the same address.</dd></div>
+      </dl>
+      <p class="reveal" style="margin-top:20px"><a href="/features">All features</a></p>
+    </div>
+  </section>
+
+  <section class="home-band">
+    <div class="wrap split">
+      <div class="reveal">
+        <h3>The console</h3>
+        <p>Every log line as it happens, with warnings and errors highlighted. Run any command, use quick buttons for the
+          usual ones, and get a clear message from Tree Host when something needs your attention.</p>
+        <ul><li>Command history with ↑ and ↓</li><li>Whitelist me and OP me buttons</li><li>Memory and disk usage at a glance</li></ul>
+      </div>
+      <div class="console-demo reveal d2" id="console-demo">
+        <div class="browser-bar"><span></span><span></span><span></span><div class="url">Steve's SMP · Console</div></div>
+        <div class="console-body"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head reveal"><h2>Pricing</h2>
+        <p>Create as many servers as you like on a monthly plan, or pay once for Founding Lifetime. Every feature is included.</p>
+        <p class="muted">Each server gets the memory in your plan. One server can always run; extra servers can run when the machine has spare memory. Sleeping servers free up their running capacity.</p>
+        <p><a href="/pricing#sizer">Not sure how much memory you need? Use the plan picker →</a></p></div>
+      <div id="plans" class="plans"><div class="loading">Loading plans...</div></div>
+      <div class="hw-strip reveal" data-hw-wrap hidden>
+        <span class="hw-label">Launch hardware</span>
+        <span><b data-cpu>AMD Ryzen 7 9700X</b> <span class="muted" data-cpu-detail></span></span>
+        <span class="muted" data-hardware></span>
+      </div>
+      <p class="link-row reveal"><a href="/pricing">Compare plans and read the billing FAQ →</a><a href="/why">See what makes Tree Host different →</a></p>
+      <div class="card reveal" style="margin-top:22px;padding:22px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap"><div><span class="eyebrow">FIRST 25 BUYERS</span><h3 style="margin:6px 0">Founding Lifetime · $199 once</h3><p class="muted" style="margin:0">Four 4 GB servers, two proxies, priority support and a Founder badge. No monthly renewal.</p></div><a class="btn-cta" href="/founding-lifetime">Explore Founding Lifetime</a></div>
+    </div>
+  </section>
+
+  <section class="home-band">
+    <div class="wrap">
+      <div class="section-head reveal"><h2>Questions</h2></div>
+      <div class="faq">
+        <details class="reveal"><summary>What happens after I pay?</summary><p>You pick the server type and version, and Tree Host downloads it and the right Java version and starts it for you.</p></details>
+        <details class="reveal"><summary>Which server types are supported?</summary><p>Paper, Purpur, Folia, Spigot, CraftBukkit, Fabric, Forge, NeoForge, Vanilla, and the Velocity, Waterfall and BungeeCord proxies. Forge goes back to Minecraft 1.12.2 and NeoForge to 1.20.2; the others run any version they released.</p></details>
+        <details class="reveal"><summary>Can I install my own plugins and mods?</summary><p>Yes. Install from the built-in browser, drag and drop your own jars, or edit any file in the file manager.</p></details>
+        <details class="reveal"><summary>How do I cancel?</summary><p>In your dashboard: Billing → Payment method &amp; invoices. Your server stays until the end of the period you paid for.</p></details>
+      </div>
+      <p style="text-align:center;margin-top:20px" class="reveal"><a href="/support">More questions? Visit Support →</a></p>
+    </div>
+  </section>
+
+  <section id="community" hidden>
+    <div class="wrap">
+      <div class="dc-band reveal">
+        <div class="dc-text">
+          <p class="dc-kicker">Community</p>
+          <h2>Build Tree Host with us on Discord</h2>
+          <p>Ask questions, show off your server, vote on what we build next and hear about launch first. Link your Tree Host account and the bot gives you your Customer or Supporter role by itself.</p>
+          <div class="dc-stats" id="dc-stats" hidden>
+            <span><b id="dc-members">0</b> members</span>
+            <span class="dc-online"><i></i><b id="dc-online">0</b> online now</span>
+          </div>
+        </div>
+        <div class="dc-actions">
+          <a class="btn-cta" id="dc-join" href="#" target="_blank" rel="noopener">Join the Discord</a>
+          <a class="btn-ghost" href="/dashboard?link=discord">Link my account</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap reveal">
+      <h2>Try the dashboard before launch</h2>
+      <p>The demo is a shared Paper server in the real dashboard. Start it, stop it and run commands. It's simulated, so you can't join it in Minecraft.</p>
+      <a href="/dashboard?signup&demo=1" class="btn-cta" data-signed-in-href="/dashboard?demo=1">Open the demo server</a>
+    </div>
+  </section>
+
+  <footer id="site-footer"></footer>
+  <script src="/icons.js"></script>
+  <script src="/site.js"></script>
+  <script>
+    fetch('/api/site').then((r) => r.json()).then((site) => {
+      if (site && site.prelaunch && !site.launched) document.getElementById('hero-protect').hidden = false;
+      if (site && site.launched) { const w = document.getElementById('waitlist'); if (w) w.hidden = true; }
+    }).catch(() => {});
+    // Waitlist banner count: real numbers only, hidden when the API has none.
+    fetch('/api/waitlist/stats').then((r) => r.json()).then((s) => {
+      const el = document.getElementById('wl-home-count');
+      if (el && s && s.count > 0) { el.textContent = `${s.count} ${s.count === 1 ? 'person is' : 'people are'} already waiting.`; el.hidden = false; }
+    }).catch(() => {});
+    // The Discord band: only with an invite set; live member/online counts when Discord gives them.
+    fetch('/api/community/discord').then((r) => r.json()).then((d) => {
+      if (!d || !d.invite) return;
+      document.getElementById('dc-join').href = d.invite;
+      document.getElementById('community').hidden = false;
+      if (d.members > 0) {
+        document.getElementById('dc-members').textContent = d.members.toLocaleString();
+        document.getElementById('dc-online').textContent = (d.online || 0).toLocaleString();
+        document.getElementById('dc-stats').hidden = false;
+      }
+    }).catch(() => {});
+  </script>
+  <script>
+    // Old waitlist links (?wl=CODE) and Stripe returns (/?waitlist=thanks) now live on /waitlist.
+    const wq = new URLSearchParams(location.search);
+    if (wq.get('wl') || wq.get('waitlist') === 'thanks') {
+      const next = new URLSearchParams();
+      if (wq.get('wl')) next.set('r', wq.get('wl'));
+      if (wq.get('waitlist') === 'thanks') { next.set('joined', 'thanks'); if (wq.get('session_id')) next.set('session_id', wq.get('session_id')); }
+      location.replace('/waitlist' + (next.toString() ? '?' + next : ''));
+    }
+  </script>
+  <script src="/prelaunch.js" defer></script>
+  <script src="/staging.js" defer></script>
+</body>
+</html>

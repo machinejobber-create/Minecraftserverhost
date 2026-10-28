@@ -1,0 +1,84 @@
+TREE HOST COMMUNITY POSTS
+YouTube Studio → Create → Create post (or the "Posts" tab on your channel).
+Links in community posts are clickable, so the donate link goes right in the post.
+Suggested order: Post 1 today, Post 2 in a day or two, Post 3 when the first donation comes in,
+then a progress update each time the total changes. Keep the poll (Post 4) for a quiet day.
+
+────────────────────────────────────────
+POST 1: THE ASK                                    Image: 1-launch.png
+(post today, right after the videos)
+────────────────────────────────────────
+🌳 We need your help to launch Tree Host!
+
+We built a full Minecraft server host from scratch: the website, the dashboard, payments, all of it. The only thing missing is a real server to run it on.
+
+🎯 Goal: $50 to get started
+💚 Donate here: https://buy.stripe.com/00wcN7cfK3Jh9lEgEf0oM00
+
+Every dollar counts, even $1. And if you can't donate, sharing the video helps just as much 🙏
+▶️ https://www.youtube.com/watch?v=nnwlUlDd1XE
+
+#Minecraft #TreeHost
+
+────────────────────────────────────────
+POST 2: SNEAK PEEK                                 Image: 4-sneak-peek.png
+(1-2 days later)
+────────────────────────────────────────
+This is the Tree Host dashboard 👀
+
+Live console, one-click plugins, backups, every server type and version, all built and ready to go. Right now it's just running on our own PC, waiting for a real home.
+
+$50 puts it online for everyone 🌳
+💚 https://buy.stripe.com/00wcN7cfK3Jh9lEgEf0oM00
+
+What feature would YOU want in a Minecraft host? Tell us in the comments 👇
+
+────────────────────────────────────────
+POST 3: PROGRESS UPDATE (reuse every time the total changes)
+Image: 2-progress-10.png / -20 / -25 / -30 / -40 (pick the closest; or ask Claude for the exact amount)
+────────────────────────────────────────
+🌱 Launch update: $__ of $50 raised!
+
+Huge thank you to everyone who donated so far 💚 We're [__]% of the way to putting Tree Host online.
+
+Only $__ to go!
+💚 https://buy.stripe.com/00wcN7cfK3Jh9lEgEf0oM00
+
+────────────────────────────────────────
+POST 4: POLL (engagement, no ask)                  Image: 3-poll.png is optional
+(on a day between updates; polls can't have an image, so post the image separately or skip it)
+────────────────────────────────────────
+What kind of server would you run on Tree Host? 🌳
+
+Poll options:
+  • Survival with friends
+  • Modded (Fabric)
+  • Minigames / plugin server
+  • Creative / building
+
+────────────────────────────────────────
+POST 5: LAST PUSH (when you're at about $35-45)    Image: 2-progress-40.png
+────────────────────────────────────────
+🔥 SO close! We're at $__ of $50.
+
+Just $__ more and Tree Host goes live. If you've been thinking about it, now's the moment 🙏
+💚 https://buy.stripe.com/00wcN7cfK3Jh9lEgEf0oM00
+
+────────────────────────────────────────
+POST 6: GOAL REACHED                               Image: 2-progress-50.png
+────────────────────────────────────────
+🎉 WE DID IT! $50 raised!
+
+Thank you SO much to everyone who donated, shared and watched 💚 Tree Host is going live.
+
+Next up: renting the server and putting treehost.online online for real. We'll post the whole setup here, so subscribe so you don't miss launch day 🌳
+
+#Minecraft #TreeHost
+
+────────────────────────────────────────
+TIPS
+────────────────────────────────────────
+• Reply to every comment in the first hour. It pushes the post to more people.
+• Thank donors by name in updates, but only if they say that's OK.
+• Be specific about where the money goes (e.g. "first month of a server at X"). Specific asks get more donations.
+• No "Create post" option? YouTube may not have turned posts on for your channel yet. Post the same text and images on Discord or other socials meanwhile.

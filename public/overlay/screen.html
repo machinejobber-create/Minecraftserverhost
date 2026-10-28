@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tree Host overlay: full screen</title>
+  <link rel="stylesheet" href="/overlay/overlay.css">
+</head>
+<body>
+  <!-- OBS browser source: 1920 x 1080. ?mode=starting (default), brb or ending.
+       The words, the countdown and today's segments are set on the control page (Scenes). Words on the URL win:
+       ?kicker=Starting%20soon&title=Break%20my%20server&tag=Join%20and%20try%20to%20crash%20it
+       (the last word of the title is in the accent color). -->
+  <div class="screen scene">
+    <div class="blob"></div><div class="blob b2"></div>
+    <div class="scene-top"><span data-logo></span> Tree Host <span class="live-pill"><i></i>LIVE<span class="kick-only">&nbsp;ON KICK</span></span><span class="viewers-pill" data-o-viewers title="Watching on Kick"><span class="vp-eye">👁</span><b data-o="kick-viewers">0</b> watching</span></div>
+    <div class="scene-main">
+      <div class="scene-left">
+        <div class="kicker" id="kicker">Starting soon</div>
+        <h1 id="title">Making Minecraft <b>servers</b></h1>
+        <div class="lead" id="tag">Make your own server while you wait<span class="dots"></span></div>
+        <div class="stats" data-o="stats">
+          <div class="stat"><div class="n" data-o="servers">0</div><div class="l">servers</div></div>
+          <div class="stat"><div class="n" data-o="running">0</div><div class="l">online</div></div>
+          <div class="stat"><div class="n" data-o="players">0</div><div class="l">players</div></div>
+        </div>
+        <div class="agenda hidden" id="agenda-wrap"><div class="agenda-h">On today's stream</div><ol id="agenda"></ol></div>
+      </div>
+      <div class="scene-join glass">
+        <div class="qr" data-o="qr" data-size="300"></div>
+        <div class="cta test-only">Make your own server, <b>free</b>, right now</div>
+        <div class="cta site-only">Try the demo server <b>in your browser</b></div>
+        <div class="link" data-o="link">Loading…</div>
+      </div>
+    </div>
+    <div class="scene-foot"><span class="test-only">Test site on a home PC, so servers may be slow · servers are never reset</span><span class="site-only">Minecraft server hosting for every type and version</span><span class="not-kick">Built by a team of 4 · launching soon</span><span class="kick-only">Follow on Kick: <b data-o="kick">kick.com/tree-host</b></span></div>
+  </div>
+  <script src="/qr.js"></script>
+  <script src="/overlay/overlay.js"></script>
+  <script src="/overlay/screen.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "tree-host-stream-overlays",
+  "private": true,
+  "description": "The stream overlay server (serve.js). Its one package is the Anthropic SDK, for Claude as co-host in chat control.",
+  "scripts": {
+    "start": "node serve.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.4.0"
+  }
+}

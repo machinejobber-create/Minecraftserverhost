@@ -1,0 +1,212 @@
+{
+  "slug": "how-to-fix-cant-connect-to-server-in-minecraft",
+  "title": "How to Fix \"Can't Connect to Server\" in Minecraft",
+  "description": "Fix 'Can't connect to server' in Minecraft: read the exact error, check the address and port, match versions, open the port and solve whitelist or mod errors.",
+  "keywords": [
+    "minecraft can't connect to server",
+    "minecraft connection timed out",
+    "minecraft connection refused",
+    "minecraft server port 25565",
+    "minecraft outdated client",
+    "unable to connect to world"
+  ],
+  "published": "2026-11-20",
+  "updated": "2026-11-20",
+  "faq": [
+    {
+      "q": "Why does Minecraft say \"Can't connect to server\"?",
+      "a": "The game could not reach the server or was turned away. Common causes are a stopped server, a wrong address or port, a version mismatch, or a firewall or router blocking the port. The line under the error shows which one."
+    },
+    {
+      "q": "What is the default Minecraft server port?",
+      "a": "Java Edition uses TCP port 25565. Bedrock Edition uses UDP port 19132. If your server uses another port, players add it after a colon, for example `play.example.com:25570`."
+    },
+    {
+      "q": "What does \"Connection timed out\" mean in Minecraft?",
+      "a": "The request got no answer. The server may be off or still starting, or a firewall, router or your internet provider is dropping the traffic. Check that the server is running, then check the port forwarding and firewall."
+    },
+    {
+      "q": "What does \"Connection refused\" mean in Minecraft?",
+      "a": "The computer was reached but nothing is listening on that port. Usually the server is stopped, or you used the wrong port. Check the server console and the port in `server.properties`."
+    },
+    {
+      "q": "Why can I join my server but my friends cannot?",
+      "a": "If you join with `localhost` but others cannot, the problem is the network. Forward TCP port 25565 on your router, allow it in the firewall, and give friends your public IP rather than your local one. Some providers use CGNAT, which blocks forwarding."
+    },
+    {
+      "q": "How do I fix \"Outdated client\" or \"Outdated server\"?",
+      "a": "Your game version and the server version differ. Pick the matching version in the launcher's Installations tab, or change the server version after taking a backup."
+    }
+  ],
+  "body": [
+    {
+      "p": "To fix \"Can't connect to server\" in Minecraft, check four things in order: the server is running, the address and port are typed exactly right, your game version matches the server, and nothing blocks the connection (firewall, port forwarding or a VPN). The exact error message tells you which one it is, and the table below maps each message to its fix."
+    },
+    {
+      "h2": "1. Read the exact error first"
+    },
+    {
+      "p": "\"Can't connect to server\" is the title of the screen, not the cause. The line under it is the clue. Look at it before you change anything."
+    },
+    {
+      "table": {
+        "head": [
+          "What you see",
+          "Usually means",
+          "Go to"
+        ],
+        "rows": [
+          [
+            "`Connection timed out` or `getsockopt`",
+            "The server is off, asleep, or a firewall or port is blocking you",
+            "Steps 2 and 5"
+          ],
+          [
+            "`Connection refused`",
+            "Nothing is listening on that address and port",
+            "Steps 2 and 3"
+          ],
+          [
+            "`Unknown host` or `Can't resolve hostname`",
+            "The address is misspelled or the domain has no DNS record",
+            "Step 3"
+          ],
+          [
+            "`Outdated client` or `Outdated server`",
+            "Your game version and the server version differ",
+            "Step 4"
+          ],
+          [
+            "`Failed to verify username`",
+            "Your login session expired",
+            "Step 6"
+          ],
+          [
+            "`You are not whitelisted on this server`",
+            "The whitelist is on and you are not on it",
+            "Step 6"
+          ],
+          [
+            "`Incompatible mod set` or a mod channel error",
+            "Your mods do not match the server's mods",
+            "Step 6"
+          ],
+          [
+            "`Unable to connect to world` (Bedrock)",
+            "Wrong port, wrong edition or no crossplay set up",
+            "Step 7"
+          ]
+        ]
+      }
+    },
+    {
+      "h2": "2. Check that the server is actually running"
+    },
+    {
+      "p": "Most \"can't connect\" reports come down to a server that is not on. Open your server's console or panel and look for a line like `Done (12.3s)! For help, type \"help\"`. If you do not see it, the server is still starting or has stopped."
+    },
+    {
+      "list": [
+        "A big modpack can take a few minutes to start. Wait until the console says it is done.",
+        "If the console shows red errors and the server stopped, it crashed. Read the lines above the stop: they usually name the plugin or mod at fault.",
+        "If you host at home, the computer must stay on and the server window must stay open. Closing the window stops the server.",
+        "Sleeping servers are a special case. A host that sleeps empty servers starts them when someone joins, and the first attempt can show a message or time out while it starts. Try again after about 30 seconds. Our post on [servers that sleep when empty](/blog/minecraft-server-sleep-when-empty) explains how that works."
+      ]
+    },
+    {
+      "h2": "3. Check the address and port"
+    },
+    {
+      "p": "A single wrong character is enough to fail. Copy the address instead of typing it by hand."
+    },
+    {
+      "list": [
+        "Java Edition uses **TCP port 25565** by default. If the server uses that port, you can leave it off: `play.example.com` works.",
+        "If the port is different, add it after a colon: `play.example.com:25570`. Without it the game tries 25565 and gets `Connection refused` or a timeout.",
+        "Bedrock Edition uses **UDP port 19132** by default. Java and Bedrock use different protocols, so a Java address does not work in Bedrock unless the server has crossplay set up.",
+        "There must be no `http://` and no spaces. Use only the name or IP, plus `:port` if needed.",
+        "`Unknown host` means the name does not resolve. If you set up your own domain, wait for DNS to update (it can take from a few minutes up to a day) and check the records. See [how to give your server a custom domain](/blog/how-to-give-your-minecraft-server-a-custom-domain).",
+        "On the machine running the server, join with `localhost`. If that works but friends cannot join, the problem is the network, not the server."
+      ]
+    },
+    {
+      "h2": "4. Match the game version to the server version"
+    },
+    {
+      "p": "Java Edition servers only accept clients on a compatible version. If the server runs 1.21.4 and you launch 1.20.1, you get `Outdated client`. If you are newer than the server, you get `Outdated server`."
+    },
+    {
+      "list": [
+        "In the Minecraft launcher, open **Installations** and pick the same version the server runs.",
+        "Or change the server to the version your players use. Back up first. The steps are in [how to change the Minecraft version of your server](/blog/how-to-change-the-minecraft-version-of-your-server).",
+        "Paper and Purpur servers can accept some other client versions with a plugin such as ViaVersion. That is optional and only needed when your players are on mixed versions.",
+        "Modded servers need the same loader (Fabric, Forge or NeoForge) and the same mods on both sides."
+      ]
+    },
+    {
+      "h2": "5. Fix the network if you host at home"
+    },
+    {
+      "p": "A server on your own computer is reachable from your own house but not from the internet until you open it up. This is the usual cause when you can join with `localhost` and nobody else can."
+    },
+    {
+      "list": [
+        "**Port forwarding.** In your router settings, forward TCP port 25565 to the local IP of the computer running the server. Give that computer a fixed local IP so the rule keeps working.",
+        "**Firewall.** Allow Java (or the server program) through Windows Firewall or your Linux firewall for TCP 25565. On Linux with ufw that is `sudo ufw allow 25565/tcp`.",
+        "**Public IP.** Friends need your public IP, not the `192.168.x.x` address. Search \"what is my IP\" from the server computer. It can change when your router restarts.",
+        "**CGNAT.** Some internet providers share one public IP between many homes, so port forwarding cannot work. Ask the provider for a public IP, or use a hosted server instead.",
+        "**`server-ip` in `server.properties`.** Leave it empty unless you know you need it. A wrong value here makes the server listen on the wrong address and gives `Connection refused`. All the settings are covered in [server.properties explained](/blog/minecraft-server-properties-explained)."
+      ]
+    },
+    {
+      "p": "If you are tired of fighting a router, a hosted server skips all of this, because the address works from anywhere. See the [features](/features) page for what Tree Host includes."
+    },
+    {
+      "h2": "6. Fix account, whitelist and mod problems"
+    },
+    {
+      "list": [
+        "**`Failed to verify username` or `Invalid session`.** Restart the launcher, sign out and sign in again. If Mojang's login service is down, wait a few minutes.",
+        "**`You are not whitelisted on this server`.** An admin must add you with `/whitelist add YourName`. See [how to whitelist a Minecraft server](/blog/how-to-whitelist-a-minecraft-server).",
+        "**`You are banned from this server`.** An admin can lift it with `/pardon YourName`.",
+        "**`The server is full`.** The `max-players` setting in `server.properties` is the limit (default 20). Raise it or ask someone to leave.",
+        "**`Incompatible mod set`.** Install the same mods, at the same versions, as the server. A client with extra or missing mods is turned away.",
+        "**`Internal Exception: java.io.IOException: An existing connection was forcibly closed`.** Often a mod or plugin crashed on join, or a proxy or VPN cut the connection. Check the server console at the moment you join."
+      ]
+    },
+    {
+      "h2": "7. Bedrock players and crossplay"
+    },
+    {
+      "p": "If a friend on a phone, tablet or console cannot join a Java server, that is expected. Bedrock and Java are different games and speak different protocols. A Java Paper server can accept Bedrock players if you add Geyser and Floodgate, and then Bedrock players use UDP port 19132 (or the port you set) along with the server's address. Without that setup, Bedrock shows `Unable to connect to world`."
+    },
+    {
+      "h2": "8. Quick test to find which side is broken"
+    },
+    {
+      "list": [
+        "Join from the same computer with `localhost`. Fails: the server itself has a problem. Read the console.",
+        "Join from another device on the same Wi-Fi using the local IP. Fails: firewall on the server computer.",
+        "Join from a phone on mobile data using the public address. Fails: router, port forwarding or CGNAT.",
+        "Everything works for you but not for one friend: check their version, their mods, the whitelist and whether they are banned.",
+        "Still stuck: make a copy of the console log at the time of joining. A line with the player's name and a reason almost always names the cause."
+      ]
+    },
+    {
+      "p": "For problems that only show up under load, see our guide on [how to fix Minecraft server lag](/blog/how-to-fix-minecraft-server-lag), because a server that is too slow to answer can also time out joiners."
+    },
+    {
+      "h2": "How Tree Host helps"
+    },
+    {
+      "p": "On Tree Host the server address and port are shown at the top of the server page, so you can copy them instead of typing. There is no router to configure. The [troubleshooting guide](/help/troubleshooting) lists the same join errors with fixes, and you can read the live console to see why a join failed. Creating your own servers opens at launch. Anyone signed in can try the shared demo server now, and pre-launch payments are covered by a full refund if Tree Host does not launch. See the [plans](/pricing) when you are ready."
+    },
+    {
+      "cta": {
+        "text": "Tree Host gives you a ready address, a live console and sleep-when-empty hosting, so there is no router to set up.",
+        "primary": "See plans",
+        "demo": "Try the demo server"
+      }
+    }
+  ]
+}

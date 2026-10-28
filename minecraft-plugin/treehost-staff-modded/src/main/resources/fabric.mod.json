@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "treehoststaff",
+  "version": "${project_version}",
+  "name": "TreeHostStaff",
+  "description": "Tree Host multi-platform staff protection, security, MOTD, maintenance, and reporting for Fabric (1.14 - 26.4+)",
+  "authors": ["plex4r"],
+  "contact": {
+    "homepage": "https://treehost.online"
+  },
+  "license": "Proprietary",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "online.treehost.staff.modded.TreeHostFabricMod"
+    ],
+    "server": [
+      "online.treehost.staff.modded.TreeHostFabricMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.11.0",
+    "minecraft": ">=1.14"
+  }
+}

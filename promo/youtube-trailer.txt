@@ -1,0 +1,39 @@
+TREE HOST CHANNEL TRAILER
+File: Tree-Host-Trailer.mp4      Thumbnail: thumbnails/trailer.jpg
+This one is evergreen: no $50 goal, no "running on our PC", no empty domain. It stays useful after launch.
+
+==================== SET IT AS THE CHANNEL TRAILER ====================
+1. Upload it like a normal video (Public).
+2. YouTube Studio → Customization → Layout → "Video spotlight":
+   • "Channel trailer for people who haven't subscribed"  →  Tree-Host-Trailer
+   • "Featured video for returning subscribers"           →  the donation video for now
+     (switch this to your newest video once the $50 goal is reached)
+3. Optional: under "Featured sections", add a "Short videos" row so the Shorts show too.
+
+==================== TITLE (pick one) ====================
+★ Welcome to Tree Host 🌳
+  We're Building a Minecraft Server Host From Scratch
+  Tree Host: Minecraft Server Hosting, Built From Scratch
+
+==================== DESCRIPTION ====================
+Welcome to Tree Host 🌳
+
+We're building our own Minecraft server host, from scratch, and you get to watch the whole thing happen. Pick any server type, give it a name, and about a minute later it's running: live console, one-click plugins, backups, the works.
+
+On this channel:
+🛠️ Devlogs from building Tree Host
+🏢 Behind the scenes of starting a hosting company
+⛏️ Tips for running your own Minecraft server
+
+If that sounds like your kind of thing, subscribe, and we'll see you in the next one!
+
+🌐 treehost.online
+
+#Minecraft #MinecraftServer #TreeHost #MinecraftHosting #Devlog #IndieDev
+
+==================== TAGS (YouTube Studio, comma separated) ====================
+tree host, treehost, minecraft server hosting, minecraft hosting, minecraft server, minecraft host, devlog, indie dev, building a hosting company, minecraft server tips
+
+==================== AI DISCLOSURE ====================
+The narration is an AI voice. When uploading, answer "Yes" to "Altered or synthetic content".
+Music: made from scratch for this video, no credit needed.

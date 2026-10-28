@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tree Host overlay: Kick live coding</title>
+  <link rel="stylesheet" href="/overlay/overlay.css">
+  <style>
+    /* A whole scene (1920 x 1080) for coding live on Kick. In OBS: this page at the bottom, then your editor (window capture)
+       at 30, 104 sized 1440 x 810, and your webcam at 1500, 104 sized 390 x 219. Questions in chat are highlighted so you
+       spot them while you code. Small animations only (the streaming PC has no graphics card). */
+    .cd { position: absolute; inset: 0; background:
+      linear-gradient(rgba(83, 252, 24, 0.035) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(90deg, rgba(83, 252, 24, 0.035) 1px, transparent 1px) 0 0 / 48px 48px,
+      radial-gradient(900px 600px at 100% 0%, rgba(83, 252, 24, 0.1) 0%, transparent 60%), #0b0e0f; color: #f4f7f5; }
+    .mono { font-family: "Cascadia Code", Consolas, monospace; font-variant-ligatures: none; }
+    .cd-top { position: absolute; left: 30px; right: 30px; top: 14px; height: 44px; display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 900; white-space: nowrap; }
+    .cd-top .logo { font-size: 40px; }
+    .cd-top .live-pill { font-size: 20px; padding: 4px 14px; margin-left: 6px; }
+    .cd-top .viewers-pill { font-size: 19px; padding: 3px 12px; }
+    .cd-chip { font-size: 18px; font-weight: 900; padding: 4px 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.15); }
+    .cd-timer { margin-left: auto; font-size: 20px; color: #aab4ae; font-weight: 700; }
+    .cd-timer b { color: #f4f7f5; font-variant-numeric: tabular-nums; }
+    .cd-tab { position: absolute; left: 30px; top: 66px; height: 38px; display: flex; align-items: center; gap: 10px; padding: 0 16px; background: #15191b; border: 2px solid rgba(83, 252, 24, 0.55);
+      border-bottom: 0; border-radius: 10px 10px 0 0; font-size: 17px; color: #cfd6d2; }
+    .cd-tab .dot { width: 9px; height: 9px; border-radius: 50%; background: #53fc18; animation: live-dot 1.4s ease-in-out infinite; }
+    .cd-screen { position: absolute; left: 26px; top: 100px; width: 1448px; height: 818px; border: 4px solid rgba(83, 252, 24, 0.55); border-radius: 0 12px 12px 12px; box-sizing: border-box; }
+    .cd-screen::after { content: "your editor goes here (window capture)"; position: absolute; inset: 0; display: grid; place-items: center; color: rgba(255, 255, 255, 0.12); font-size: 26px; font-weight: 800; }
+    .cd-cam { position: absolute; left: 1496px; top: 100px; width: 398px; height: 227px; border: 4px solid #53fc18; border-radius: 12px; box-sizing: border-box; }
+    .cd-chat { position: absolute; left: 1496px; top: 342px; width: 398px; height: 576px; box-sizing: border-box; padding: 12px 14px; background: rgba(11, 14, 15, 0.9);
+      border: 2px solid rgba(83, 252, 24, 0.35); border-radius: 12px; display: flex; flex-direction: column; }
+    .cd-chat-h { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 900; font-style: italic; padding-bottom: 8px; border-bottom: 1px solid rgba(83, 252, 24, 0.25); }
+    .cd-chat-h .k-chip { font-size: 13px; }
+    .cd-chat-h small { margin-left: auto; font-size: 13px; font-weight: 700; font-style: normal; color: #aab4ae; }
+    .cd-list { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 7px; overflow: hidden; padding-top: 8px; }
+    .cd-msg { font-size: 19px; line-height: 1.3; overflow-wrap: anywhere; animation: kc-in 0.3s ease-out both; }
+    .cd-msg b { font-weight: 900; margin-right: 6px; }
+    .cd-msg.q { background: rgba(245, 197, 66, 0.12); border-left: 4px solid #f5c542; border-radius: 6px; padding: 6px 8px; }
+    .cd-msg.q::before { content: "QUESTION"; display: block; font-size: 11px; font-weight: 950; letter-spacing: 1.5px; color: #f5c542; margin-bottom: 2px; }
+    .cd-empty { color: #aab4ae; font-size: 18px; text-align: center; margin: auto 0; line-height: 1.5; }
+    .cd-empty b { color: #53fc18; }
+    .cd-bottom { position: absolute; left: 26px; right: 26px; top: 934px; height: 128px; display: flex; gap: 16px; }
+    .cd-box { background: rgba(11, 14, 15, 0.92); border: 2px solid rgba(83, 252, 24, 0.35); border-radius: 12px; padding: 14px 20px; box-sizing: border-box; }
+    .cd-now { flex: 1.25; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+    .cd-label { font-size: 13px; font-weight: 950; letter-spacing: 1.8px; text-transform: uppercase; color: #53fc18; }
+    .cd-label::before { content: "// "; color: #5d6662; }
+    .cd-now-t { font-size: 34px; font-weight: 950; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cd-now-s { font-size: 18px; color: #aab4ae; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cd-ship { flex: 1; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+    .cd-ship-t { font-size: 20px; font-weight: 700; margin-top: 4px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .cd-ship-t.swap, .cd-ask.swap { animation: hg-swap 0.6s ease both; }
+    .cd-join { display: flex; align-items: center; gap: 16px; width: 430px; }
+    .cd-join .qr { padding: 6px; border-radius: 8px; }
+    .cd-ask { font-size: 21px; font-weight: 900; line-height: 1.2; }
+    .cd-ask small { display: block; font-size: 16px; color: #aab4ae; font-weight: 700; margin-top: 4px; }
+    .cd-ask b { color: #53fc18; }
+    @keyframes hg-swap { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body data-theme="kick">
+  <!-- OBS: 1920 x 1080 at the bottom of the scene; your editor (window capture) on top at 30, 104 sized 1440 x 810, your
+       webcam at 1500, 104 sized 390 x 219. ?file=server.js names the editor tab · ?demo=1 sample chat. -->
+  <div class="cd">
+    <div class="cd-top"><span data-logo></span> Tree Host <span class="live-pill"><i></i>LIVE ON KICK</span>
+      <span class="viewers-pill" data-o-viewers><span class="vp-eye">👁</span><b data-o="kick-viewers">0</b> watching</span>
+      <span class="cd-chip mono">💻 live coding</span>
+      <span class="cd-timer" id="timer-wrap">⏱ live for <b id="timer">0:00</b></span></div>
+    <div class="cd-tab mono"><span class="dot"></span><span id="file">tree-host · building it live</span></div>
+    <div class="cd-screen"></div>
+    <div class="cd-cam"></div>
+    <div class="cd-chat"><div class="cd-chat-h"><span class="k-chip">KICK</span> Chat <small>ask me about the code</small></div>
+      <div class="cd-list" id="list"><div class="cd-empty" id="empty">Ask anything about the code:<br><b>what is this function for?</b><br>Questions get highlighted 👇</div></div></div>
+    <div class="cd-bottom">
+      <div class="cd-box cd-now"><div class="cd-label">now building</div><div class="cd-now-t" data-o="topic">Tree Host, live</div><div class="cd-now-s" data-o="topic-sub">Minecraft servers that sleep when nobody plays</div></div>
+      <div class="cd-box cd-ship"><div class="cd-label">shipped this week</div><div class="cd-ship-t" id="ship">…</div></div>
+      <div class="cd-box cd-join"><div class="qr" data-o="qr" data-size="92"></div><div class="cd-ask" id="ask"></div></div>
+    </div>
+  </div>
+  <script src="/qr.js"></script>
+  <script src="/overlay/overlay.js"></script>
+  <script src="/overlay/kick.js"></script>
+  <script>
+    (() => {
+      const p = Overlay.params;
+      const $ = (id) => document.getElementById(id);
+      if (p.get('file')) $('file').textContent = p.get('file').slice(0, 60);
+
+      // "live for": from when the Kick stream started (Kick tells the site), else from when this scene opened.
+      const opened = Date.now();
+      setInterval(() => {
+        const d = Overlay.last();
+        const at = (d && d.kickLive && d.kickLive.live && d.kickLive.startedAt) || opened;
+        const s = Math.max(0, Math.floor((Date.now() - at) / 1000));
+        $('timer').textContent = s >= 3600 ? `${Math.floor(s / 3600)}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      }, 1000);
+
+      // Chat: anything with a question mark (or starting with "how/why/what/can") is highlighted as a question.
+      KickFeed.onChat((m) => {
+        $('empty')?.remove();
+        const text = (m.parts || []).map((x) => x.t || '').join('').trim();
+        const row = document.createElement('div');
+        row.className = `cd-msg${/\?|^(how|why|what|can|could|does|is|are|do)\b/i.test(text) ? ' q' : ''}`;
+        const who = document.createElement('b');
+        who.textContent = `${m.user}:`;
+        who.style.color = m.color || '#53fc18';
+        row.append(who, KickFeed.parts(m.parts));
+        $('list').append(row);
+        while ($('list').children.length > 12) $('list').firstChild.remove();
+      });
+
+      // Shipped this week (from /updates), one item at a time.
+      let items = [];
+      let si = 0;
+      const loadShipped = () => fetch(`/api/overlay/updates?x=1${Overlay.key}`, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((d) => {
+        const w = d && d.week;
+        const list = w && Array.isArray(w.sections) ? w.sections.flatMap((x) => x.items || []) : [];
+        items = list.map((i) => `${i.text || i.title || ''}${i.by ? ` · by ${i.by}` : ''}`).filter(Boolean);
+      }).catch(() => {});
+      const nextShipped = () => {
+        if (!items.length) return;
+        const el = $('ship');
+        el.textContent = items[si % items.length];
+        si++;
+        el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+      };
+      loadShipped().then(nextShipped);
+      setInterval(nextShipped, 10000);
+      setInterval(loadShipped, 600000);
+
+      // The call to action next to the QR code, rotating.
+      const ASKS = [
+        ['Try what I\'m building', '<b>demo.treehost.online</b> · scan the code'],
+        ['Ask about the code 👆', 'Questions get highlighted in chat'],
+        ['Follow on Kick 💚', 'so you know when I\'m coding next'],
+        ['Suggest a feature 💡', 'channel points put it on screen'],
+      ];
+      let ai = 0;
+      const nextAsk = () => {
+        const [t, s] = ASKS[ai++ % ASKS.length];
+        const el = $('ask');
+        el.innerHTML = `${t}<small>${s}</small>`; // fixed text above, never chat
+        el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap');
+      };
+      nextAsk();
+      setInterval(nextAsk, 8000);
+    })();
+  </script>
+</body>
+</html>
