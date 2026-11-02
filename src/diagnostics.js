@@ -7,3 +7,8 @@ function isSecretKey(key) {
   return SECRET_KEY_RE.test(String(key || ''));
 }
 
+function redactValue(value) {
+  if (value === undefined) return undefined;
+  return '[REDACTED]';
+}
+
