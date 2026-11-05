@@ -12,3 +12,12 @@ function redactValue(value) {
   return '[REDACTED]';
 }
 
+function redactObject(input) {
+  if (!input || typeof input !== 'object') return input;
+  const output = Array.isArray(input) ? [] : {};
+  for (const [key, value] of Object.entries(input)) {
+    output[key] = isSecretKey(key) ? redactValue(value) : value;
+  }
+  return output;
+}
+
