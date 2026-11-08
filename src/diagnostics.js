@@ -16,7 +16,9 @@ function redactObject(input) {
   if (!input || typeof input !== 'object') return input;
   const output = Array.isArray(input) ? [] : {};
   for (const [key, value] of Object.entries(input)) {
-    output[key] = isSecretKey(key) ? redactValue(value) : value;
+    output[key] = isSecretKey(key)
+      ? redactValue(value)
+      : (value && typeof value === 'object' ? redactObject(value) : value);
   }
   return output;
 }
