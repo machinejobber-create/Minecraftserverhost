@@ -28,3 +28,10 @@ function safeNumber(value) {
   return Number.isFinite(number) ? number : null;
 }
 
+function runtimeSection() {
+  return {
+    node: process.version,
+    execArgv: process.execArgv.slice(),
+  };
+}
+
