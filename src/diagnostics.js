@@ -35,3 +35,11 @@ function runtimeSection() {
   };
 }
 
+function platformSection(os) {
+  return {
+    platform: os.platform(),
+    release: os.release(),
+    arch: os.arch(),
+  };
+}
+
