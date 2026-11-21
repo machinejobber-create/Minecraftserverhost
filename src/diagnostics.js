@@ -43,3 +43,10 @@ function platformSection(os) {
   };
 }
 
+function memorySection(os) {
+  return {
+    totalBytes: safeNumber(os.totalmem()),
+    freeBytes: safeNumber(os.freemem()),
+  };
+}
+
