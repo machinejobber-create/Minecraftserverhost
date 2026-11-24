@@ -50,3 +50,10 @@ function memorySection(os) {
   };
 }
 
+function cpuSection(os) {
+  return {
+    count: Array.isArray(os.cpus()) ? os.cpus().length : 0,
+    model: os.cpus()[0]?.model || null,
+  };
+}
+
