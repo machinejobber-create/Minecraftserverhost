@@ -31,6 +31,9 @@ const PUBLIC = new Set([
   'GET /api/team-page', 'GET /api/creator-wall', 'GET /api/creators/live/:code', 'GET /api/mc/:kind/:name/:size', 'GET /api/creator-card/:file', 'GET /api/oembed/creator',
   'GET /api/public/share/:id/:token', 'GET /api/public/servers', 'GET /api/public/servers/:id/icon', 'GET /api/support/sla',
   'GET /api/metrics/social', 'POST /api/metrics/event',
+  // customer protection and advertising are intentionally public, read-only or event-only
+  'GET /api/protection/public-report',
+  'GET /api/ads/placements', 'GET /api/ads/image/:id', 'GET /api/ads/active', 'POST /api/ads/:id/event',
   // payments (Stripe's webhook is signed; donations are rate-limited)
   'POST /api/billing/webhook', 'GET /api/donations', 'POST /api/donations', 'POST /api/donations/confirm',
   // the pre-launch waitlist: anyone may join and see their place; join/skip are rate-limited,
@@ -104,6 +107,6 @@ test('sensitive People actions enforce account hierarchy in addition to permissi
   ]) {
     const route = find('POST', pattern);
     assert.equal(route.perm, 'users.manage', pattern + ' still needs Manage accounts');
-    assert.match(route.src, /requireOutranks\\(req, p\\.uid\\)/, pattern + ' must not let staff act on equal/higher-ranked accounts');
+    assert.match(route.src, /requireOutranks\(req, p\.uid\)/, pattern + ' must not let staff act on equal/higher-ranked accounts');
   }
 });
