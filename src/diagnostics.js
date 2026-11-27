@@ -57,3 +57,13 @@ function cpuSection(os) {
   };
 }
 
+function processSection() {
+  const memory = process.memoryUsage();
+  return {
+    pid: process.pid,
+    uptimeSeconds: Math.floor(process.uptime()),
+    heapUsedBytes: safeNumber(memory.heapUsed),
+    rssBytes: safeNumber(memory.rss),
+  };
+}
+
