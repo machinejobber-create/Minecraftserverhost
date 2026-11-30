@@ -67,3 +67,13 @@ function processSection() {
   };
 }
 
+function networkSection(os) {
+  const addresses = [];
+  for (const interfaces of Object.values(os.networkInterfaces())) {
+    for (const item of interfaces || []) {
+      if (item && item.family === 'IPv4' && !item.internal) addresses.push(item.address);
+    }
+  }
+  return { ipv4Addresses: [...new Set(addresses)].sort() };
+}
+
