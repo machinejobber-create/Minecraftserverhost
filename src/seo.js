@@ -412,7 +412,7 @@ function llmsTxt(base, { site = {}, plans = {}, prelaunch = false, slash = false
     ? `## Founding Lifetime (limited pre-launch offer)
 
 - Dedicated offer page: ${base}/founding-lifetime
-- Price: ${usd(founding.priceCents)} one time; no monthly renewal.
+- Price: ${usd(founding.priceCents)} once; no monthly renewal.
 - Included: ${founding.slots ? `${founding.slots.servers} Minecraft servers with ${+(founding.ramMb / 1024).toFixed(1)} GB each and ${founding.slots.proxies} proxies` : `${+(founding.ramMb / 1024).toFixed(1)} GB`}${founding.prioritySupport ? ', plus priority support' : ''}.
 - Availability: first ${founding.capTotal || 25} buyers only${founding.soldOut ? '; currently sold out' : ''}.
 - Purchase information and current availability: ${base}/founding-lifetime

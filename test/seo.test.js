@@ -80,12 +80,13 @@ test('llmsTxt includes the founding line with the price and the "first 25" wordi
   const b = new Billing();
   b.testSite = true;
   const txt = seo.llmsTxt(BASE, { plans: plans(b) });
-  const line = txt.split('\n').find((l) => l.includes('Founding Lifetime'));
-  assert.ok(line, 'founding line present');
-  assert.ok(line.includes('$199 once'));
-  assert.match(line, /4 servers of 4 GB, 2 proxies/);
-  assert.ok(line.includes('priority support'));
-  assert.match(line, /first 25 only/); // the scarcity wording, straight from capTotal
+  const section = txt.split('\n').slice(
+    txt.split('\n').findIndex((l) => l.includes('Founding Lifetime (limited pre-launch offer)')) + 1,
+  ).join('\n');
+  assert.match(section, /\$199 once/);
+  assert.match(section, /4 Minecraft servers with 4 GB each and 2 proxies/);
+  assert.match(section, /priority support/);
+  assert.match(section, /first 25 buyers only/); // the scarcity wording, straight from capTotal
   // and the sold-out state flips the plan row the pricing page (source of truth) renders from
   process.env.TREEHOST_FOUNDING_CAP = '1';
   b.subs.push(makeSub(b, 'active'));
