@@ -77,3 +77,10 @@ function networkSection(os) {
   return { ipv4Addresses: [...new Set(addresses)].sort() };
 }
 
+function environmentSection(env) {
+  const keys = ['NODE_ENV', 'TREEHOST_ISOLATION', 'TREEHOST_TEAM', 'TREEHOST_TEST_SITE'];
+  const values = {};
+  for (const key of keys) values[key] = env[key] === undefined ? null : env[key];
+  return values;
+}
+
