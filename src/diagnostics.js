@@ -84,3 +84,10 @@ function environmentSection(env) {
   return values;
 }
 
+function featureFlagsSection(env) {
+  return {
+    teamMode: env.TREEHOST_TEAM === '1',
+    testSite: env.TREEHOST_TEST_SITE === '1',
+  };
+}
+
