@@ -9,7 +9,7 @@ const libraryPath = path.join(__dirname, '..', 'public', 'data', 'support-replie
 const library = JSON.parse(fs.readFileSync(libraryPath, 'utf8'));
 
 test('support reply library has unique, complete entries across the support categories', () => {
-  assert.equal(library.version, 2);
+  assert.equal(library.version, 3);
   assert.ok(Array.isArray(library.replies));
   assert.ok(library.replies.length >= 150);
   const ids = new Set();

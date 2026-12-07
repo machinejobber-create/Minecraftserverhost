@@ -1,0 +1,1037 @@
+{
+  "version": 3,
+  "replies": [
+    {
+      "id": "reply-001",
+      "category": "General",
+      "title": "Welcome / first response",
+      "message": "Hi {name}, thanks for reaching out to Tree Host. I'm happy to help. Could you tell me a little more about what's happening?"
+    },
+    {
+      "id": "reply-002",
+      "category": "General",
+      "title": "Thanks for the details",
+      "message": "Thanks for sending that over, {name}. I've added those details to the conversation and will review them before we take the next step."
+    },
+    {
+      "id": "reply-003",
+      "category": "General",
+      "title": "Need more information",
+      "message": "I want to make sure we point you in the right direction, {name}. Could you share the exact error message and what you were doing when it appeared?"
+    },
+    {
+      "id": "reply-004",
+      "category": "General",
+      "title": "We are investigating",
+      "message": "Thanks for your patience, {name}. We're looking into this now and will update you here when we have confirmed information."
+    },
+    {
+      "id": "reply-005",
+      "category": "General",
+      "title": "Issue resolved",
+      "message": "Hi {name}, this should now be resolved. Could you check on your end and let us know if everything is working?"
+    },
+    {
+      "id": "reply-006",
+      "category": "General",
+      "title": "Follow-up",
+      "message": "Just checking in, {name}. Are you still experiencing this issue, or has everything started working again?"
+    },
+    {
+      "id": "reply-007",
+      "category": "General",
+      "title": "Closing response",
+      "message": "Thanks for choosing Tree Host, {name}. I'm glad we could help. If you need anything else, reply here and we'll be happy to help."
+    },
+    {
+      "id": "reply-008",
+      "category": "General",
+      "title": "Transfer to team",
+      "message": "I've passed this conversation to the team best suited to help with this, {name}. They'll review the details and follow up here."
+    },
+    {
+      "id": "reply-009",
+      "category": "General",
+      "title": "Out of scope",
+      "message": "I don't want to guess and give you the wrong answer, {name}. This needs a review from the appropriate team, so I've passed it along."
+    },
+    {
+      "id": "reply-010",
+      "category": "General",
+      "title": "Apology for delay",
+      "message": "Sorry for the wait, {name}. We have your message and are working through it. Thanks for bearing with us."
+    },
+    {
+      "id": "reply-011",
+      "category": "Account security",
+      "title": "Possible account compromise",
+      "message": "I'm sorry this is happening, {name}. We'll treat this as urgent. Please never send passwords, one-time codes, recovery codes, or full payment details. If you still control your email account, secure it first and tell us whether you can sign in to Tree Host."
+    },
+    {
+      "id": "reply-012",
+      "category": "Account security",
+      "title": "Unexpected account change",
+      "message": "Thanks for reporting this, {name}. We'll review the change as potentially unauthorized. Please tell us what changed and roughly when you noticed it. We'll verify ownership before making account changes."
+    },
+    {
+      "id": "reply-013",
+      "category": "Account security",
+      "title": "Lost two-factor access",
+      "message": "I can help with this, {name}. Two-factor recovery requires an ownership check before anything is disabled. Please don't send backup codes or authentication codes here. I'll route this for an Admin review."
+    },
+    {
+      "id": "reply-014",
+      "category": "Account security",
+      "title": "Compromised email mailbox",
+      "message": "If the email linked to Tree Host may be compromised, secure that mailbox with its provider first. Let us know whether you can still access it. Never send us its password or a sign-in code."
+    },
+    {
+      "id": "reply-015",
+      "category": "Account security",
+      "title": "Suspicious sign-in",
+      "message": "Thanks for flagging this, {name}. Please tell us when you noticed the sign-in and whether it was you. Don't share any login codes. We'll review the account activity."
+    },
+    {
+      "id": "reply-016",
+      "category": "Account security",
+      "title": "Account ownership check",
+      "message": "Before we make changes to an account, we need to verify ownership. We'll explain the secure verification steps privately. Please don't send passwords, MFA codes, or recovery codes."
+    },
+    {
+      "id": "reply-017",
+      "category": "Account security",
+      "title": "Password reset email",
+      "message": "Please check your spam/junk folder and confirm you're checking the email address registered to Tree Host. If it still hasn't arrived, tell us and we'll check the next steps. Never send us your password."
+    },
+    {
+      "id": "reply-018",
+      "category": "Account security",
+      "title": "Sessions signed out",
+      "message": "As a precaution, the account sessions have been signed out. Please sign in again using the official Tree Host site and update your password if you believe someone else had access."
+    },
+    {
+      "id": "reply-019",
+      "category": "Account security",
+      "title": "Security report received",
+      "message": "Thank you for reporting this, {name}. We've passed the information to the appropriate security reviewer. Please don't test the issue further or share sensitive details publicly."
+    },
+    {
+      "id": "reply-020",
+      "category": "Account security",
+      "title": "Secure your email first",
+      "message": "Your email account is an important part of securing Tree Host access. Please change its password through your email provider and enable two-factor authentication before we continue."
+    },
+    {
+      "id": "reply-021",
+      "category": "Login & access",
+      "title": "Can't sign in",
+      "message": "I can help with sign-in, {name}. Please describe what happens when you try to log in and include the exact error message. Don't send your password or verification codes."
+    },
+    {
+      "id": "reply-022",
+      "category": "Login & access",
+      "title": "Password reset help",
+      "message": "You can request a password reset from the Tree Host sign-in page. Check spam/junk if the email doesn't arrive. If it still doesn't work, tell us what message you see."
+    },
+    {
+      "id": "reply-023",
+      "category": "Login & access",
+      "title": "Email address typo",
+      "message": "Thanks for letting us know. Please confirm the email address you intended to use. We'll check what options are available without changing account ownership details before verification."
+    },
+    {
+      "id": "reply-024",
+      "category": "Login & access",
+      "title": "Email verification",
+      "message": "Please check your inbox and spam/junk folder for the Tree Host verification email. If the link has expired or never arrived, tell us and we'll help with the next step."
+    },
+    {
+      "id": "reply-025",
+      "category": "Login & access",
+      "title": "Browser troubleshooting",
+      "message": "Please try refreshing the page, opening Tree Host in a private/incognito window, and temporarily disabling browser extensions. Let us know whether the issue happens in another browser too."
+    },
+    {
+      "id": "reply-026",
+      "category": "Login & access",
+      "title": "Login error details",
+      "message": "Could you send the exact wording of the error, the browser you're using, and whether this happens on another device? Please hide any private information in screenshots."
+    },
+    {
+      "id": "reply-027",
+      "category": "Login & access",
+      "title": "Account locked",
+      "message": "I understand being locked out is frustrating, {name}. We'll review the restriction and the reason recorded on the account. I'll let you know what the next step is once that's checked."
+    },
+    {
+      "id": "reply-028",
+      "category": "Login & access",
+      "title": "New device sign-in",
+      "message": "If you're signing in from a new device, complete the verification prompt sent through the official Tree Host sign-in flow. Don't share the code with anyone, including staff."
+    },
+    {
+      "id": "reply-029",
+      "category": "Login & access",
+      "title": "Clear site data",
+      "message": "If the dashboard is stuck loading, try signing out, clearing site data for demo.treehost.online, and signing in again. If it continues, send us the browser and error details."
+    },
+    {
+      "id": "reply-030",
+      "category": "Login & access",
+      "title": "Access restored",
+      "message": "Your access should now be restored, {name}. Please try signing in again and let us know if you see another error."
+    },
+    {
+      "id": "reply-031",
+      "category": "Server issues",
+      "title": "Server won't start",
+      "message": "Thanks for reporting this, {name}. Please send the latest server console output and tell us what changed just before it stopped starting. We'll take a look."
+    },
+    {
+      "id": "reply-032",
+      "category": "Server issues",
+      "title": "Server crash",
+      "message": "I'm sorry the server crashed. Please share the latest crash report or relevant console log, with any tokens or private details removed, so we can narrow it down."
+    },
+    {
+      "id": "reply-033",
+      "category": "Server issues",
+      "title": "Can't connect",
+      "message": "Let's check the connection, {name}. Please send the server address, Minecraft edition and version, and exact error message. Also let us know whether other players can join."
+    },
+    {
+      "id": "reply-034",
+      "category": "Server issues",
+      "title": "High ping or lag",
+      "message": "When do you notice the lag, and does it affect everyone or only you? If possible, share a screenshot of resource usage and tell us which region you're connecting from."
+    },
+    {
+      "id": "reply-035",
+      "category": "Server issues",
+      "title": "Server keeps stopping",
+      "message": "Please tell us when the server stops, whether anyone is online at the time, and whether the console shows an error. Avoid repeatedly restarting it while we investigate."
+    },
+    {
+      "id": "reply-036",
+      "category": "Server issues",
+      "title": "Server address",
+      "message": "Please copy the address shown on your server's Overview page and confirm whether you're joining from Java or Bedrock. Make sure there are no extra spaces."
+    },
+    {
+      "id": "reply-037",
+      "category": "Server issues",
+      "title": "Bedrock connection",
+      "message": "For Bedrock connection help, please share your Bedrock version, device, server address, port, and exact error. Also confirm whether other Bedrock players can connect."
+    },
+    {
+      "id": "reply-038",
+      "category": "Server issues",
+      "title": "Java connection",
+      "message": "For Java connection help, please share your Minecraft version, server address, and exact error. Let us know whether the server appears online in your dashboard."
+    },
+    {
+      "id": "reply-039",
+      "category": "Server issues",
+      "title": "Server is sleeping",
+      "message": "Tree Host servers can sleep when nobody is online. Try joining using your normal server address; the server should wake when a player connects. Tell us if it doesn't start waking."
+    },
+    {
+      "id": "reply-040",
+      "category": "Server issues",
+      "title": "Server status update",
+      "message": "We're checking the server status now, {name}. Please leave it stopped for the moment if it is repeatedly crashing; we'll share confirmed next steps here."
+    },
+    {
+      "id": "reply-041",
+      "category": "Performance",
+      "title": "TPS or tick lag",
+      "message": "Could you share the server version, player count, and a timings or profiler report if available? Please include when the slowdown happens and whether it affects all players."
+    },
+    {
+      "id": "reply-042",
+      "category": "Performance",
+      "title": "High memory usage",
+      "message": "Please share a screenshot of the memory graph and tell us which plugins, mods, or modpacks were recently added. Don't remove files until we've reviewed the cause."
+    },
+    {
+      "id": "reply-043",
+      "category": "Performance",
+      "title": "Disk space",
+      "message": "We'll check what's using the storage. Please tell us whether usage increased after adding a world, plugin, modpack, or backup. Don't delete files yet."
+    },
+    {
+      "id": "reply-044",
+      "category": "Performance",
+      "title": "Chunk loading",
+      "message": "Please tell us which world and area are affected, how many players are online, and whether the issue happens after a restart too."
+    },
+    {
+      "id": "reply-045",
+      "category": "Performance",
+      "title": "Player-specific lag",
+      "message": "If only one player is lagging, please ask them to test another network and share their region and connection type. This helps separate server lag from network latency."
+    },
+    {
+      "id": "reply-046",
+      "category": "Performance",
+      "title": "Performance follow-up",
+      "message": "Have you noticed any change since the last update, {name}? If possible, share the time the issue happened so we can compare it with server logs."
+    },
+    {
+      "id": "reply-047",
+      "category": "Performance",
+      "title": "Resource graph request",
+      "message": "Could you send a screenshot of CPU, memory, and storage usage from the server overview around the time the issue occurs?"
+    },
+    {
+      "id": "reply-048",
+      "category": "Performance",
+      "title": "Reduce load safely",
+      "message": "We can look at reducing load, but don't remove plugins or world files yet. First, send us the plugin/mod list and a recent console log."
+    },
+    {
+      "id": "reply-049",
+      "category": "Performance",
+      "title": "Restart guidance",
+      "message": "If the server is not actively crashing, a normal restart may help apply a change. Save your world first and let us know if the issue returns afterward."
+    },
+    {
+      "id": "reply-050",
+      "category": "Performance",
+      "title": "Performance improved",
+      "message": "Thanks for testing, {name}. The performance looks better from the information we have. Please keep an eye on it and let us know if the lag returns."
+    },
+    {
+      "id": "reply-051",
+      "category": "Plugins & mods",
+      "title": "Plugin issue",
+      "message": "Please share the plugin name and version, your server software/version, and the error from the console. Let us know whether the issue started after an update."
+    },
+    {
+      "id": "reply-052",
+      "category": "Plugins & mods",
+      "title": "Mod crash",
+      "message": "Please send the crash report and list the mods you recently added or updated. Remove passwords, tokens, and private details from logs before sharing."
+    },
+    {
+      "id": "reply-053",
+      "category": "Plugins & mods",
+      "title": "Modpack installation",
+      "message": "Please share the modpack name, Minecraft version, loader (Forge/Fabric/NeoForge), and any error shown during installation."
+    },
+    {
+      "id": "reply-054",
+      "category": "Plugins & mods",
+      "title": "Plugin compatibility",
+      "message": "Please confirm your Minecraft version and server software (Paper, Purpur, etc.) plus the plugin version. We'll check whether those versions are compatible."
+    },
+    {
+      "id": "reply-055",
+      "category": "Plugins & mods",
+      "title": "Manual jar upload",
+      "message": "Before uploading a server jar, confirm it matches your Minecraft version and server type. Keep a backup of your current files so you can roll back if needed."
+    },
+    {
+      "id": "reply-056",
+      "category": "Plugins & mods",
+      "title": "Modrinth download",
+      "message": "Please share the Modrinth project link and the exact version you're trying to install. We'll check whether it supports your server version and loader."
+    },
+    {
+      "id": "reply-057",
+      "category": "Plugins & mods",
+      "title": "Whitelist help",
+      "message": "Please confirm the exact Java username or Bedrock gamertag, which edition they're using, and whether the whitelist is enabled."
+    },
+    {
+      "id": "reply-058",
+      "category": "Plugins & mods",
+      "title": "Plugin update",
+      "message": "Please tell us which plugin you updated and whether the issue began immediately afterward. If you have a backup from before the update, don't overwrite it."
+    },
+    {
+      "id": "reply-059",
+      "category": "Plugins & mods",
+      "title": "Config file help",
+      "message": "Please share the relevant config section and explain what you're trying to change. Remove secrets, tokens, and private addresses before posting it."
+    },
+    {
+      "id": "reply-060",
+      "category": "Plugins & mods",
+      "title": "Plugin/mod removed",
+      "message": "Thanks for testing that, {name}. Please restart the server and check whether the issue still happens. Let us know the result before changing anything else."
+    },
+    {
+      "id": "reply-061",
+      "category": "Worlds & backups",
+      "title": "Missing world",
+      "message": "I'm sorry—that's stressful, {name}. Please don't upload or overwrite more files yet. Tell us when you last saw the world working and whether you made recent changes."
+    },
+    {
+      "id": "reply-062",
+      "category": "Worlds & backups",
+      "title": "Backup restore request",
+      "message": "We'll check the available backups before attempting a restore. Please tell us the approximate date and time the world was last working and which world folder is affected."
+    },
+    {
+      "id": "reply-063",
+      "category": "Worlds & backups",
+      "title": "World rollback warning",
+      "message": "Restoring a backup can replace newer world data. We'll confirm which backup and world should be restored before making any changes."
+    },
+    {
+      "id": "reply-064",
+      "category": "Worlds & backups",
+      "title": "Upload world",
+      "message": "Please confirm the world folder name and whether the server is stopped before uploading. Keep an untouched copy of the original world as a backup."
+    },
+    {
+      "id": "reply-065",
+      "category": "Worlds & backups",
+      "title": "World upload failed",
+      "message": "Please share the file size, upload method, and exact error. Don't repeatedly retry a very large upload until we've checked the cause."
+    },
+    {
+      "id": "reply-066",
+      "category": "Worlds & backups",
+      "title": "Unexpected world reset",
+      "message": "Please stop making changes to the server for now and tell us when the reset happened. We'll review the available files and backups before suggesting recovery steps."
+    },
+    {
+      "id": "reply-067",
+      "category": "Worlds & backups",
+      "title": "Backup availability",
+      "message": "We're checking which backups are available for your server. We won't promise a restore until we've confirmed that a usable backup exists."
+    },
+    {
+      "id": "reply-068",
+      "category": "Worlds & backups",
+      "title": "Backup completed",
+      "message": "The backup step has completed. Please confirm the server is behaving as expected before making additional world or plugin changes."
+    },
+    {
+      "id": "reply-069",
+      "category": "Worlds & backups",
+      "title": "File manager help",
+      "message": "Tell us the exact file or folder you're trying to change and what result you expect. Avoid deleting unfamiliar files; some are required for the server to start."
+    },
+    {
+      "id": "reply-070",
+      "category": "Worlds & backups",
+      "title": "Recovery update",
+      "message": "We have an update on the recovery review, {name}. We'll explain which files or backups are available before any restore is started."
+    },
+    {
+      "id": "reply-071",
+      "category": "Billing",
+      "title": "Billing question",
+      "message": "Thanks for reaching out about billing, {name}. Please tell us which invoice or payment you're asking about and the approximate date. Never send full card details."
+    },
+    {
+      "id": "reply-072",
+      "category": "Billing",
+      "title": "Payment pending",
+      "message": "Please share the approximate payment time, amount, and email on your Tree Host account. Don't send full card details. We'll ask an Admin to check the payment and plan activation."
+    },
+    {
+      "id": "reply-073",
+      "category": "Billing",
+      "title": "Payment failed",
+      "message": "I'm sorry the payment didn't go through. Please check Billing for the payment status and update your payment method if needed. If an error appears, send its wording with private details hidden."
+    },
+    {
+      "id": "reply-074",
+      "category": "Billing",
+      "title": "Unrecognized charge",
+      "message": "We'll help investigate. Please share the charge date and amount, plus only the last four card digits if needed. Never send the full card number, CVV, bank login, or one-time codes."
+    },
+    {
+      "id": "reply-075",
+      "category": "Billing",
+      "title": "Refund request received",
+      "message": "Thanks for explaining, {name}. I've sent the details for an Admin to review under our billing terms. Support can't promise or approve a refund."
+    },
+    {
+      "id": "reply-076",
+      "category": "Billing",
+      "title": "Cancel a plan",
+      "message": "I can explain the cancellation process. Which plan are you asking about, and is there an issue we might be able to fix? We won't make changes without confirming what you want."
+    },
+    {
+      "id": "reply-077",
+      "category": "Billing",
+      "title": "Invoice copy",
+      "message": "Please tell us which invoice date you need and confirm the email address on the account. We'll check whether a copy can be sent to you."
+    },
+    {
+      "id": "reply-078",
+      "category": "Billing",
+      "title": "Plan not updated",
+      "message": "Thanks for letting us know. Please share the plan name, approximate payment time, and a screenshot of the plan page with payment details hidden. We'll review the activation."
+    },
+    {
+      "id": "reply-079",
+      "category": "Billing",
+      "title": "Subscription status",
+      "message": "We'll check the subscription status and the latest invoice. Please don't share full payment card details or banking login information."
+    },
+    {
+      "id": "reply-080",
+      "category": "Billing",
+      "title": "Billing review update",
+      "message": "Your billing question is with the appropriate reviewer, {name}. We'll follow up once we've checked the account and payment records."
+    },
+    {
+      "id": "reply-081",
+      "category": "Privacy & data",
+      "title": "Privacy request received",
+      "message": "Thanks for contacting us about your data, {name}. We'll route this to the person responsible for privacy requests. We may need to verify the account before sharing or changing data."
+    },
+    {
+      "id": "reply-082",
+      "category": "Privacy & data",
+      "title": "Data export request",
+      "message": "We can review your data export request. Please confirm which Tree Host account it relates to; we'll explain any required ownership verification privately."
+    },
+    {
+      "id": "reply-083",
+      "category": "Privacy & data",
+      "title": "Account deletion request",
+      "message": "We understand you're requesting account deletion. We'll explain what deletion covers and verify account ownership before taking an irreversible action."
+    },
+    {
+      "id": "reply-084",
+      "category": "Privacy & data",
+      "title": "Update personal information",
+      "message": "Please tell us which account information needs correcting. We'll verify ownership before changing sensitive account details."
+    },
+    {
+      "id": "reply-085",
+      "category": "Privacy & data",
+      "title": "Privacy follow-up",
+      "message": "We're reviewing your privacy request, {name}. We'll follow up here when we have confirmed what information or action is available."
+    },
+    {
+      "id": "reply-086",
+      "category": "Privacy & data",
+      "title": "Sensitive information warning",
+      "message": "Please remove passwords, authentication codes, payment details, and private tokens from any message or attachment. Staff will never need those secrets to troubleshoot."
+    },
+    {
+      "id": "reply-087",
+      "category": "Privacy & data",
+      "title": "Data retention question",
+      "message": "Thanks for asking. We'll check the applicable Tree Host policy and explain what data is retained and for how long."
+    },
+    {
+      "id": "reply-088",
+      "category": "Privacy & data",
+      "title": "Access request verification",
+      "message": "Before we provide account data, we need to verify that the request comes from the account owner. We'll send the secure verification steps privately."
+    },
+    {
+      "id": "reply-089",
+      "category": "Privacy & data",
+      "title": "Data correction received",
+      "message": "We've received your correction request, {name}. We'll review it and let you know if we need anything else to verify the change."
+    },
+    {
+      "id": "reply-090",
+      "category": "Privacy & data",
+      "title": "Privacy team escalation",
+      "message": "I've routed this to the person handling privacy requests. Please keep any additional sensitive details out of public channels."
+    },
+    {
+      "id": "reply-091",
+      "category": "Creator program",
+      "title": "Creator program question",
+      "message": "Thanks for reaching out about the Creator Program, {name}. Please include your creator code or profile link if you have one and we'll route this to the right person."
+    },
+    {
+      "id": "reply-092",
+      "category": "Creator program",
+      "title": "Creator code help",
+      "message": "Please send the creator code you're using and the page where you entered it. Don't share account passwords or payment credentials."
+    },
+    {
+      "id": "reply-093",
+      "category": "Creator program",
+      "title": "Referral not tracked",
+      "message": "Please share the referral link or code used and the approximate signup date. We'll check the attribution details before making any promises."
+    },
+    {
+      "id": "reply-094",
+      "category": "Creator program",
+      "title": "Commission question",
+      "message": "Thanks for asking about commissions. Please include your creator code and the payment period you're asking about so the team can review the recorded referrals."
+    },
+    {
+      "id": "reply-095",
+      "category": "Creator program",
+      "title": "Creator application received",
+      "message": "We've received your Creator Program interest, {name}. The team will review the details and follow up with the next steps."
+    },
+    {
+      "id": "reply-096",
+      "category": "Creator program",
+      "title": "Creator server setup",
+      "message": "Please share your creator code and the server type/version you'd like to use. We'll confirm the available setup options before creating anything."
+    },
+    {
+      "id": "reply-097",
+      "category": "Creator program",
+      "title": "Creator payout question",
+      "message": "Please tell us which payout period you're asking about and your creator code. Never send bank login details or full payment card information."
+    },
+    {
+      "id": "reply-098",
+      "category": "Creator program",
+      "title": "Creator link update",
+      "message": "Please send the old and new creator link/code and tell us where it is currently being used. We'll review the requested update."
+    },
+    {
+      "id": "reply-099",
+      "category": "Creator program",
+      "title": "Creator agreement",
+      "message": "You can review the public Creator Agreement at https://demo.treehost.online/creator-agreement. Let us know which section you'd like clarified."
+    },
+    {
+      "id": "reply-100",
+      "category": "Creator program",
+      "title": "Creator event question",
+      "message": "Thanks for your interest in the creator events, {name}. Please share your creator username and the event you're asking about."
+    },
+    {
+      "id": "reply-101",
+      "category": "Moderation & safety",
+      "title": "Safety report received",
+      "message": "Thank you for reporting this, {name}. We'll review the report and any evidence provided. Please don't confront the person or post private information publicly."
+    },
+    {
+      "id": "reply-102",
+      "category": "Moderation & safety",
+      "title": "Appeal received",
+      "message": "We've received your appeal. The appropriate reviewer will check the action and the information available before responding."
+    },
+    {
+      "id": "reply-103",
+      "category": "Moderation & safety",
+      "title": "Need evidence",
+      "message": "Could you share the relevant message, username, approximate date, and any screenshots? Please blur personal information that isn't relevant to the report."
+    },
+    {
+      "id": "reply-104",
+      "category": "Moderation & safety",
+      "title": "Report confidentiality",
+      "message": "We'll handle this report with care and limit details to people who need them to review it. Please avoid sharing it publicly while it's being investigated."
+    },
+    {
+      "id": "reply-105",
+      "category": "Moderation & safety",
+      "title": "Action review pending",
+      "message": "The moderation action is still under review. We won't promise a particular outcome before the reviewer has checked the evidence."
+    },
+    {
+      "id": "reply-106",
+      "category": "Moderation & safety",
+      "title": "Appeal outcome update",
+      "message": "We've completed the review and have an update. The reviewer will explain the decision and any next steps in this conversation."
+    },
+    {
+      "id": "reply-107",
+      "category": "Moderation & safety",
+      "title": "Immediate safety concern",
+      "message": "If someone is in immediate danger, contact local emergency services. For Tree Host, please share the account or content involved so the safety team can review it."
+    },
+    {
+      "id": "reply-108",
+      "category": "Moderation & safety",
+      "title": "Evidence preservation",
+      "message": "Please keep the original screenshots or messages if possible and avoid editing the evidence. Send only material relevant to the report."
+    },
+    {
+      "id": "reply-109",
+      "category": "Moderation & safety",
+      "title": "False positive report",
+      "message": "Thanks for flagging this, {name}. We'll review the restriction and the context before deciding whether it should be changed."
+    },
+    {
+      "id": "reply-110",
+      "category": "Moderation & safety",
+      "title": "Report closed",
+      "message": "We've completed the review of this report. We may not be able to share private account details, but we've recorded the outcome and any action taken."
+    },
+    {
+      "id": "reply-111",
+      "category": "Service updates",
+      "title": "Possible wider outage",
+      "message": "Thanks for reporting this, {name}. We're checking whether this affects more than one server. You don't need to keep restarting; we'll update you when we have confirmed information."
+    },
+    {
+      "id": "reply-112",
+      "category": "Service updates",
+      "title": "Maintenance notice",
+      "message": "We're carrying out maintenance that may affect access to the dashboard or servers. We'll share an update when the work is complete."
+    },
+    {
+      "id": "reply-113",
+      "category": "Service updates",
+      "title": "Service restored",
+      "message": "The service appears to be back. Please try again and let us know if you're still seeing the same issue."
+    },
+    {
+      "id": "reply-114",
+      "category": "Service updates",
+      "title": "Status not confirmed",
+      "message": "We haven't confirmed a wider outage yet. We'll keep checking and avoid giving you an estimate until we have reliable information."
+    },
+    {
+      "id": "reply-115",
+      "category": "Service updates",
+      "title": "Workaround available",
+      "message": "There may be a temporary workaround while we investigate. Before trying it, please make a backup and let us know if you'd like the steps."
+    },
+    {
+      "id": "reply-116",
+      "category": "Service updates",
+      "title": "Update in progress",
+      "message": "We're working on an update now. Please avoid repeating the same action while it is processing; we'll confirm when it's safe to retry."
+    },
+    {
+      "id": "reply-117",
+      "category": "Service updates",
+      "title": "Known issue",
+      "message": "This matches an issue we're already investigating. I've added your report so the team can compare it with the other affected cases."
+    },
+    {
+      "id": "reply-118",
+      "category": "Service updates",
+      "title": "No ETA yet",
+      "message": "I don't have a confirmed time for a fix yet, {name}. I'd rather give you an accurate update than guess. We'll post again when we know more."
+    },
+    {
+      "id": "reply-119",
+      "category": "Service updates",
+      "title": "Status page guidance",
+      "message": "Please check the Tree Host dashboard for the latest account and server information. If the dashboard itself is unavailable, reply here with the error you're seeing."
+    },
+    {
+      "id": "reply-120",
+      "category": "Service updates",
+      "title": "Thanks for reporting outage",
+      "message": "Thanks for taking the time to report this, {name}. Your details help us understand the scope of the issue and confirm when service is stable again."
+    },
+    {
+      "id": "reply-121",
+      "category": "General",
+      "title": "How to attach a screenshot",
+      "message": "You can attach a screenshot or relevant file using the attachment option in this chat. Please crop out passwords, verification codes, payment details, and anything else private before sending it."
+    },
+    {
+      "id": "reply-122",
+      "category": "General",
+      "title": "We'll keep you updated",
+      "message": "I don't have a confirmed answer yet, but your message is with us. I'll post an update here once we've checked the details rather than guess."
+    },
+    {
+      "id": "reply-123",
+      "category": "General",
+      "title": "Please keep this conversation open",
+      "message": "You can reply directly in this conversation if you find anything else that may help. That keeps the details together so we don't lose context."
+    },
+    {
+      "id": "reply-124",
+      "category": "Account security",
+      "title": "Do not share sign-in codes",
+      "message": "For your safety, Tree Host staff will never need your password, one-time sign-in code, MFA code, or recovery code. If someone asks you for one, do not share it and tell us."
+    },
+    {
+      "id": "reply-125",
+      "category": "Account security",
+      "title": "Unexpected password reset",
+      "message": "If you didn't request a password reset, don't use a link you weren't expecting. Secure your email account and let us know when you noticed the message so we can review it."
+    },
+    {
+      "id": "reply-126",
+      "category": "Account security",
+      "title": "Security review in progress",
+      "message": "We've received your security report, {name}. We're reviewing the account details and will explain the next steps here. Please avoid posting sensitive account information publicly."
+    },
+    {
+      "id": "reply-127",
+      "category": "Login & access",
+      "title": "Verification email not arriving",
+      "message": "Please check spam and junk, confirm the address is spelled correctly, and allow a few minutes for delivery. If it still hasn't arrived, tell us which email provider you're using and we'll investigate."
+    },
+    {
+      "id": "reply-128",
+      "category": "Login & access",
+      "title": "Dashboard not loading",
+      "message": "Please try a hard refresh and then open the dashboard in a private window. If it still fails, send the browser name, device type, and a screenshot of the error with personal details hidden."
+    },
+    {
+      "id": "reply-129",
+      "category": "Login & access",
+      "title": "Sign-in works on another browser",
+      "message": "Thanks for testing that. Since it works in another browser, please tell us which browser fails and whether any privacy or script-blocking extensions are enabled."
+    },
+    {
+      "id": "reply-130",
+      "category": "Server issues",
+      "title": "Waking up a sleeping server",
+      "message": "Your server may be asleep because nobody has been online. When a player joins, it starts waking up; this usually takes around 30 seconds, and the player should see a waking-up message while it starts."
+    },
+    {
+      "id": "reply-131",
+      "category": "Server issues",
+      "title": "Why did my server go to sleep?",
+      "message": "Tree Host puts an empty server to sleep after around 15 minutes with no players online. This helps reduce running costs. A player joining through the normal server address should wake it back up."
+    },
+    {
+      "id": "reply-132",
+      "category": "Server issues",
+      "title": "Server still waking up",
+      "message": "Thanks for waiting, {name}. A sleeping server usually takes around 30 seconds to wake. If it is still unavailable after that, please send the server name, the time you tried to join, and the message you saw."
+    },
+    {
+      "id": "reply-133",
+      "category": "Performance",
+      "title": "Lag started after a change",
+      "message": "Did the lag begin after a plugin, mod, world, or configuration change? If so, tell us exactly what changed and roughly when. Please don't delete files or reset the world while we investigate."
+    },
+    {
+      "id": "reply-134",
+      "category": "Performance",
+      "title": "Check whether everyone has lag",
+      "message": "Could you check whether other players are experiencing the same lag at the same time? If only one person is affected, please include their region and connection type; if everyone is affected, include the time it started."
+    },
+    {
+      "id": "reply-135",
+      "category": "Performance",
+      "title": "Resource usage review",
+      "message": "Please send a screenshot of the server's CPU, memory, and storage usage around the time the problem happens, along with the approximate player count."
+    },
+    {
+      "id": "reply-136",
+      "category": "Plugins & mods",
+      "title": "Geyser / Bedrock crossplay",
+      "message": "Tree Host includes Geyser and Floodgate for Bedrock crossplay. Please send the Bedrock device and version, the server address and port shown in your dashboard, and the exact connection error."
+    },
+    {
+      "id": "reply-137",
+      "category": "Plugins & mods",
+      "title": "Java and Bedrock player mismatch",
+      "message": "Please confirm whether the player is joining from Java or Bedrock and share the Minecraft version on both sides. Java and Bedrock use different connection details, so this helps us narrow it down."
+    },
+    {
+      "id": "reply-138",
+      "category": "Plugins & mods",
+      "title": "Modrinth installation help",
+      "message": "Tree Host supports installing compatible plugins and modpacks through Modrinth. Send the project link, selected version, Minecraft version, and loader so we can check compatibility."
+    },
+    {
+      "id": "reply-139",
+      "category": "Worlds & backups",
+      "title": "Before restoring a backup",
+      "message": "A restore can replace newer world data. Before we make changes, please confirm the world name and the approximate date you want to return to. Keep a separate copy of any files you still need."
+    },
+    {
+      "id": "reply-140",
+      "category": "Worlds & backups",
+      "title": "World upload is taking a while",
+      "message": "Large worlds can take time to upload. Please tell us the approximate file size, how you're uploading it, and whether the upload shows an error or is still progressing."
+    },
+    {
+      "id": "reply-141",
+      "category": "Worlds & backups",
+      "title": "World folder confirmation",
+      "message": "Before changing world settings, please confirm the exact world folder name and whether the server is currently stopped. We don't want to point the server at the wrong folder."
+    },
+    {
+      "id": "reply-142",
+      "category": "Billing",
+      "title": "Payment pending",
+      "message": "If your payment is still pending, please check the payment provider's status first. Send us the approximate time, amount, and invoice or transaction reference, but never send full card details or banking credentials."
+    },
+    {
+      "id": "reply-143",
+      "category": "Billing",
+      "title": "Plan details",
+      "message": "I can help explain the available plans. Please tell me which server you're asking about and what resources you need, and I'll check the current options rather than give you outdated pricing."
+    },
+    {
+      "id": "reply-144",
+      "category": "Billing",
+      "title": "Refund request received",
+      "message": "Thanks for contacting us about a refund, {name}. I've received the request and will review the account and payment details under the applicable refund policy. Please share the invoice or transaction reference, not your full card number."
+    },
+    {
+      "id": "reply-145",
+      "category": "Billing",
+      "title": "Duplicate payment concern",
+      "message": "I'm sorry for the confusion. Please send the dates, amounts, and invoice or transaction references for the charges you believe are duplicates. Do not send card numbers, CVV, or bank login details."
+    },
+    {
+      "id": "reply-146",
+      "category": "Privacy & data",
+      "title": "Request to delete account data",
+      "message": "We can route a data deletion request for review. Please confirm which Tree Host account this concerns; we'll verify ownership before disclosing or changing account data."
+    },
+    {
+      "id": "reply-147",
+      "category": "Privacy & data",
+      "title": "Request for account information",
+      "message": "We can review a request for a copy of account information. Please describe which information you're looking for; we'll verify account ownership before sharing anything."
+    },
+    {
+      "id": "reply-148",
+      "category": "Privacy & data",
+      "title": "Privacy concern received",
+      "message": "Thanks for raising this, {name}. Please describe what information you believe is exposed and where you saw it. Avoid posting passwords, tokens, or other sensitive data in the conversation."
+    },
+    {
+      "id": "reply-149",
+      "category": "Creator program",
+      "title": "Creator program eligibility",
+      "message": "Tree Host's Creator Program does not have a minimum follower or view requirement. We work with creators across YouTube, Twitch, TikTok, and Instagram. Tell us your channel and the type of content you make, and we'll review it."
+    },
+    {
+      "id": "reply-150",
+      "category": "Creator program",
+      "title": "Creator commission overview",
+      "message": "The Creator Program starts at 10% commission on a referred customer's first payment. It increases to 15% after 5 paying referrals and 20% after 25, and the higher rate does not drop afterward. We'll confirm your current creator status before quoting an individual payout."
+    },
+    {
+      "id": "reply-151",
+      "category": "Creator program",
+      "title": "Creator code not applying",
+      "message": "Please send the creator code you entered, the page where you entered it, and the exact message shown. Don't send payment credentials. We'll check whether the code is active and eligible for that checkout."
+    },
+    {
+      "id": "reply-152",
+      "category": "Moderation & safety",
+      "title": "Report received",
+      "message": "Thanks for reporting this, {name}. Please share the relevant username, approximate time, and any evidence you can safely provide. Do not confront the person or share private information publicly."
+    },
+    {
+      "id": "reply-153",
+      "category": "Moderation & safety",
+      "title": "Appeal received",
+      "message": "We've received your appeal. Please explain what action you're appealing and include any context you think was missed. We'll review the available information and follow up when we have an update."
+    },
+    {
+      "id": "reply-154",
+      "category": "Moderation & safety",
+      "title": "Keep evidence unchanged",
+      "message": "If you have screenshots or message links related to this report, please preserve the original copies. Avoid editing or reposting them publicly, especially if they contain personal information."
+    },
+    {
+      "id": "reply-155",
+      "category": "Service updates",
+      "title": "Demo environment clarification",
+      "message": "Tree Host's demo site lets visitors explore the dashboard and try the demo experience. Some features, including real purchases or production servers, may not be available until launch."
+    },
+    {
+      "id": "reply-156",
+      "category": "Service updates",
+      "title": "Service issue being checked",
+      "message": "We're aware of the reported service issue and are checking its scope. We don't want to guess at a cause or recovery time; we'll share another update when we have confirmed information."
+    },
+    {
+      "id": "reply-157",
+      "category": "Service updates",
+      "title": "Maintenance notice",
+      "message": "Some features may be temporarily unavailable while maintenance is underway. Please avoid repeatedly retrying actions that are failing, and check the Tree Host updates page for confirmed information."
+    },
+    {
+      "id": "reply-158",
+      "category": "Service updates",
+      "title": "Where to follow updates",
+      "message": "You can follow public Tree Host progress and service updates here: https://demo.treehost.online/updates.html. If your issue is specific to your account or server, please keep replying in this support conversation too."
+    },
+    {
+      "id": "reply-ad-account-001",
+      "category": "Advertising",
+      "title": "Advertiser profile and account setup",
+      "message": "Hi {name}, you don't need a separate Tree Host login to advertise. Sign in with your existing Tree Host account, open https://treehost.online/advertise and create your advertiser profile. Your campaigns, billing and ad credits are linked to that same account. Once the profile is saved, you can submit a campaign and check whether the first-100 $100 credit is still available. Advertisers must be 18 or older and ads are reviewed before payment."
+    },
+    {
+      "id": "reply-ad-credit-001",
+      "category": "Advertising",
+      "title": "Ad credit and first-100 promotion",
+      "message": "Hi {name}, your ad credit balance and its activity are shown in Ad Manager at https://treehost.online/advertise. The $100 promotion is limited to the first 100 eligible adult customer accounts and can only be claimed once after your advertiser profile is created. Staff-issued credits are promotional only, are generally granted in $10 increments, and can only be used toward eligible advertising campaigns. If the balance looks wrong, reply with your Tree Host username and we can check the credit ledger."
+    },
+    {
+      "id": "reply-159",
+      "category": "External requests",
+      "title": "External request received",
+      "message": "Thanks for contacting Tree Host. We've received your message and will route it for review. Please include your full name, organization, role, official contact details, the authority you rely on, the exact account/server/content involved, the action requested, supporting evidence and any deadline. Receipt does not mean the request has been accepted or that action will be taken."
+    },
+    {
+      "id": "reply-160",
+      "category": "External requests",
+      "title": "Organization representative details",
+      "message": "To help us verify the request, please provide your organization's legal name, official website, your position, an official email address and a brief explanation of your authority to act for the organization. We may independently verify these details. Identifying an organization does not by itself establish authority."
+    },
+    {
+      "id": "reply-161",
+      "category": "External requests",
+      "title": "Request needs more information",
+      "message": "Before we can assess this request, please clarify the specific legal, contractual or policy basis, the jurisdiction, the exact customer/account/server/content identifier, the evidence supporting the request, the precise action sought and any applicable deadline. Please avoid sending unrelated customer information."
+    },
+    {
+      "id": "reply-162",
+      "category": "External requests",
+      "title": "Secure document delivery",
+      "message": "We are still developing our authenticated request portal and private document-upload process. Please do not send sensitive legal documents through Discord, social media or public file-sharing links. Contact support@treehost.online from your official organization email and ask us to arrange a secure delivery method. Do not email passwords or unrelated personal data."
+    },
+    {
+      "id": "reply-163",
+      "category": "External requests",
+      "title": "Court order or subpoena escalation",
+      "message": "Thank you. We have routed this document for restricted review by the Owner. Tree Host must verify the issuing authority, authenticity, jurisdiction, service, scope and deadline before determining the appropriate response. This acknowledgement is not confirmation that the document is valid or that we will take the requested action."
+    },
+    {
+      "id": "reply-164",
+      "category": "External requests",
+      "title": "Law enforcement request escalation",
+      "message": "We have received your request and escalated it for restricted review. Please provide the specific legal process or documented emergency basis, jurisdiction, exact records or account identifiers sought, scope, deadline and verified callback details. Only an authorized reviewer can approve any disclosure."
+    },
+    {
+      "id": "reply-165",
+      "category": "External requests",
+      "title": "Copyright notice routing",
+      "message": "Copyright complaints use Tree Host's separate DMCA process. Please submit the notice or counter-notice through the instructions at https://treehost.online/dmca or contact dmca@treehost.online. We will not treat a general policy complaint as a valid DMCA notice automatically."
+    },
+    {
+      "id": "reply-166",
+      "category": "External requests",
+      "title": "Request under review",
+      "message": "Your request is under review. We are checking the sender, stated authority, supporting material, jurisdiction and scope. We may ask for clarification or a narrower request. We cannot promise a particular outcome or provide confidential customer information."
+    },
+    {
+      "id": "reply-167",
+      "category": "External requests",
+      "title": "Request outside scope / unsupported",
+      "message": "After review, we cannot act on the request as currently submitted because its authority, evidence, scope or connection to a Tree Host service has not been sufficiently established. You may reply with the specific missing information or supporting documentation for further review."
+    },
+    {
+      "id": "reply-168",
+      "category": "External requests",
+      "title": "No status details available",
+      "message": "We can confirm receipt of your correspondence, but we cannot share account-specific information or confidential review details with an unverified contact. Please reply from the official contact channel and include the case reference so we can verify your role."
+    },
+    {
+      "id": "reply-169",
+      "category": "External requests",
+      "title": "Customer notice restriction",
+      "message": "We are reviewing whether notice to an affected customer is permitted. Do not promise confidentiality or tell the requester that notice will be withheld unless an authorized reviewer has confirmed a specific legal restriction or documented safety basis."
+    },
+    {
+      "id": "reply-170",
+      "category": "External requests",
+      "title": "Internal handoff to Owner",
+      "message": "This request involves legal process, law enforcement, bulk data, cross-border issues, threatened litigation or a potentially significant service restriction. Stop substantive handling and escalate to the Owner immediately. Do not disclose data, promise action, or independently interpret legal authority."
+    }
+  ]
+}
