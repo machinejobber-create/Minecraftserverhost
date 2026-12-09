@@ -91,3 +91,10 @@ function featureFlagsSection(env) {
   };
 }
 
+function dataSection(dataDir) {
+  return {
+    configured: Boolean(dataDir),
+    path: dataDir || null,
+  };
+}
+
