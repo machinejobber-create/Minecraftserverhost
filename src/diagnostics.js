@@ -98,3 +98,18 @@ function dataSection(dataDir) {
   };
 }
 
+function serverSection(instances) {
+  const values = Array.from(instances || []);
+  return {
+    total: values.length,
+    running: values.filter((item) => item && item.proc).length,
+  };
+}
+
+function randomSample(random = Math.random) {
+  return {
+    requestCount: Math.floor(random() * 1000),
+    latencyMs: Math.floor(random() * 250),
+  };
+}
+
