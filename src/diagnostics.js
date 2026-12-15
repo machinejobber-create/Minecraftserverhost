@@ -113,3 +113,10 @@ function randomSample(random = Math.random) {
   };
 }
 
+function statusSection(status) {
+  return {
+    healthy: Boolean(status && status.healthy),
+    message: status && status.message ? String(status.message) : null,
+  };
+}
+
