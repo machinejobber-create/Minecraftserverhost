@@ -120,3 +120,11 @@ function statusSection(status) {
   };
 }
 
+function clockSection(now = Date.now()) {
+  const timestamp = new Date(now);
+  return {
+    generatedAt: timestamp.toISOString(),
+    epochMs: timestamp.getTime(),
+  };
+}
+
