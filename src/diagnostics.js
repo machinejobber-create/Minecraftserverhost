@@ -128,3 +128,16 @@ function clockSection(now = Date.now()) {
   };
 }
 
+function normalizeOptions(options) {
+  const input = options && typeof options === 'object' ? options : {};
+  return {
+    os: input.os || require('node:os'),
+    env: input.env || process.env,
+    dataDir: input.dataDir || null,
+    instances: input.instances || [],
+    status: input.status || null,
+    includeSample: input.includeSample === true,
+    now: input.now,
+  };
+}
+
